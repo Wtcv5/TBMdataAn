@@ -1,0 +1,33 @@
+{
+  "layout_candidates": [
+    0,
+    -1
+  ],
+  "head_range": [
+    1000000.0,
+    1100000.0
+  ],
+  "x_range": [
+    100000.0,
+    1000000.0
+  ],
+  "y_range": [
+    1000000.0,
+    10000000.0
+  ],
+  "z_range": [
+    100,
+    10000.0
+  ],
+  "head_middle_distance_range": [
+    1,
+    100
+  ],
+  "rule": "Accept only one plausible layout; no temporal smoothing",
+  "limitations": [
+    "Numerical signature, not surveyed coordinate validation",
+    "Remaining integer head resolution not repaired",
+    "Position field/XYZ shifts tested; other raw signal fields not repaired",
+    "Overlap does not establish complete archive maturity or independent ground correspondence"
+  ]
+}

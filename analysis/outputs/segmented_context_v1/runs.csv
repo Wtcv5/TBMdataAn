@@ -1,0 +1,16 @@
+model,seed,origin,new_training_epochs,parameters_with_gradient
+short_baseline,42,reused_strong_baseline,0,7145
+short_baseline,43,reused_strong_baseline,0,7145
+short_baseline,44,reused_strong_baseline,0,7145
+short_baseline,45,reused_strong_baseline,0,7145
+short_baseline,46,reused_strong_baseline,0,7145
+latest_segment,42,trained_v1,58,7158
+latest_segment,43,trained_v1,58,7158
+latest_segment,44,trained_v1,88,7158
+latest_segment,45,trained_v1,74,7158
+latest_segment,46,trained_v1,48,7158
+all_segments,42,trained_v1,66,7158
+all_segments,43,trained_v1,58,7158
+all_segments,44,trained_v1,56,7158
+all_segments,45,trained_v1,45,7158
+all_segments,46,trained_v1,50,7158

@@ -1,0 +1,32 @@
+{
+  "input_hashes": {
+    "local_response_value_v1\\matching.npz": "21dc0edd1e51e34c0e3b9bf78a810cc6be9b98db5d14a981f2ff1034ab85d0ee",
+    "local_response_value_v1\\matching_manifest.csv": "6296a07ae2d15acc625a740fcbb1b903271f628e77fafdff7aa8438eb626f7a5",
+    "twin_operator_transport_v1\\dataset.npz": "d201bd5be1e7ff3603ef2700c724dd42013039a4e6a156534156d8f04143094b",
+    "twin_operator_transport_v1\\data_config.json": "63812049b1aa5aaf8eb351ba7131d60bdc590d9dc8cea795f4471e72e9aca013",
+    "response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "response_transfer_v1\\models\\pretrain_full_42.pt": "ecc7493b17bacda0da7077c31d66f65c1458df194e90622ff0284efa4d0a0784",
+    "response_transfer_v1\\models\\pretrain_full_43.pt": "c95e50246c5d1f53d773b7c1cde455193bc9c7a819f21e72dda4f8b3170f6b50",
+    "response_transfer_v1\\models\\pretrain_full_44.pt": "a00fb6bc5770bfc4c8db7e4983a545f0035f01bd5fee6a925e28c24c951c3ad6",
+    "response_transfer_v1\\models\\pretrain_full_45.pt": "f684319b45e62fac518fcb00997fb284c8b3d8eced4ec43661b4baf9fa5bc038",
+    "response_transfer_v1\\models\\pretrain_full_46.pt": "bf13f1a47fe1ce5fde90a6634b13e0e7f33c27d457930f75b99de15b698e70e9"
+  },
+  "neural_fits": 0,
+  "reused_source_checkpoints": 5,
+  "strict_counts": {
+    "train": 10,
+    "validation": 59,
+    "evaluation": 63
+  },
+  "purpose": "Test candidate-section dynamic information conditional on target history and fixed nonlinear global source response, under measured operating overlap",
+  "global_conditioner": "Existing3209parameterGRU source pretraining; normalizers had100target training labels. Do not call this10total-label forecasting.",
+  "source_dynamic": "Known historical source log torque increment minus frozen source-predictor increment on that source history; source states separate from dynamic residual",
+  "probe": "Ridge of raw log target increment, standardized features from strict10train only, mean-unpenalized intercept; lambda selected from fixed grid using strict59validation raw MAE",
+  "lambda_grid": [
+    0.1,
+    1.0,
+    10.0,
+    100.0
+  ],
+  "limitations": "Ridge probes may miss nonlinear conditional information; already-examined developmental63queries; matching controls measured covariates, not all confounding or certified geology"
+}

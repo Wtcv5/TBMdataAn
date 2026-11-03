@@ -1,0 +1,17 @@
+{
+  "input": "F:\\WTC\\TBM11\\analysis\\outputs\\response_knowledge_v1\\TBM9_commands.parquet",
+  "machine": "TBM9",
+  "records": 1231797,
+  "first_time": "2023-09-15 17:03:30",
+  "last_time": "2024-10-28 23:52:50",
+  "invalid_timestamps": 0,
+  "required_history_start": "2024-10-30 00:00:00",
+  "new_neural_fits": 0,
+  "predictions_generated": 0,
+  "acceptance_scores_generated": 0,
+  "label_values_read": false,
+  "provenance_certified": false,
+  "status": "rejected_exposed_period",
+  "old_or_embargo_records": 1231797,
+  "reason": "Batch contains already exposed or embargo-period timestamps; cannot relabel as independent acceptance data."
+}

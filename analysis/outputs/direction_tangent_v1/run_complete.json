@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "neural_fits": 35,
+  "source_fits": 5,
+  "target_fits": 30,
+  "all3209parameters": true,
+  "input_hashes_unchanged": true,
+  "protocol_hash": "d0bdb6c422d09c3153271ad1c154c3ec9cbe6007558720a4afecfb013056331d",
+  "independent_final_test": false
+}

@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "new_neural_fits": 0,
+  "new_source_diagnostic_fits": 5,
+  "magnitudes_torque_timing_current_values_preserved": true,
+  "prediction_rows_checked": 24000,
+  "original_zero_labels_retained": true,
+  "protocol_hash": "cb3f233410eaedd24ccd8af897e27e2ab8a303801005c468531880d461ef6ea5"
+}

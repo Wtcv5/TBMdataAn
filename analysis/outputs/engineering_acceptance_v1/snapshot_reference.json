@@ -1,0 +1,13 @@
+{
+  "status": "verified",
+  "date": "2026-11-01 Asia/Shanghai",
+  "scope": "Complete analysis scripts/results/caches/models,excluding Python caches;raw source files remain covered by prior verified full workspace backup.",
+  "snapshot": "F:\\WTC\\TBM11\\_backups\\engineering_evidence_20261101_152642",
+  "files": 2286,
+  "bytes": 692342879,
+  "all_files_sha256_readback": true,
+  "manifest_sha256": "37d63f350a4195e3c20df38014d55bafcd81af879759446e5c013c1764d3eff5",
+  "frozen_baseline_checkpoints_verified": 15,
+  "new_neural_fits": 0,
+  "new_acceptance_scores": 0
+}

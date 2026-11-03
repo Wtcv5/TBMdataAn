@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "new_neural_fits": 0,
+  "actual_source_diagnostic_fits": 10,
+  "new_source_conditions": 7,
+  "deterministic_recomputations": 3,
+  "inference_only_permutations": 5,
+  "all_prediction_rows_checked": 72000,
+  "prior_metrics_reproduced": 9,
+  "same_current_values_torque_timing": true,
+  "original_zero_labels_retained": true,
+  "input_hashes_unchanged": true,
+  "protocol_hash": "dfee44ec28fa6b270e7702e9e93cd606c367b7d518be7790d41a654a7f92ed9f"
+}

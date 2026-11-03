@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "new_neural_fits": 30,
+  "reused_source_checkpoints": 5,
+  "source_retraining": 0,
+  "all3209parameters": true,
+  "input_hashes_unchanged": true,
+  "protocol_hash": "8fb813630409e7999ac0d7afaa78fa2e127abaacdcdd61afda40990e6d7c3780",
+  "independent_final_test": false
+}

@@ -1,0 +1,21 @@
+{
+  "mean": [
+    0.011591366492211819,
+    -0.20679937303066254,
+    0.02111358940601349,
+    -0.11555137485265732,
+    -0.018868643790483475,
+    -0.0460808128118515
+  ],
+  "std": [
+    0.05000000074505806,
+    0.6828915476799011,
+    0.06261923909187317,
+    0.8612181544303894,
+    0.13869380950927734,
+    1.2436507940292358
+  ],
+  "definition": "Current and mean log(setpoint)-log(measurement) for n/v, plus first-last change divided by observed history span in minutes; six features",
+  "donor": "Nearest last observed normalized F/T/n/v among100target training windows; exclude same example for training; all stale heldout contexts predate heldout queries",
+  "caveat": "Numerical tracking-state discrepancy, candidate units/semantics; no causal actuator or geology identification"
+}

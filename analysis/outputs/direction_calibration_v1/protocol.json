@@ -1,0 +1,40 @@
+{
+  "question": "Do source F/n direction contrasts require target calibration, and does calibrated contrast have independent predictive value?",
+  "frozen_networks": "5existing source3209parameter GRUs,zero training or parameter updates; direction protection experiment remains closed",
+  "decomposition": "f=predicted raw log torque increment;fr=same predictor at Fn-sign-reflected input;even=(f+fr)/2;direction=(f-fr)/2",
+  "scope": "Statistical directional contrast of a frozen predictor,not true causal response or physical odd symmetry",
+  "fit_budget": "Only100existing target training labels;1000validation/3000development never fit or select calibration",
+  "primary": "direction_affine:even+beta+alpha*direction versus same2parameter output_affine and even_affine, plus frozen source and5direction-sign nulls; report both validation/development",
+  "controls": [
+    "source_no_calibration",
+    "even_no_calibration",
+    "persistence",
+    "direction_gain1parameter",
+    "source_output_offset1parameter",
+    "direction_affine2parameters",
+    "whole_output_affine2parameters",
+    "even_affine2parameters",
+    "5direction_affine_signnull2parameters"
+  ],
+  "objective": "Fixed least absolute deviation of log increments on100training points;univariate weighted median or2parameter linear program;no shrinkage/grid/bounds/validation tuning",
+  "coefficient_scope": "Learned target calibration coefficients are diagnostic tools,not a proposed hand-weighted network or algorithm innovation",
+  "null": "Fixed5Rademacher seeds401..405 applied to source direction feature on each target split;retain even term,absdirection,currenttorque,time,budgets;no outcome used for randomization",
+  "stability": "200training-day block refits for2parameteralpha/beta;1000training-day bootstraps for1parameteralpha;leave-one-training-day-out2parameter refits;no heldout refits",
+  "decision": "Continue complex direction-response design only if calibrated direction supplies consistent validation/development gain over frozen/no-direction/generic equal-budget calibration and nulls, with train coefficient support. Otherwise close this mechanism branch.",
+  "uncertainty": "Day-block descriptive intervals; vieweddevelopment and5source seeds are not independent machines. Do not require significance or allseed wins as sole criterion.",
+  "normalization": "Same100target-training-label original protocol;not23label,notzero-label",
+  "information_time": "Source offline pretraining before targetvalidation,notonline-query causality at earlytargettraining dates",
+  "input_hashes": {
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "F:\\WTC\\TBM11\\analysis\\extract_direction_calibration.py": "3895ee0854fd09d8c1bf097145d55ccee1a5e3979ae7718dbc51a2b4fd210db0",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\models\\source_42.pt": "70f09339c2ecc4b91b6bb576ade50bcb43ff475a727adb44e346393e618eb086",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\models\\source_43.pt": "1ce861406068f0217011e077f771a92ba920decd249e92610932af3aa2fdb4ee",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\models\\source_44.pt": "fd6d5dd4c2d43f04d47cc7ea211cd0895d4c2ac0c323483767ee94525c920240",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\models\\source_45.pt": "0991a3e4f842ab450710bde3cef7ec4be6fde152c03fa09bf7edfeb04ba7fbd9",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\models\\source_46.pt": "97041c68d62492c15136357ac6314a8bd3f36717036f47ebb97024b7e27495a8"
+  },
+  "new_neural_fits": 0,
+  "independent_final_test": false
+}

@@ -1,0 +1,16 @@
+{
+  "python": "3.11.7 | packaged by Anaconda, Inc. | (main, Dec 15 2023, 18:05:47) [MSC v.1916 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "torch": "2.15.0+cpu",
+    "scikit-learn": "1.2.2",
+    "pyarrow": "14.0.2",
+    "matplotlib": "3.8.0",
+    "openpyxl": "3.0.10",
+    "joblib": "1.2.0",
+    "threadpoolctl": "2.2.0"
+  },
+  "device": "CPU",
+  "training_threads": 2
+}

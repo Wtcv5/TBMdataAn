@@ -1,0 +1,33 @@
+{
+  "primary": "all_segments",
+  "variants": [
+    "short_baseline",
+    "latest_segment",
+    "all_segments"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "input_hashes": {
+    "segmented_context_v1\\query_manifest.csv": "770342d5120793d7e443aaad1696e3dd5af4561e126abffca4f3755505c2e32c",
+    "segmented_context_v1\\context_dataset.npz": "2481fa59876b357f479977e02c637444c94fc05e549fbc3ba56d8db2ef645242",
+    "segmented_context_v1\\data_config.json": "37da6f3a4348d5a5d9bf9f1ea95d4302ce17114f50b7544c4d29696d012456e0",
+    "paired_memory_v0\\development_dataset.npz": "19736801da01bc9d5a7a7386de030570dfc2106aa80215ca590cc1bf3a30870b",
+    "paired_memory_v0\\config.json": "886166343270f13698d4668077b1293702d8978c8f601d942b401391c675cfa6",
+    "mechanism_probes_v1\\predictions.csv": "6b89585f57d8ad3491ed4aefd1306da1a0b4eaf2e35a7ba8c8e85446fd601cf4"
+  },
+  "split_counts": {
+    "train": 91,
+    "validation": 30,
+    "evaluation": 32
+  },
+  "mechanism": "Plain shared GRU per valid segment with zero initial state; uniform mean segment representations; nonlinear decoder with unchanged short-history/source readout",
+  "controls": "5min source attention; latest continuous segment only; all valid30min segments. Same queries; baseline7145/context7158 active parameters",
+  "training": "AdamW .002/.001, joint standardized log F/T SmoothL1, batches at most16, max150, validation patience20",
+  "decision": "Evidence for added context requires lower mean torque MAE than BOTH controls in BOTH validation and development evaluation, >=3/5 paired seed wins each; report force regressions",
+  "caveat": "Data representation screening with ordinary baselines, not proposed algorithmic novelty or independent final test"
+}

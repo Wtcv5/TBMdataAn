@@ -1,0 +1,11 @@
+{
+  "input_hashes": {
+    "TBM9_commands.parquet": "deca2a6f76950cae5ae0869524515983630cd3bfa634b2c5a5b2c3a97a24a873",
+    "TBM10_commands.parquet": "d4d502a971f41dde6add4d425af44e961380eb83462d5cc34547e894255f2773"
+  },
+  "history": "Current and previous3 true observations; command-candidate and core valid; same file;0<dt<=60; running query",
+  "label": "First observed torque at20..25s, no interpolation; future commands never used; zero labels retained; no invalid core or long gap bridged",
+  "split": "Original fixed chronological boundaries; target label before next boundary",
+  "meaning": "Coverage audit for a response-knowledge probe, not a new model result or the5m main task",
+  "limitation": "Adjacent windows correlated; candidate command semantics not certified"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "metrics_recomputed": 60,
+  "all30checkpoints_replayed": true,
+  "frozen_parameter_checks": 180,
+  "initial_adapter_identity_checks": 15,
+  "unused_context_isolation_checks": 40,
+  "context_scaling_training_only": true,
+  "stale_heldout_contexts_from_training_past": true,
+  "input_hashes_unchanged": true,
+  "target_training_labels": 100,
+  "target_validation_labels": 1000,
+  "no_update_source_still_uses_target_scaling": true
+}

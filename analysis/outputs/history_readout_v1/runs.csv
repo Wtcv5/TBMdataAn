@@ -1,0 +1,16 @@
+model,seed,origin,epochs,best_epoch,parameters_with_gradient
+final_state,42,reused_long_history,44,24,7145
+final_state,43,reused_long_history,48,28,7145
+final_state,44,reused_long_history,40,20,7145
+final_state,45,reused_long_history,87,67,7145
+final_state,46,reused_long_history,40,20,7145
+uniform_readout,42,trained_v1,90,70,7158
+uniform_readout,43,trained_v1,55,35,7158
+uniform_readout,44,trained_v1,102,82,7158
+uniform_readout,45,trained_v1,112,92,7158
+uniform_readout,46,trained_v1,80,60,7158
+learned_readout,42,trained_v1,78,58,7158
+learned_readout,43,trained_v1,61,41,7158
+learned_readout,44,trained_v1,67,47,7158
+learned_readout,45,trained_v1,111,91,7158
+learned_readout,46,trained_v1,114,94,7158

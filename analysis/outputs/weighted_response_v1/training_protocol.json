@@ -1,0 +1,18 @@
+{
+  "input_hashes": {
+    "response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "source_relevance_v1\\selection.npz": "35a4881a42083ca1c634e0be7432e7de1d82f086355db59b5b49f35d5194f2bc",
+    "conditional_source_v1\\selection.npz": "0b028430d97f8f9823a539927bcf08d2b66ff1d2a699127c1729a24550907834",
+    "conditional_source_v1\\metrics.csv": "377814481cfb7053d654deca75e491567d4797ebdf1b4614e1bd6b458cf495b5",
+    "conditional_source_v1\\predictions.csv": "183915784b5e1ea31bf30d2c0b73902af88a55d0ff9f51ba23a29c33bf786769"
+  },
+  "source_windows": 5000,
+  "target_training_labels": 100,
+  "target_validation_labels": 1000,
+  "mechanism": "Source SmoothL1 per-example loss multiplied by exp(domain score), globally normalized to mean1; no clipping, temperature, prediction mixing or target heldout score fitting.",
+  "rationale": "Conditional score approximates log target/source conditional-response density ratio under ideal balanced domain classifiers. Conditional-only weighting preserves source-history coverage; does not exactly estimate target joint risk.",
+  "controls": "Uniform full-source5000 reused; marginal-input density-ratio weights; permuted-target-response conditional weights; prior hard conditional1000 reused.",
+  "optimization": "Same 5000 examples each epoch, same shuffled minibatches, max60epochs/patience10/source validation, same target fit as prior experiments. Early stopping can yield different total updates.",
+  "caveat": "Development evaluation has been examined repeatedly; estimated ratios can be poorly calibrated. Target100training labels used by conditional selector and normalization."
+}

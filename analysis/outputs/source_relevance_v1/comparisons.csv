@@ -1,0 +1,13 @@
+stage,split,reference,improvement_percent,winning_seeds
+source_only,evaluation,full_source,-9.928900044380118,0
+source_only,evaluation,random_source,2.020570765261376,5
+source_only,evaluation,shuffled_relevance,-5.439672203853152,0
+source_only,validation,full_source,-5.162535806679491,0
+source_only,validation,random_source,1.6717715482000295,4
+source_only,validation,shuffled_relevance,-0.309708665057995,1
+target_adapted,evaluation,full_source,-9.88906258244886,0
+target_adapted,evaluation,random_source,1.0160814658527695,3
+target_adapted,evaluation,shuffled_relevance,-7.667099866618643,0
+target_adapted,validation,full_source,-5.356700325428787,0
+target_adapted,validation,random_source,1.2511296135790384,4
+target_adapted,validation,shuffled_relevance,1.4954782626281915,5

@@ -1,0 +1,15 @@
+direction,group,n,zeros,passed
+TBM5_to_TBM6,source_train,5000,0,True
+TBM5_to_TBM6,source_validation,800,0,True
+TBM5_to_TBM6,target_train_100,100,0,True
+TBM5_to_TBM6,target_train_500,500,0,True
+TBM5_to_TBM6,target_train_1000,1000,0,True
+TBM5_to_TBM6,target_validation,1000,3,True
+TBM5_to_TBM6,target_evaluation,3000,9,True
+TBM6_to_TBM5,source_train,5000,4,True
+TBM6_to_TBM5,source_validation,800,7,True
+TBM6_to_TBM5,target_train_100,100,0,True
+TBM6_to_TBM5,target_train_500,500,2,True
+TBM6_to_TBM5,target_train_1000,1000,2,True
+TBM6_to_TBM5,target_validation,1000,0,True
+TBM6_to_TBM5,target_evaluation,3000,0,True

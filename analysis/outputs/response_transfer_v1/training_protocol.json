@@ -1,0 +1,32 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "variants": [
+    "target_only_full",
+    "transfer_full",
+    "target_only_no_commands",
+    "transfer_no_commands",
+    "transfer_shuffled_commands"
+  ],
+  "input_hashes": {
+    "dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "history_lineage.csv": "c44eb267b7cd7b6130027d935ef467e20a5f012bf40e0afed2b1f884ba0d99ed",
+    "command_permutations.csv": "6487775518c170503a76ec6129837cf2d36c4da53d72d2237b8466dd20368f9b"
+  },
+  "target_label_budget": 100,
+  "primary": "transfer_full vs target_only_full on target evaluation raw torque MAE; report paired seeds and daily uncertainty",
+  "mechanism_controls": "2x2 target-only/transfer and commands/no-commands; additional source command-trajectory permutation",
+  "architecture": "Shared7input GRU24 -> MLP24/32/1 predicts standardized log torque increment; all3209parameters",
+  "source_fit": "60epochs max, source-training-period validation patience10, AdamW .001/.0001, batch128, clip1",
+  "target_fit": "100epochs max, target validation patience15, AdamW .0005/.0001, batch16, clip1; epoch0 eligible for all groups",
+  "stopping": "Jointly report validation-selected checkpoints; no architecture or hyperparameter search on evaluation",
+  "conceptual_scope": "Predictive operational-response transfer. Controls observational, no causal or geological interpretation; this20s task is separate from5m primary prototype",
+  "interpretation": "Accept useful repeatable error reduction in this fixed-budget setting; generic transfer benefit alone does not prove command-specific knowledge"
+}

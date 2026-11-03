@@ -1,0 +1,14 @@
+{
+  "purpose": "Separate static current operating-condition information from historical operation/load trajectory information",
+  "trigger": "Initial fixed probes show source-only full beats inertia, while target diagnostic readout fails. Broad torque-conditional replacements have high donor distance tail.",
+  "models": [
+    "Source torque history + current F,n,v,n_set,v_set repeated over past positions",
+    "Source torque history + current F,n,v repeated, no commands",
+    "Narrow source null: nearest within-day exact-timing torque donor; replace only distance <=source-nearest75pct"
+  ],
+  "frozen": "Same5000source windows,100target scaling,28input columns,80iterations7leaves absolute-error HistGB. No target labels fitted or validation selection.",
+  "comparisons": "Direct frozen source predictions against pure inertia, current-state controls, full histories, no-command histories,5broad nulls and narrow null. Report day blocks and original future zero labels.",
+  "inference": "If current-state model equals or beats historical full response, do not claim temporal operation-response transfer; if nulls do not reduce accuracy, do not claim aligned operating information established.",
+  "status": "Follow-up diagnostic, predeclared before these3fits; not an independent confirmation of the preceding experiment",
+  "new_neural_fits": 0
+}

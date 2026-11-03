@@ -1,0 +1,12 @@
+{
+  "status": "closed_no_consistent_independent_prediction_gain",
+  "primary_gate_passed": false,
+  "primary_cells": 20,
+  "winning_cells": 14,
+  "action": "Stop this regime-head candidate; do not tune groups, heads, thresholds or losses on current development.",
+  "independent_test": false,
+  "new_neural_fits": 100,
+  "historical_total": 621,
+  "historical_previous": 521,
+  "accounting": "One new bidirectional fixed experiment,100fits:40augmented source+60target;10base source checkpoint reuses. Frozen evaluation does not count as training."
+}

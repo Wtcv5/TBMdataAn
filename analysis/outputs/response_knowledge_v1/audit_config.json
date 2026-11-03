@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "backup": "F:\\WTC\\TBM11\\_backups\\before_response_transfer_20261030_181421",
+  "input_hashes": {
+    "analysis\\outputs\\file_audit.csv": "34b10041fda8e00017457ed8b6fb2d27c467bd2047c7bfcffc16ba96fd8e6a96",
+    "analysis\\outputs\\p0\\trusted_sources.csv": "141eb8aa2cedbc2690b40a69a93f7bf0d2ea2a694278db6b4afdbefce677ec3f",
+    "analysis\\outputs\\engineering_transfer_v1\\query_manifest.csv": "efd621458fe9290b4861941219de76aa31e4b7c5188128258a63b564850a8431",
+    "analysis\\outputs\\g0_layout_probe\\TBM10_position_candidates.parquet": "ef646aace3ea028b2a201ebfecb9a246f329b9578747ccd1a585cb8dac6b6ffe",
+    "analysis\\outputs\\canonical\\TBM10-2023-6f-\u4f2f\u8212\u62c9\u5cad\u5de6\u7ebf.parquet": "b2eff3d7f10fb131af9da4a68ae0f417a1401f6d57b4ecc261730b9e99bbc9fa",
+    "analysis\\outputs\\canonical\\TBM10-2024-6f-\u4f2f\u8212\u62c9\u5cad\u5de6\u7ebf.parquet": "411c1c28708391a8889cbd66f7c6e055af8a000419914bf61bd795ab2e4ae0d1",
+    "analysis\\outputs\\g0_layout_probe\\TBM9_position_candidates.parquet": "a44183b1e4d9ea76e57e547c346346a48a1ae4fc688fb53200b7ec31375564a7",
+    "analysis\\outputs\\canonical\\TBM9-2023-6f-\u4f2f\u8212\u62c9\u5cad\u53f3\u7ebf.parquet": "269bfd8ede5f3b70837047540a8f1d982b37b3a6ca0601d37fb6e92843591167",
+    "analysis\\outputs\\canonical\\TBM9-2024-6f-\u4f2f\u8212\u62c9\u5cad\u53f3\u7ebf.parquet": "df272f24ce3583f3ad04a69df8c4c4f8bbbac03da80dccd1213fe551f01cc83c"
+  },
+  "source_files": 603,
+  "candidate_rule": "P0 n_state ok, finite nonnegative commands, n_set within prior0..12 plausibility range, valid core row; still requires command-semantic verification",
+  "research_object": "Empirical command/load-conditioned torque response, not geological truth or identified causal control law",
+  "leakage_boundary": "Target query-past history and source already-completed cell; no future target commands admitted",
+  "limitations": [
+    "Observed commands may be operator/endogenous decisions",
+    "P0 n_state ok does not independently certify command fields",
+    "Training delta correlations are descriptive, not response causality",
+    "Shifted/suspect fields are not repaired from target predictions"
+  ]
+}

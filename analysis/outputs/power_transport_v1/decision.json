@@ -1,0 +1,16 @@
+{
+  "status": "rejected_no_independent_power_constraint_gain",
+  "hypothesis": "Sparse-label power-covariant2scale coordinate transport of frozen source response shape",
+  "one_hypothesis_only": true,
+  "new_GRU_fits": 25,
+  "lowdim_transform_fits": 40,
+  "new_architecture": false,
+  "source_backbone_parameters": 3209,
+  "proposed_domain_parameters": 2,
+  "result": "Does not beat same2parameter untiedF/T transport on either direction;reverse generic outputcalibration also better. Do not claim physical tying produces independent gain.",
+  "physical_scope": "Dimensional covariance hypothesis only;notcertifiedenergyconservation,identifiedgeometry or net cutter power",
+  "novelty_established": false,
+  "independent_final_test": false,
+  "closed_direction_branch_reopened": false,
+  "further_changes_in_this_trial": false
+}

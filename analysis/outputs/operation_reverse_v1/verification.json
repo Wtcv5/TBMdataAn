@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "new_neural_fits": 0,
+  "new_source_diagnostic_fits": 10,
+  "prediction_rows_checked": 44000,
+  "original_stop_labels_retained": true,
+  "source_labels_mature_before_target_validation": true,
+  "protocol_hash": "d480d531bc44a891d8001ed7318fab62aa43ca0b34ab5bc94765a024570d5a50",
+  "independent_final_test": false
+}

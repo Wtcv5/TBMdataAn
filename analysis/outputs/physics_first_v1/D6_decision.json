@@ -1,0 +1,18 @@
+{
+  "status": "decision_recorded",
+  "phase": "D6 evidence gate; stages executed in sequence within current session, not ten elapsed days",
+  "local_physical_transfer": "insufficient_support",
+  "local_neural_expansion": "not_started",
+  "positive_clue": "On predeclared common-support20s cohort13development windows4sections, correct source diagnostic230.82MAE vs248.46global",
+  "reasons": [
+    "Only5training9validation13developmentwindows; validation covers1section",
+    "Correct source does not beat global-matched control on validation",
+    "Low-variation subset does not improve over global response on development",
+    "Contemporaneous F,p,n response comparison lacks a common-support validation cohort",
+    "Units, synchronous acquisition, common chainage/geology not externally certified"
+  ],
+  "retained_engineering_method": "Existing3209parameter global response GRU pretraining and target adaptation; historical100label protocol only",
+  "final_new_local_physics_network": null,
+  "neural_fits_this_phase": 0,
+  "TUST_status": "Not ready for a novel physical local-transfer claim. Existing predictive transfer and diagnostic clue support continued scoped investigation, not submission readiness."
+}

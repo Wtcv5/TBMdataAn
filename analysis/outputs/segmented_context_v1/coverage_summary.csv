@@ -1,0 +1,4 @@
+split,queries,median_segments,max_segments,median_points,minimum_points
+evaluation,32,2.0,15,107.0,54
+train,91,2.0,4,93.0,62
+validation,30,2.0,18,107.0,76

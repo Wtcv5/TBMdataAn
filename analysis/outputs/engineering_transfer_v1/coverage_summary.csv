@@ -1,0 +1,4 @@
+split,False,True
+evaluation,5,32
+train,14,94
+validation,1,30

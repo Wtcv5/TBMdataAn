@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "nested_budgets_verified": [
+    100,
+    500,
+    1000
+  ],
+  "heldout_windows_identical": true,
+  "common100sample_scaling": true,
+  "metric_rows_recomputed": 120,
+  "all60checkpoint_evaluations_replayed": true,
+  "budget100_reuse_matches": true,
+  "frozen_parameter_checks": 180,
+  "monthly_metrics_recomputed": 480,
+  "validation_only_model_selection": true,
+  "input_hashes_unchanged": true
+}

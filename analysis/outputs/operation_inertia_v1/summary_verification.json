@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "all_prediction_rows_checked": 100800,
+  "original_stop_labels_retained": true,
+  "unique_conditions": 22,
+  "actual_fits": 30,
+  "narrow_replaced_fraction": 0.6916,
+  "narrow_operation_change_median": 0.089619275,
+  "source_only_results_and_target_readout_results_separated": true,
+  "note": "All intervals descriptive day blocks on repeatedly viewed cohorts; donor matching approximate; no causal or independent test certification"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "metrics_recomputed": 60,
+  "checkpoint_predictions_recomputed": 315,
+  "original_histories_matched": 156,
+  "input_hashes_unchanged": true,
+  "same_queries_all_variants": true,
+  "active_parameters_all_models": 7145,
+  "causal_history_timestamps": true,
+  "sensitivity_caveat": "Zero standardized values mean training mean in log space; perturbations can be out of distribution. Gradients are local sensitivity, not information utility or causal proof."
+}

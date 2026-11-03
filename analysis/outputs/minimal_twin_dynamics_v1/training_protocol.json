@@ -1,0 +1,38 @@
+{
+  "input_hashes": {
+    "minimal_twin_dynamics_v1\\source_dataset.npz": "78a826d73a8d9885ae08d5d46ca75e85310a6dbb70dd88edc7ab9d8e63b9dc48",
+    "twin_operator_transport_v1\\dataset.npz": "d201bd5be1e7ff3603ef2700c724dd42013039a4e6a156534156d8f04143094b",
+    "twin_operator_transport_v1\\data_config.json": "63812049b1aa5aaf8eb351ba7131d60bdc590d9dc8cea795f4471e72e9aca013",
+    "twin_operator_transport_v1\\query_manifest.csv": "38b52fb4baa382dab3d1273c4050562cc5d2131724439d80038a7fc707746f23"
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "lambda_grid": [
+    0.0,
+    0.001,
+    0.1,
+    1.0
+  ],
+  "source_parameters": 521,
+  "target_dynamic_parameters": 2,
+  "target_training_labels": 23,
+  "target_validation_labels": 90,
+  "source_training": "5000train/800source-validation; AdamW .001/wd.0001; batch128;40epochs max;patience8;source validation SmoothL1 only; real nominal20s horizon",
+  "target_fitting": "Frozen source; global device-pair alpha, not per-section alpha; mean standardized-log SmoothL1 + lambda/2||alpha||^2; L-BFGS-B max60 from0;lambda picked by target validation raw MAE, with zero-update candidate",
+  "models": [
+    "source_no_update",
+    "dynamic_two",
+    "output_two",
+    "unconstrained_damping_two",
+    "wrong_section_no_update",
+    "dynamic_two_wrong_section",
+    "persistence"
+  ],
+  "diagnostic": "Training-only Jacobians at0andfittedalpha; raw and column-normalized singular values; section deletion refits only at validation-selected seed/lambda; stop-zero deletion diagnostic",
+  "interpretation": "Smallness and numerical rank do not establish identifiability, originality, physical parameter meaning or superiority to the untrained8325prototype"
+}

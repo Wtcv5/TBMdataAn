@@ -1,0 +1,11 @@
+split,reference,improvement_percent,winning_seeds
+validation,full_finetune,-1.6149757226734396,1
+validation,source_zero_shot,0.8858188583965809,4
+validation,head_only,-0.5227585322112205,2
+validation,generic_adapter,-0.2469389360584051,2
+validation,stale_tracking_adapter,-1.0601645320689856,1
+evaluation,full_finetune,-1.877296962046171,1
+evaluation,source_zero_shot,-4.49970392930612,0
+evaluation,head_only,-1.3079457110799053,1
+evaluation,generic_adapter,-1.0860979015894445,2
+evaluation,stale_tracking_adapter,-1.8455542293369431,2

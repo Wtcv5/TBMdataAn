@@ -1,0 +1,6 @@
+kind,group,rows,raw_valid,slow,future_zero
+archive,source_archive,5296,4820,1901,15
+query,target_evaluation,668,586,31,5
+query,target_train,23,19,6,1
+query,target_validation,90,87,7,0
+source,source_train,5000,4495,2045,15

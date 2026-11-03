@@ -1,0 +1,17 @@
+split,target,comparator,paired_mean_relative_improvement_percent,paired_win_seeds,seeds
+validation,F,source_attention_matched,-25.648091738465418,1,5
+validation,F,context_memory_matched,-8.404914030489973,3,5
+validation,F,paired_shuffled_source,0.13063762781460708,3,5
+validation,F,paired_no_entry_state,-16.532046611467955,2,5
+validation,T,source_attention_matched,1.9489134351181583,4,5
+validation,T,context_memory_matched,1.0334203069075643,4,5
+validation,T,paired_shuffled_source,-1.172712067368209,4,5
+validation,T,paired_no_entry_state,0.6952206103134385,4,5
+evaluation,F,source_attention_matched,-19.947297566586307,0,5
+evaluation,F,context_memory_matched,28.961128644237146,5,5
+evaluation,F,paired_shuffled_source,0.6217401093987319,3,5
+evaluation,F,paired_no_entry_state,-1.9201893037743418,2,5
+evaluation,T,source_attention_matched,0.5230065519930548,3,5
+evaluation,T,context_memory_matched,8.458710751863228,5,5
+evaluation,T,paired_shuffled_source,0.18514473715221857,4,5
+evaluation,T,paired_no_entry_state,1.6323047853930377,3,5

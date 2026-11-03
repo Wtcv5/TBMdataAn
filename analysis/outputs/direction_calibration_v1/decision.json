@@ -1,0 +1,19 @@
+{
+  "status": "closed_no_stable_independent_calibration_gain",
+  "new_neural_fits": 0,
+  "new_source_fits": 0,
+  "reused_source_checkpoints": 5,
+  "main_calibration_fits": 50,
+  "training_stability_refits": 6285,
+  "direction_alpha_min": 0.7199734295641923,
+  "direction_alpha_max": 0.9407707769711618,
+  "training_alpha_intervals_cover_one": 5,
+  "direction_weight_ESS_min": 10.88310205088452,
+  "direction_weight_ESS_max": 12.70969145129845,
+  "primary_comparison_passed": false,
+  "stop_complex_direction_algorithms": true,
+  "conclusion": "Target training estimates suggest directional shrinkage but do not establish a necessary or independently valuable direction-specific calibration; generic output calibration is better on both target splits. Close direction-response complex-method branch under user stop rule.",
+  "retained_findings": "Source-data benefit and earlier predictive sign-feature evidence remain; no identified physical direction-response law or new algorithm follows from them.",
+  "projection_protection_experiment": "ended;notreopened",
+  "independent_final_test": false
+}

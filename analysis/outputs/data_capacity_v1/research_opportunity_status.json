@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-02",
+  "status": "resource_audit_completed",
+  "raw_data_rich": true,
+  "raw_csv_files": 1531,
+  "raw_rows": 7628284,
+  "rebuilt_standard_rows": 6608202,
+  "valid_active_rows_all9": 989726,
+  "valid_active_rows_major5": 985137,
+  "recommended_development_tasks": [
+    "TBM5_to_TBM6_and_reverse_common_F_T_n_v_time20s",
+    "TBM9_or_TBM10_to_TBM8_pre_target_source_history"
+  ],
+  "old_regime_branch_status": "closed_no_consistent_independent_prediction_gain",
+  "old_result_rewritten": false,
+  "new_task_model_effectiveness": "not_yet_tested",
+  "independent_test_certified": false,
+  "new_neural_fits": 0,
+  "new_predictions": 0,
+  "new_acceptance_scores": 0,
+  "historical_neural_total": 651,
+  "interpretation": "Missing independent acceptance data for the frozen TBM9task does not block new-task development using existing machines;old baselines/data exposure retained."
+}

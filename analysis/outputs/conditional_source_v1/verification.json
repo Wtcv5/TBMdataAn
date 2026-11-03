@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "selector_checkpoints_replayed": 6,
+  "response_checkpoints_replayed": 60,
+  "metrics_recomputed": 120,
+  "target_training_labels": 100,
+  "target_validation_labels_for_forecast_stopping": 1000,
+  "identical_source_day_quotas": true,
+  "permutation_preserves_fold": true,
+  "input_hashes_unchanged": true,
+  "caveat": "Selector folds exclude scoring days from gradient updates, but use those training-only days for early stopping; not a fully nested out-of-fold density-ratio evaluation."
+}

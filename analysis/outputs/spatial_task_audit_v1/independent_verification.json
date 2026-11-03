@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "immutable_labels_reconciled": 156,
+  "duration_partitions_reconciled": 156,
+  "past_coverage_rows_checked": 156,
+  "input_hashes_unchanged": true,
+  "trained_models": 0,
+  "caveat": "Endpoint-defined interval proxies do not reconstruct exact operational duration or causal geology"
+}

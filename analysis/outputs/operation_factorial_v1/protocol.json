@@ -1,0 +1,22 @@
+{
+  "question": "Which of F,n,v sign-information channels contribute beyond magnitude/current states/torque inertia, and do benefits survive temporal/stop auditing?",
+  "design": "All8subsets of signed F/n/v deviations. Every channel magnitude, currentF/n/v, fullT history and timing retained; absent sign replaced by absolute deviation, not channel deletion.",
+  "fixed": "Same5000source labels,28features,80iteration7leaf absolute-error HistGB,min10leaf,L2.1,no target fit,tuning or subset selection",
+  "budget": "Existing100target-training-label normalization;1000validation/3000development all original windows; not23label or zero-label",
+  "primary": "Full signed vs full unsigned; factorial per-sign information contributions and complete8subset table; do not select a new best subset on development.",
+  "attribution": "Exact3feature Shapley allocation of per-sample absolute-error reduction across8fixed source models; diagnostic, not physical force contribution or algorithmic transfer weights.",
+  "robustness": "All calendar-month development summaries,day-block uncertainty and leave-one-day-out gains. Future-zero vs positive-label audit is retrospective accounting only, never prediction-time gating or label deletion.",
+  "limitations": [
+    "Signs correlated and some sign subsets may be ambiguous physical states",
+    "Finite-tree representation bias persists",
+    "Shapley interactions are predictor ablation effects, not physical coupling identification",
+    "Viewed development, not independent confirmation"
+  ],
+  "input_hashes": {
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "F:\\WTC\\TBM11\\analysis\\probe_operation_sign_factorial.py": "0086fe05a5c238e1c7c76aea0dae0389e7bb5bed018d01ebb824c24d2e296ffe"
+  },
+  "new_neural_fits": 0
+}

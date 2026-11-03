@@ -1,0 +1,11 @@
+seed,group,MAE
+42,target_validation,306.97477403347955
+42,target_evaluation,255.89411481418227
+43,target_validation,308.164753946488
+43,target_evaluation,261.8269993934848
+44,target_validation,306.46867645671546
+44,target_evaluation,248.62534559207376
+45,target_validation,311.1808336287643
+45,target_evaluation,253.82252444280226
+46,target_validation,308.71034682943184
+46,target_evaluation,248.8439879170876

@@ -1,0 +1,11 @@
+direction,group,windows,history_observations,zeros,passed
+TBM10_to_TBM9,source_train,5000,20000,15,True
+TBM10_to_TBM9,source_validation,800,3200,2,True
+TBM10_to_TBM9,target_train,100,400,1,True
+TBM10_to_TBM9,target_validation,1000,4000,5,True
+TBM10_to_TBM9,target_evaluation,3000,12000,8,True
+TBM9_to_TBM10,source_train,5000,20000,11,True
+TBM9_to_TBM10,source_validation,800,3200,3,True
+TBM9_to_TBM10,target_train,100,400,0,True
+TBM9_to_TBM10,target_validation,1000,4000,3,True
+TBM9_to_TBM10,target_evaluation,3000,12000,12,True

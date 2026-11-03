@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-02",
+  "task_id": "twin56_regime_v1",
+  "scope": "New five-input retrospective development task;not certified independent evaluation;old TBM9/10regime rejection preserved",
+  "primary_direction": "TBM5_to_TBM6",
+  "secondary_direction": "TBM6_to_TBM5",
+  "directions": [
+    "TBM5_to_TBM6",
+    "TBM6_to_TBM5"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "budgets": [
+    100,
+    500,
+    1000
+  ],
+  "inputs": [
+    "F",
+    "T",
+    "n",
+    "v",
+    "relative_time_minutes"
+  ],
+  "history_steps": 4,
+  "horizon": [
+    20,
+    25
+  ],
+  "same_source": true,
+  "max_gap_seconds": 60,
+  "retain_future_zero": true,
+  "normalization": "Only sampled100target-training histories/labels;fixed across budgets. log1p4signals;time minutes unchanged;label std floor.05,input std floor.05.",
+  "splits": "Use data_capacity_v1 input-time-only60/20/20target boundaries;source labels mature before targetvalidation history;source80/20active days. No prediction errors used.",
+  "sampling": "Day-balanced fixed seed20261102, source5000/800,target100subset500subset1000/validation1000/evaluation3000;existing nonoverlap indexes. Same complete evaluation queues for all.",
+  "regime": "Current-minus-mean-past3 absolute differences in standardized log history divided by source-training observationIQR,floor<=1e-8to1;Fn=max(F,n),T separate;source-training75pct thresholds;strict>;encoding0R1,1R3,2R2,3R4. No target/budget retuning.",
+  "architectures": {
+    "base": 3065,
+    "regime": 3165,
+    "bias": 3069,
+    "uniform": 3165,
+    "random": 3165,
+    "lstm": 3089
+  },
+  "architecture_detail": "GRU5to24+Linear24to32 GELU Linear32to1;regime4x(24+1)zero-output correction;bias4;uniform24to4noBias+tanh+4zeroReadout;LSTM5to21+21to32to1.",
+  "source_fit": "Six kinds jointly learn own source models:SmoothL1standardized logdelta,AdamWlr.001wd.0001,batch128,max60,patience10,clip1,sourcevalidation same loss;seed reset per fit.",
+  "target_fit": "All parameters train;raw torqueMAE/fixed100targettraining meanTorque,AdamWlr.0005wd.0001,batch16,max100,patience15,clip1,validation rawMAE,epoch0eligible;seed reset paired batch order.",
+  "target_models": {
+    "G0": "base",
+    "G1": "base",
+    "R0": "regime",
+    "R1": "regime",
+    "R_reset": "regime",
+    "R_perm": "regime",
+    "B1": "bias",
+    "U1": "uniform",
+    "N1": "random",
+    "L0": "lstm",
+    "L1": "lstm"
+  },
+  "frozen_models": {
+    "GS": "base",
+    "RS": "regime",
+    "LS": "lstm"
+  },
+  "factorial": "G0,G1,R0,R1;I=(E_R0-E_R1)-(E_G0-E_G1),paired per-day uncertainty;do not compare R1onlytoG0.",
+  "head_controls": "R1/R_reset/R_perm share exact same jointly trained source checkpoint per seed and direction. Only correction heads retained/zeroed/permuted[1,2,3,0];pre-adaptationcore and original head hashes equal. Save pre-adaptation states and all tensor checks.",
+  "random_control": "Fixed no-label permutations within each split. Target nested-budget shells100,500minus100,1000minus500 permuted separately:exact class frequencies per budget and stable assignments for shared windows. Offline negative control only.",
+  "statistical": "Ridgealpha1svd squared standardizeddelta;HistGBabsolute standardizeddelta,lr.1,7leaves,min10,L2.1,maxbins255,60source/100targetrounds,externalrawMAEprefix selection10/15patience. Target-only/source-only/equal-domain-weight source+target pooling,not neural fine-tuning. Deterministic fits once.",
+  "primary": "Budget100TBM5toTBM6:R1validationMAE<G1;development relativeMAEimprovement>=2pct;development not worse thanP,GS,validation-selected nonregimeBstar. Threshold is a development-design target,not engineering tolerance.",
+  "mechanism": "R1beatsB1,U1,N1invalidation/development;factorialIpositive;R1beatsR_reset,R_permbothsplits. Allcontrasts reported with day-block intervals;positive means with intervals crossing0 remain uncertain.",
+  "secondary": "Reverse direction and500/1000budgets are preset scope analyses;do not rescue failed primary by another budget/direction/month. No allseedwin/pvalueonly gate.",
+  "reporting": "RawMAE/RMSE/R2,persistence skill,allfourregimes,zeros,monthly,seed variation,shared paired1000daybootstraps seed20261102. Never average raw errors across machines or ensemble predictions implicitly.",
+  "selection": "Bstar amongP,G0,G1,GS,L0,L1,LS,Ridge/HistGBtarget/source/pool by meanvalidationMAE;lexicalIDties. Neural replay seed chosen validationonly;all5seed outcomes retained.",
+  "expected_new_source_fits": 60,
+  "expected_new_target_fits": 330,
+  "expected_new_neural_fits": 390,
+  "expected_statistical_fits": 28,
+  "previous_neural_fits": 651,
+  "expected_total_if_completed": 1041,
+  "stopping": "One complete fixed suite;no head/threshold/loss/hyperparameter search after development;old task and failures kept;no independent acceptance claim.",
+  "TBM8": "Separate later source-before-target seven-input development extension;not executed or scored in this suite."
+}

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "files_hash_matched_to_verified_backup": 603,
+  "cache_rows_reconciled": 2236391,
+  "query_windows_recomputed": 352,
+  "input_hashes_unchanged": true,
+  "command_qualification_recomputed": true,
+  "no_future_target_commands": true,
+  "candidate_semantics_only": true
+}

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "new_neural_fits": 0,
+  "reused_source_checkpoints": 5,
+  "prior_source_metrics_reproduced": 10,
+  "reflection_involution_checked": true,
+  "decomposition_checked": true,
+  "input_hashes_unchanged": true,
+  "protocol_hash": "0f946f249e776ed70eacc4b36798032fe81a20b5ac45ebc5adfc13db5584e6e5",
+  "components_sha256": "2b877cdf67c5531ba1e191ac435c4261619ad62ea3dd52349cc52290f2f26a96"
+}

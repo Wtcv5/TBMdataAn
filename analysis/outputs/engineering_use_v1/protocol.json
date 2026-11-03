@@ -1,0 +1,48 @@
+{
+  "input_hashes": {
+    "dataset.npz": "942574b08b6462fe1588b09515e4bc4f974e387c05bf1c88190ec417ca0fd60f",
+    "query_manifest.csv": "efd621458fe9290b4861941219de76aa31e4b7c5188128258a63b564850a8431",
+    "data_config.json": "f643a84ec373bf2a19916fd15c9491950d1706abd4123cbf31185148bc3a04ff",
+    "predictions.csv": "884bac7e56c5d79124a443c6d39d20fc063ad0f6c456eed1df64ed71395c948a",
+    "metrics.csv": "5fadf5637f268fcc4972e7c3fc55f9c59c5c2c09ba44591b4af021ac331200ca",
+    "replay_model.json": "b09c10542ba35427dd6dcb9d3a1bb6bcc98a09613549399d61b7fd1ca0b8157c"
+  },
+  "trained_models": 0,
+  "main_relative_high_quantile": 0.75,
+  "sensitivity_quantile": 0.9,
+  "thresholds": {
+    "F": {
+      "0.75": 25697.11305519788,
+      "0.9": 26418.232202284402
+    },
+    "T": {
+      "0.75": 4430.558870851017,
+      "0.9": 4721.144560421562
+    }
+  },
+  "selection": [
+    {
+      "model": "self_attention",
+      "seed": 44,
+      "selected_by": "validation torque MAE only"
+    },
+    {
+      "model": "self_mlp",
+      "seed": 42,
+      "selected_by": "validation torque MAE only"
+    },
+    {
+      "model": "twin_attention",
+      "seed": 43,
+      "selected_by": "validation torque MAE only"
+    }
+  ],
+  "main_question": "Does the frozen section-mean predictor help identify relatively high operating-load sections, and does it systematically underestimate?",
+  "ranking": "Overlap between top ceil(n/4) predicted and observed section means; batch retrospective metric, not an online decision rule",
+  "limits": [
+    "All thresholds derived from108training labels, not rated machine limits or instantaneous peaks",
+    "Already explored developmental replay, no calibrated alarm claim",
+    "Each neural architecture selects one seed by validation torque only; all5seed metrics also retained",
+    "Quantiles and seed choices are not fitted on evaluation errors; no model or threshold is modified by this diagnostic"
+  ]
+}

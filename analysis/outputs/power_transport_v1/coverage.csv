@@ -1,0 +1,11 @@
+direction,group,n,days,latest_label,zero_labels
+TBM10_to_TBM9,source_train,5000,76,2024-01-05 23:58:50,15
+TBM10_to_TBM9,source_validation,800,20,2024-01-25 19:36:10,2
+TBM10_to_TBM9,target_train,100,57,2023-11-29 22:46:20,1
+TBM10_to_TBM9,target_validation,1000,14,2024-03-31 07:17:30,5
+TBM10_to_TBM9,target_evaluation,3000,84,2024-10-28 21:52:50,8
+TBM9_to_TBM10,source_train,5000,45,2023-11-13 23:52:30,11
+TBM9_to_TBM10,source_validation,800,12,2023-11-29 23:52:00,3
+TBM9_to_TBM10,target_train,100,96,2024-01-25 07:17:00,0
+TBM9_to_TBM10,target_validation,1000,20,2024-04-07 22:16:00,3
+TBM9_to_TBM10,target_evaluation,3000,109,2024-11-14 22:53:00,12

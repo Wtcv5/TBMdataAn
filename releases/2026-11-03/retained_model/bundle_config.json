@@ -1,0 +1,103 @@
+{
+  "format": "tbm-retained-regime-v1",
+  "source_machine": "TBM6",
+  "target_machine": "TBM5",
+  "parameters": 3165,
+  "feature_order": [
+    "F",
+    "T",
+    "n",
+    "v",
+    "relative_time_minutes"
+  ],
+  "history_steps": 4,
+  "label_horizon_seconds": [
+    20,
+    25
+  ],
+  "normalization": {
+    "input_mean": [
+      9.642304420471191,
+      7.82637882232666,
+      1.5875602960586548,
+      3.2783474922180176
+    ],
+    "input_std": [
+      0.9050552248954773,
+      0.6038098931312561,
+      0.30009785294532776,
+      1.0152740478515625
+    ],
+    "label_delta_mean": 0.02966982312500477,
+    "label_delta_std": 0.3785257935523987,
+    "target_loss_scale": 2963.4,
+    "feature_order": [
+      "F",
+      "T",
+      "n",
+      "v",
+      "relative_time_minutes"
+    ],
+    "validation_start": "2024-04-01 01:09:40",
+    "evaluation_start": "2024-05-07 22:14:32"
+  },
+  "regime": {
+    "source_IQR": [
+      0.554474551230669,
+      1.282558023929596,
+      1.8647775053977966,
+      0.7213497944176197
+    ],
+    "scale": [
+      0.554474551230669,
+      1.282558023929596,
+      1.8647775053977966,
+      0.7213497944176197
+    ],
+    "thresholds": [
+      0.10859925157679488,
+      0.23026272674319975
+    ],
+    "encoding": {
+      "0": "R1",
+      "1": "R3",
+      "2": "R2",
+      "3": "R4"
+    }
+  },
+  "weights": [
+    {
+      "seed": 42,
+      "path": "weights/source_regime_42.pt",
+      "sha256": "35ee1b3678ee8197d4c08e8ed9d1626ddbee0ebde0958b0adb807c6b8d934988",
+      "source_checkpoint": "analysis/outputs/twin56_regime_v1/TBM6_to_TBM5/models/source_regime_42.pt"
+    },
+    {
+      "seed": 43,
+      "path": "weights/source_regime_43.pt",
+      "sha256": "101a2285b0a02ddb64219882da46eb9a745aad7630aeaf09030c2616f2852dcc",
+      "source_checkpoint": "analysis/outputs/twin56_regime_v1/TBM6_to_TBM5/models/source_regime_43.pt"
+    },
+    {
+      "seed": 44,
+      "path": "weights/source_regime_44.pt",
+      "sha256": "d549b819162b34f66fa2c39aa409133114da4fa375254d339d83fecd475b5d44",
+      "source_checkpoint": "analysis/outputs/twin56_regime_v1/TBM6_to_TBM5/models/source_regime_44.pt"
+    },
+    {
+      "seed": 45,
+      "path": "weights/source_regime_45.pt",
+      "sha256": "ff3ddb1624cb0b4a2a13efeb2bc5e79ca0a9659061f7fcf7d1725d90145e0e45",
+      "source_checkpoint": "analysis/outputs/twin56_regime_v1/TBM6_to_TBM5/models/source_regime_45.pt"
+    },
+    {
+      "seed": 46,
+      "path": "weights/source_regime_46.pt",
+      "sha256": "710bd8453bacb2e66df95a9023a19084ffc08d4ad14209b3b4a121e11d22f9d7",
+      "source_checkpoint": "analysis/outputs/twin56_regime_v1/TBM6_to_TBM5/models/source_regime_46.pt"
+    }
+  ],
+  "default_validation_selected_seed": 42,
+  "scope": "Retained small-gain retrospective prototype;100training+1000validationlabels;all5selected source weights,not target gradient improvement",
+  "reporting": "1.58pct vs ordinary transfer and1.52pct vs persistence are mean per-seed errors,not an ensemble or the default single checkpoint score"
+}

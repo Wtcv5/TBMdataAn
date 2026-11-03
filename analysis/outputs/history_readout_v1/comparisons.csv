@@ -1,0 +1,9 @@
+split,target,reference,improvement_percent,winning_seeds,passes
+validation,F,final_state,2.7158932655375057,3,True
+validation,F,uniform_readout,-2.45598613254705,2,False
+validation,T,final_state,3.2814148051968917,3,True
+validation,T,uniform_readout,-8.781970856891718,1,False
+evaluation,F,final_state,-6.205172157485461,1,False
+evaluation,F,uniform_readout,-6.711248136427672,1,False
+evaluation,T,final_state,0.4110666269625085,3,True
+evaluation,T,uniform_readout,2.120569248555182,4,True

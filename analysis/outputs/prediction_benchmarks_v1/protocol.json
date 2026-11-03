@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-02",
+  "task": "20..25s torque prediction, existing exposed bidirectional development queues",
+  "independent_test": false,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "directions": [
+    "TBM10_to_TBM9",
+    "TBM9_to_TBM10"
+  ],
+  "budgets": {
+    "source_train": 5000,
+    "source_validation": 800,
+    "target_train": 100,
+    "target_validation": 1000,
+    "target_evaluation": 3000
+  },
+  "inputs": "Exactly existing4x7 standardized log1p histories and true relative time. Statistical models flatten the same28values, with no extra features. Normalizers unchanged from target100.",
+  "outputs": "All models predict the same standardized log1p torque increment; use original inverse/nonnegative bound. No future inputs or removed zero labels.",
+  "lstm": "Single layer7->21 LSTM, Linear21->32 GELU Linear32->1;3257parameters versus GRU3209. Hidden21 fixed by parameter count, not validation/development. No attention/extra features.",
+  "neural_fit": "Reuse exact regime_prediction.fit_model. Source SmoothL1,lr.001,batch128,max60,patience10; target rawMAE,lr.0005,batch16,max100,patience15,epoch0eligible;AdamW wd.0001 clip1; validation only.",
+  "neural_stages": [
+    "source_pretrain",
+    "source_frozen",
+    "target_only",
+    "finetune"
+  ],
+  "statistical_models": [
+    "ridge",
+    "histgb"
+  ],
+  "statistical_stages": [
+    "target_only",
+    "source_frozen",
+    "balanced_pool"
+  ],
+  "ridge": "One fixed alpha1.0,fit_interceptTrue,svd; squared loss standardized log increment; no hyperparameter selection, no target validation fitting.",
+  "histgb": "absolute_error standardized log increment,lr.1,7leaves,min10leaf,L2.1,maxbins255,early_stoppingFalse,random_state42. One fixed boost trajectory: source60/target100rounds. External raw validationMAE prefix selection,patience10source/15target. Full trajectory computed once but prediction uses only selected prefix; not an adaptive extension.",
+  "statistical_sampling": "No bootstrap/subsampling: deterministic models fitted once per direction/stage, not five duplicated seed experiments.",
+  "balanced_pool": "Source5000+target100, weights(source)=5100/(2*5000),weights(target)=5100/(2*100), equal total domain weight, mean weight1. No increase of target label budget. This is data pooling, not parameter transfer or neural fine-tuning.",
+  "selectors": "All comparisons use raw target validationMAE; tree source prefix uses raw source validationMAE. Ridge fixed. Neural source selection uses its historicalSmoothL1 protocol. Equal data/inputs/evaluation, not identical algorithm-specific losses, training compute, or search complexity.",
+  "original_gru": "Reuse base frozen/adapted/target_only five seeds from regime_prediction_v1; exact MAE-target-fitting protocol. Do not use olderSmoothL1target checkpoints for ranking.",
+  "primary": "Full rawMAE tables,RMSE,R2,persistence skill,day/month and four historical group errors, paired day-block intervals. No new contribution based solely on best development model.",
+  "deployment_selection": "Choose algorithm/stage by mean target validationMAE among prespecified entries, lexicographic model/stage ties; neural single replay checkpoint by validation only. Development reported after fixed selection, no revision.",
+  "planned_new_neural_fits": 30,
+  "planned_statistical_fits": 12,
+  "reused_gru_prediction_checkpoints": 30,
+  "previous_neural_total": 621,
+  "new_neural_total": 651,
+  "failure_boundary": "Regime/direction/physics branches remain closed. Baseline results do not trigger new structural search. No current exposed windows renamed independent tests.",
+  "methodology_sources": [
+    "https://docs.pytorch.org/docs/2.15/generated/torch.nn.LSTM.html",
+    "https://scikit-learn.org/1.2/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html"
+  ]
+}

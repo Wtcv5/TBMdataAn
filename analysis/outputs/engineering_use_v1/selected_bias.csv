@@ -1,0 +1,17 @@
+model,seed,split,target,n,signed_bias,underpredicted_sections,overpredicted_sections
+persistence,0,evaluation,F,37,1271.9467024146484,10,27
+persistence,0,evaluation,T,37,355.42748166937895,11,26
+persistence,0,validation,F,31,-122.03559291514918,12,19
+persistence,0,validation,T,31,207.35484143988955,8,23
+self_attention,44,evaluation,F,37,36.58215805862823,22,15
+self_attention,44,evaluation,T,37,415.6722519152181,10,27
+self_attention,44,validation,F,31,994.7269488974209,11,20
+self_attention,44,validation,T,31,75.038046514017,17,14
+self_mlp,42,evaluation,F,37,-111.41387529396657,21,16
+self_mlp,42,evaluation,T,37,473.9855170396933,9,28
+self_mlp,42,validation,F,31,749.3843348977415,12,19
+self_mlp,42,validation,T,31,187.7057011028318,15,16
+twin_attention,43,evaluation,F,37,-32.226656702320014,20,17
+twin_attention,43,evaluation,T,37,403.5378161397842,9,28
+twin_attention,43,validation,F,31,519.9815570962727,14,17
+twin_attention,43,validation,T,31,35.15136662008604,19,12

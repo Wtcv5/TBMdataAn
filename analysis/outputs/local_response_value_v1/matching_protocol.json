@@ -1,0 +1,19 @@
+{
+  "input_hashes": {
+    "twin_operator_transport_v1\\dataset.npz": "d201bd5be1e7ff3603ef2700c724dd42013039a4e6a156534156d8f04143094b",
+    "twin_operator_transport_v1\\data_config.json": "63812049b1aa5aaf8eb351ba7131d60bdc590d9dc8cea795f4471e72e9aca013",
+    "twin_operator_transport_v1\\query_manifest.csv": "38b52fb4baa382dab3d1273c4050562cc5d2131724439d80038a7fc707746f23",
+    "minimal_twin_dynamics_v1\\source_dataset.npz": "78a826d73a8d9885ae08d5d46ca75e85310a6dbb70dd88edc7ab9d8e63b9dc48",
+    "response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "response_knowledge_v1\\TBM10_commands.parquet": "d4d502a971f41dde6add4d425af44e961380eb83462d5cc34547e894255f2773"
+  },
+  "primary": "Additional local dynamic response value on strictly operating-overlapping queries; current section vs operating-matched wrong section and global matched archive",
+  "matching": "Exact observed history span;15current/history-rate/timing features; RMS distance scaled by source-training input std (floor.05); up to4correct nearest rows; wrong rows nearest to each correct anchor without replacement",
+  "caliper": 0.8219204276800137,
+  "caliper_rule": "95th percentile cross-section same-span nearest distances of800fixed source training input anchors, no target outcomes",
+  "strict_rule": "Every correct/query,wrong/query,correct/wrong distance <=training caliper; all archives mature before target history; same response-pair budgets",
+  "spatial_caveat": "Wrong controls differ by at least one candidate5m section, not necessarily independent geology. Correspondence is candidate, not certified common chainage. Operating fields/units are not fully certified.",
+  "conditioner": "Reuse5fixed GRU source pretraining checkpoints. They used100target training labels for normalization; this audit is NOT a10or23total-label method.",
+  "inference": "No new neural architecture/training; ridge probes are information diagnostics, not proposed engineering model or algorithm novelty",
+  "source_permutation_changed_fraction": 0.8045694864048338
+}

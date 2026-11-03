@@ -1,0 +1,13 @@
+split,target,reference,improvement_percent,winning_seeds,passes
+validation,F,raw_source,0.38512211787353756,2,False
+validation,F,state_only,0.7652740724091056,2,False
+validation,F,matched_wrong_deviation,1.0297022107556786,3,True
+validation,T,raw_source,0.13145023746272688,2,False
+validation,T,state_only,-0.11158926994785379,2,False
+validation,T,matched_wrong_deviation,0.7772015334871818,4,True
+evaluation,F,raw_source,0.6520370107943152,4,True
+evaluation,F,state_only,0.955655875197603,4,True
+evaluation,F,matched_wrong_deviation,0.7933943926212383,3,True
+evaluation,T,raw_source,0.16568440851723043,3,True
+evaluation,T,state_only,-1.2310603893156191,0,False
+evaluation,T,matched_wrong_deviation,-0.5152335920984408,2,False

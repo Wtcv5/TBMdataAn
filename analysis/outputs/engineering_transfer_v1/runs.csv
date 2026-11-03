@@ -1,0 +1,16 @@
+model,seed,epochs,best_epoch,parameters_with_gradient
+self_mlp,42,47,27,7139
+self_mlp,43,52,32,7139
+self_mlp,44,54,34,7139
+self_mlp,45,75,55,7139
+self_mlp,46,61,41,7139
+self_attention,42,60,40,7145
+self_attention,43,61,41,7145
+self_attention,44,105,85,7145
+self_attention,45,75,55,7145
+self_attention,46,84,64,7145
+twin_attention,42,50,30,7145
+twin_attention,43,52,32,7145
+twin_attention,44,64,44,7145
+twin_attention,45,65,45,7145
+twin_attention,46,42,22,7145

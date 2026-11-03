@@ -1,0 +1,17 @@
+split,reference,improvement_percent,winning_seeds
+evaluation,target_history,-12.224775118939913,0
+evaluation,global_response,-12.34119011935304,0
+evaluation,correct_static,0.45554711825939176,4
+evaluation,matched_wrong_dynamic,1.2034765612222276,5
+evaluation,correct_static_wrong_response,0.03143980062161322,3
+evaluation,correct_permuted_response,-0.23928077747044085,1
+evaluation,global_matched_dynamic,-12.763418779620084,0
+evaluation,persistence,-11.591343850867997,0
+validation,target_history,-12.284865736133789,0
+validation,global_response,-12.406521547497196,0
+validation,correct_static,1.0245211359173778,4
+validation,matched_wrong_dynamic,2.760536781610423,5
+validation,correct_static_wrong_response,0.15636080202440228,4
+validation,correct_permuted_response,-0.48582442737952203,1
+validation,global_matched_dynamic,-12.410695783932635,0
+validation,persistence,-12.33145885528042,0

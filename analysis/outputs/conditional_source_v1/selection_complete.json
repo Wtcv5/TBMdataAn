@@ -1,0 +1,10 @@
+{
+  "input_hashes": {
+    "response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "source_relevance_v1\\selection.npz": "35a4881a42083ca1c634e0be7432e7de1d82f086355db59b5b49f35d5194f2bc"
+  },
+  "auxiliary_selector_fits": 6,
+  "target_training_responses_used": 100,
+  "heldout_target_responses_used": 0
+}

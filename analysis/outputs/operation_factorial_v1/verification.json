@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "new_neural_fits": 0,
+  "actual_source_diagnostic_fits": 8,
+  "new_conditions": 6,
+  "deterministic_recomputations": 2,
+  "prior_metrics_reproduced": 6,
+  "prediction_rows_checked": 38400,
+  "Shapley_efficiency_checked": true,
+  "original_zero_labels_retained": true,
+  "protocol_hash": "7f5f18945c6efbfec7717318945df570640ab41ab28ce3883a74da98063650d6",
+  "independent_final_test": false
+}

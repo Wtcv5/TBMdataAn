@@ -1,0 +1,50 @@
+{
+  "phase": "Minimal neural test after conditional direction evidence; fixed backbone and fit protocol",
+  "architecture": "Existing GRU7to24 + Linear24to32 GELU Linear32to1;3209params,no additional trainable module",
+  "representation": "Past3mean-current deviations forF,n; magnitude deviation forv; currentF/T/n/v,allT history,pasttime retained; command channelszero",
+  "candidate": "Protect source F/n direction-response contrast at100target training contexts during target adaptation",
+  "contrast": "Dtheta(x)=ftheta(x)-ftheta(Rfn(x));Rfn reverses F/n relative-deviation signs only, keeps currentvalues,T,absdeviations/time",
+  "update": "Compute source Jacobian of contrast wrt weights once; standard float32 numerical SVD rank; project cumulative AdamW displacement onto its nullspace each minibatch. No transfer-strength coefficient or rank hyperparameter.",
+  "guarantee": "Exact affine/tangent-subspace weight constraint up to float rounding only. Does NOT guarantee nonlinear contrast preservation; measure actual drift on train/validation/development.",
+  "controls": [
+    "target_only",
+    "finetune",
+    "direction_project",
+    "inertia_project",
+    "random_project",
+    "output_project",
+    "source_frozen",
+    "persistence"
+  ],
+  "random_control": "Same rank as response basis, random orthonormal directions in parameters with nonzero source output/contrast gradients",
+  "output_and_inertia_controls": "Protect output Jacobian or pastT-reflection contrast respectively; equal100contexts, intrinsic numerical rank may differ and is reported",
+  "budgets": {
+    "source_train": 5000,
+    "source_validation": 800,
+    "target_train": 100,
+    "target_validation": 1000,
+    "development": 3000
+  },
+  "scaling": "Original100target-training-label protocol;not23label,notzero-label",
+  "source_fit": "Existing AdamW.001,batch128,max60epochs,sourcevalidationHuber patience10",
+  "target_fit": "Existing AdamW.0005,batch16,max100epochs,validationHuber patience15,clip1,weightdecay.0001;epoch0eligible. Same minibatch order by seed.",
+  "source_time": "Allsource pretraining before targetvalidation; offline calibration, not online causal use at early target-training dates",
+  "primary": "direction_project versus finetune AND same-rank random_project; report inertia/output controls and actual nonlinear preservation. Require useful held-development improvement with validation direction, no all-seed/significance-only requirement.",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "planned_neural_fits": 35,
+  "novelty": "Projection principle is established OGD,notnew. Candidate specificity is protected conditional F/n response; no originality claim before controls.",
+  "literature": "https://proceedings.mlr.press/v108/farajtabar20a.html",
+  "input_hashes": {
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "F:\\WTC\\TBM11\\analysis\\train_direction_tangent.py": "b42011b2ef480f455eaca7b8aa4239f5740f8af7a6c12feb9c0df2e516aab815"
+  },
+  "independent_final_test": false
+}

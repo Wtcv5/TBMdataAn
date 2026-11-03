@@ -1,0 +1,26 @@
+{
+  "status": "prepared",
+  "input_hashes": {
+    "response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "twin_response_chain_v1\\target_source_link_manifest.csv": "1f790301873d7d1834a2cc70ef795ddef3222271a4f543182ae047f3c5ed9f09",
+    "twin_response_chain_v1\\source_response_pair_manifest.csv": "d804497deee8e6b158236a8c6a0781fb7ba0013ab8af5fa9389dad48f9453cfa",
+    "response_knowledge_v1\\TBM10_commands.parquet": "d4d502a971f41dde6add4d425af44e961380eb83462d5cc34547e894255f2773",
+    "response_knowledge_v1\\TBM9_commands.parquet": "deca2a6f76950cae5ae0869524515983630cd3bfa634b2c5a5b2c3a97a24a873"
+  },
+  "query_counts": {
+    "target_evaluation": 668,
+    "target_validation": 90,
+    "target_train": 23
+  },
+  "target_training_labels": 23,
+  "target_validation_labels": 90,
+  "archive_pairs_per_section_maximum": 16,
+  "source_sections": 331,
+  "source_training_stage": "Not prepared here. Never use a source query own future completed section as pretraining context; only earlier mature source responses are admissible.",
+  "note": "All23training labels may act as mature calibration contexts; zero/partial contexts at early training queries are masked. Existing explored development cohort, candidate spatial correspondence only.",
+  "primary_query_horizon_seconds": 20,
+  "actual_query_label_delay_not_an_input": true,
+  "new_training_fits": 0
+}

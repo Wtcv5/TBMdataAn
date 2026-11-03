@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "metrics_recomputed": 60,
+  "all_checkpoint_predictions_recomputed": true,
+  "reused_predictions_match": true,
+  "segment_independence_checks": 5,
+  "padding_invariance_checks": 10,
+  "same_91_30_32_queries": true,
+  "input_hashes_unchanged": true,
+  "added_context_criterion_passed": false
+}

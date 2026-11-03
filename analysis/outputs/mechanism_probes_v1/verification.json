@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "metric_rows_recomputed": 172,
+  "donor_references_checked": 306,
+  "trained_models": 35,
+  "source_hashes_unchanged": true,
+  "checks": [
+    "identical query set for every model",
+    "causal >=100m donor availability",
+    "fixed labels and history",
+    "intended source-channel removal",
+    "gradient capacity budget",
+    "MAE RMSE skill recomputation"
+  ],
+  "limitations": "Probe associations do not establish geological causation or final unseen generalization"
+}

@@ -1,0 +1,83 @@
+{
+  "source": {
+    "machine": "TBM10",
+    "rows": 1004594,
+    "n_vp_repaired_rows": 0,
+    "eligible_cells": 300
+  },
+  "target": {
+    "machine": "TBM9",
+    "rows": 1231797,
+    "n_vp_repaired_rows": 113871,
+    "eligible_cells": 434
+  },
+  "width_m": 5,
+  "history_seconds": 300,
+  "history_points": 32,
+  "max_memory": 32,
+  "min_support": 4,
+  "feature_order": [
+    "F",
+    "T",
+    "n",
+    "v",
+    "relative_time_or_position",
+    "valid"
+  ],
+  "input_mean": [
+    9.784456253051758,
+    8.113198280334473,
+    1.771507978439331,
+    3.4336910247802734
+  ],
+  "input_std": [
+    1.833771824836731,
+    1.2466723918914795,
+    0.2784343659877777,
+    0.7737921476364136
+  ],
+  "label_log_mean": [
+    10.097988202557797,
+    8.281663420544355
+  ],
+  "label_log_std": [
+    0.0840030055920259,
+    0.1527193535037027
+  ],
+  "split_counts": {
+    "train": 94,
+    "evaluation": 32,
+    "validation": 30
+  },
+  "validation_start": "2024-01-27 00:07:50",
+  "evaluation_start": "2024-04-07 22:17:20",
+  "task": "equal observed-integer-position mean F/T over first-passage candidate 5 m cell, running observations only",
+  "n_repair": "use cached exported n if finite and within [0,12], otherwise contemporaneous v/p within [0,12]; no all-period drive calibration",
+  "limitations": [
+    "Developmental evaluation on previously explored data; not final untouched test",
+    "Candidate spatial mapping and known coordinate anomaly remain uncertified",
+    "Only TBM10 to TBM9; source cells also require their own valid history in this prototype",
+    "No field-level reconstruction of all core channels; snapshot n repair only",
+    "Adjacent spatial cells correlated; no independent-machine significance claim",
+    "Memory models read identical matured support labels during replay; self/source-only models do not adapt weights",
+    "No offline phase labels, no interpolation, no future target controls",
+    "5 m selected for initial engineering prototype before fitting; not chosen by prediction score"
+  ],
+  "torch_version": "2.15.0+cpu",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "variants": [
+    "self",
+    "source_attention",
+    "target_memory",
+    "context_memory",
+    "paired_memory"
+  ],
+  "hidden_dim": 16,
+  "optimizer": "AdamW lr=.002 weight_decay=.001",
+  "training": "SmoothL1 standardized log targets; 150 epochs max; validation patience20",
+  "script_sha256": "05bb279d50ca4fa2398e6a6b704fca815424e2cfc55bc81f98e63eb76dc0a667"
+}

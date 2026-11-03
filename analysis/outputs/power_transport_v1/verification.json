@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "selected_wrapper_checkpoints_checked": 80,
+  "metrics_replayed": 160,
+  "unchanged_source_checks": 60,
+  "identity_checks": 10,
+  "workrate_covariance_checks": 10,
+  "original_inputs_unchanged": true,
+  "old_forward_source_hashes_verified": 5,
+  "prediction_rows_checked": 360000,
+  "original_zero_labels_retained": true,
+  "new_architecture": false
+}

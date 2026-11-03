@@ -1,0 +1,78 @@
+{
+  "input_hashes": {
+    "paired_memory_v0\\config.json": "886166343270f13698d4668077b1293702d8978c8f601d942b401391c675cfa6",
+    "paired_memory_v0\\development_dataset.npz": "19736801da01bc9d5a7a7386de030570dfc2106aa80215ca590cc1bf3a30870b",
+    "paired_memory_v0\\query_manifest.csv": "a2122184455f3c0aa67ef4eb9aa9b92bf9c8fd37798ddaa54b711b57041e2a5a",
+    "canonical\\TBM9-2023-6f-\u4f2f\u8212\u62c9\u5cad\u53f3\u7ebf.parquet": "269bfd8ede5f3b70837047540a8f1d982b37b3a6ca0601d37fb6e92843591167",
+    "canonical\\TBM9-2024-6f-\u4f2f\u8212\u62c9\u5cad\u53f3\u7ebf.parquet": "df272f24ce3583f3ad04a69df8c4c4f8bbbac03da80dccd1213fe551f01cc83c",
+    "canonical\\TBM10-2023-6f-\u4f2f\u8212\u62c9\u5cad\u5de6\u7ebf.parquet": "b2eff3d7f10fb131af9da4a68ae0f417a1401f6d57b4ecc261730b9e99bbc9fa",
+    "canonical\\TBM10-2024-6f-\u4f2f\u8212\u62c9\u5cad\u5de6\u7ebf.parquet": "411c1c28708391a8889cbd66f7c6e055af8a000419914bf61bd795ab2e4ae0d1",
+    "g0_layout_probe\\TBM9_position_candidates.parquet": "a44183b1e4d9ea76e57e547c346346a48a1ae4fc688fb53200b7ec31375564a7",
+    "g0_layout_probe\\TBM10_position_candidates.parquet": "ef646aace3ea028b2a201ebfecb9a246f329b9578747ccd1a585cb8dac6b6ffe",
+    "g0_geometry_availability\\TBM9_cell_episodes_5m.csv": "2442cea78c203a0d994c0223ee10f1cf82fb93bbb6fdb9bcc3c43f2c29925ad1",
+    "g0_geometry_availability\\TBM10_cell_episodes_5m.csv": "d66ccec4a0ed2b458fc3426232d34e59aca61f8561ef9596a4f6633880008e7b"
+  },
+  "source": {
+    "machine": "TBM10",
+    "rows": 1004594,
+    "n_vp_repaired_rows": 0,
+    "eligible_cells": 331
+  },
+  "target": {
+    "machine": "TBM9",
+    "rows": 1231797,
+    "n_vp_repaired_rows": 113871,
+    "eligible_cells": 434
+  },
+  "split_counts": {
+    "train": 108,
+    "evaluation": 37,
+    "validation": 31
+  },
+  "old_queries_unchanged": 156,
+  "validation_start": "2024-01-27 00:07:50",
+  "evaluation_start": "2024-04-07 22:17:20",
+  "input_mean": [
+    9.784456253051758,
+    8.113198280334473,
+    1.771507978439331,
+    3.4336910247802734
+  ],
+  "input_std": [
+    1.833771824836731,
+    1.2466723918914795,
+    0.2784343659877777,
+    0.7737921476364136
+  ],
+  "label_log_mean": [
+    10.097988202557797,
+    8.281663420544355
+  ],
+  "label_log_std": [
+    0.0840030055920259,
+    0.1527193535037027
+  ],
+  "task": "At target running cell entry, forecast first-passage candidate5m equal-position running mean F/T with target5min history and already matured source archive",
+  "intended_use": "Exploratory section-level load trend reference; not instantaneous peak, alarm threshold or optimal control",
+  "removed_requirements": [
+    "At least4 matured paired support labels",
+    "Source archive must have its own valid short history",
+    "A causal wrong-source donor must exist"
+  ],
+  "retained_requirements": [
+    "Target valid causal5min history >=4 observations, same file, no invalid bridging or gap>60s",
+    "Source and target cell >=4 of5 positive valid observed positions and bounded closure",
+    "Source archive completed before target query",
+    "Original fixed split boundaries and label purge"
+  ],
+  "scaling": "Reuse original training-only scalers for stable common-query comparison; no heldout statistics",
+  "primary_target": "T",
+  "primary_metric": "MAE",
+  "primary_reference": "self_attention",
+  "contribution_policy": "Document meaningful, repeatable improvement in the specified main engineering task; no requirement to win all targets or all conditions",
+  "limitations": [
+    "Expanded developmental replay; new bins are not independent external validation",
+    "Candidate position/units remain uncertified",
+    "Future label availability filters evaluation eligibility only, not deployable admission rules"
+  ]
+}

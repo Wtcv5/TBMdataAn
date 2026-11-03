@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "group_metrics_recomputed": 560,
+  "original_metrics_reconciled": 12,
+  "input_hashes_unchanged": true,
+  "split_counts": {
+    "train": 91,
+    "validation": 30,
+    "evaluation": 32
+  },
+  "grouping_thresholds_training_only": true,
+  "trained_models": 0
+}

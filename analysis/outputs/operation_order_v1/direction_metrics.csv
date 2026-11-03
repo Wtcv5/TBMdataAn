@@ -1,0 +1,7 @@
+model,group,MAE,n,zero_labels
+signed,source_validation,343.6714985592077,800,2
+signed,target_validation,295.88622352683086,1000,5
+signed,target_evaluation,244.56082659211623,3000,8
+magnitude,source_validation,342.9763699876834,800,2
+magnitude,target_validation,303.89691870335395,1000,5
+magnitude,target_evaluation,249.17630260299495,3000,8

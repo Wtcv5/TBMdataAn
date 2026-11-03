@@ -1,0 +1,9 @@
+{
+  "source_budget": 1000,
+  "target_response_labels": 100,
+  "mechanism": "Balanced domain logit for joint(history,response) minus marginal-history domain logit estimates conditional-response log-density ratio. Rank sources within day using this score.",
+  "controls": "Same source day quotas and1000source windows; marginal relevance; random; full source; conditional score with target training responses permuted within training-day folds",
+  "label_boundary": "Only source pretraining responses and original100target training responses. No target validation/evaluation inputs or responses in selectors.",
+  "classifier": "25->16 GELU->1; same optimizer,loss and early stop as marginal discriminator; source-held-day scoring",
+  "limitation": "Estimated domain logits need not be calibrated density ratios; covariate support and conditional estimates uncertain with100examples"
+}

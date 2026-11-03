@@ -1,0 +1,7 @@
+machine,split,queries,all_rows_candidate,median_candidate_fraction
+TBM10,evaluation,37,37,1.0
+TBM10,train,108,108,1.0
+TBM10,validation,31,31,1.0
+TBM9,evaluation,37,12,0.0
+TBM9,train,108,45,0.0
+TBM9,validation,31,1,0.0

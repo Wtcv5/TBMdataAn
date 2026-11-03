@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "actual_exit_code": 2,
+  "expected_exit_code": 2,
+  "reason": "Incomplete template rejected as actual execution registry;no label reading/training/scoring."
+}

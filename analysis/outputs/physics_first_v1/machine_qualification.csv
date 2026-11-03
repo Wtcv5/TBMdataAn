@@ -1,0 +1,3 @@
+﻿machine,raw_rows,cache_rows,raw_rows_not_in_cache,quarantined_cache_rows,raw_positive_four,p0_n_ok_rows,n_reconstructed_rows,v_masked_signal_invalid_rows,reconstructed_in_p0_n_ok,raw_comparable_candidate_rows,raw_comparable_with_positive_recorded_p
+TBM9,1236761,1231797,4964,3731,266648,592063,113871,0,0,135798,135784
+TBM10,1004594,1004594,0,9208,195659,929191,0,16542,0,189448,189439

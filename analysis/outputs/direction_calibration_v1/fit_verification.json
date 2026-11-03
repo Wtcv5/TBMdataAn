@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "new_neural_fits": 0,
+  "new_source_fits": 0,
+  "main_calibration_fits": 50,
+  "gain_bootstrap_refits": 5000,
+  "affine_bootstrap_refits": 1000,
+  "training_day_deletion_refits": 285,
+  "training_labels_only": true,
+  "original_zero_labels_retained": true,
+  "input_hashes_unchanged": true,
+  "input_hashes": {
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_calibration_v1\\frozen_components.npz": "2b877cdf67c5531ba1e191ac435c4261619ad62ea3dd52349cc52290f2f26a96",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_calibration_v1\\protocol.json": "0f946f249e776ed70eacc4b36798032fe81a20b5ac45ebc5adfc13db5584e6e5",
+    "F:\\WTC\\TBM11\\analysis\\diagnose_direction_calibration.py": "623dd2d6358629a23895d2612deb9ce5d697d55bd0ec4dba18223e02d480baf0"
+  }
+}

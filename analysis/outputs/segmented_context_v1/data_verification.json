@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "queries_checked": 156,
+  "source_observations_reconciled": 15210,
+  "segments_checked": 329,
+  "all_valid_observations_preserved": true,
+  "causal_timestamps": true,
+  "no_within_segment_gap_bridging": true,
+  "input_hashes_unchanged": true
+}

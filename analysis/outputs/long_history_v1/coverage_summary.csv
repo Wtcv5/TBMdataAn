@@ -1,0 +1,16 @@
+split,horizon_seconds,queries,complete_queries,median_span_seconds
+evaluation,300,32,32,295.0
+evaluation,900,32,23,890.0
+evaluation,1800,32,13,1465.0
+evaluation,3600,32,3,1465.0
+evaluation,7200,32,2,1465.0
+train,300,91,91,290.0
+train,900,91,66,890.0
+train,1800,91,36,1490.0
+train,3600,91,25,1490.0
+train,7200,91,14,1490.0
+validation,300,30,30,300.0
+validation,900,30,16,890.0
+validation,1800,30,8,1060.0
+validation,3600,30,2,1060.0
+validation,7200,30,2,1060.0

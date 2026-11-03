@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "input_hashes": {
+    "F:\\WTC\\TBM11\\analysis\\outputs\\data_capacity_v1\\TBM5_capacity.parquet": "9f8b25c2fb15ac1b8a63bb45b7102583545308d2bffa857853451b82f5c76ba2",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\data_capacity_v1\\TBM5_core4_20s_windows.csv": "1a6592ab9ed7fefc77fbbe7d083b1151d927ed040588e48009e75765aea63268",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\data_capacity_v1\\TBM6_capacity.parquet": "cbb5ffd78438e2f0980ffbe7fda22ff983dc551bfc65dafc3d9052e4970f4208",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\data_capacity_v1\\TBM6_core4_20s_windows.csv": "51fa3b82984a878f2bf66b3899aabbe380525911b1340d088c6f81a138f55d0f",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\twin56_regime_v1\\TBM5_to_TBM6\\dataset.npz": "37eb9f66e54254b9941f31319cadbd0f174f1328062c8c641cbc96d1f26576ca",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\twin56_regime_v1\\TBM5_to_TBM6\\manifest.csv": "1a1a329edec68f7ec1d66a154d876f664a23a7709f785e5cb946d50b58971bd0",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\twin56_regime_v1\\TBM5_to_TBM6\\data_config.json": "36b3ed4f77b1beac173ac41a65336e4b26ac1401de208aa7ecef3172833fb325",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\twin56_regime_v1\\TBM5_to_TBM6\\group_config.json": "7c3d9beb3795d498f8da02a2f117440d1be44282a8f6fab4479269abcc6ea065",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\twin56_regime_v1\\TBM6_to_TBM5\\dataset.npz": "7931a7744ae65132dc2880ede613c7166a603fec5b97a06b2a444982d6bf0d8f",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\twin56_regime_v1\\TBM6_to_TBM5\\manifest.csv": "ba08e265717b6cc68423e7775e458310da83eb42dc2ec3a0aa4503ba6b913096",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\twin56_regime_v1\\TBM6_to_TBM5\\data_config.json": "d0ef658e23d0db5606eb201e1745a3e2b1ec9f6dc9105b24f206b89478038edc",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\twin56_regime_v1\\TBM6_to_TBM5\\group_config.json": "a9f1254f79dc3743b47f1ffbc4d89cbe42225059d6c4becc05e650a1cdff9555",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\data_capacity_v1\\pair_feasibility.csv": "a3ff36d5ca0f4c67f6aa2d29cb1b64c6fad0dd8da9433b79afa35917a2c60892",
+    "F:\\WTC\\TBM11\\analysis\\twin56_experiment.py": "633e45240c1845125abd4baf6f8c272fc5f0949548fb0cfff03e94f7000e94cf",
+    "F:\\WTC\\TBM11\\analysis\\prepare_response_transfer.py": "cd961cc8ba346dab320dc07cba37dc8c9925490e538fca8759172918aa8e327c",
+    "F:\\WTC\\TBM11\\analysis\\train_response_transfer.py": "a84351436fadb3bdd5afe9af683047488d628e7a00998fcd679d94ec091530c0"
+  },
+  "protocol_hash": "fd1943a650ad8d6a49a2681f7dd37a9822a6dc051d460b88cc792c8cd8f38e24",
+  "new_neural_fits": 0
+}

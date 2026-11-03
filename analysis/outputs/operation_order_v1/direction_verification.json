@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "new_source_fits": 2,
+  "new_neural_fits": 0,
+  "original_zero_labels_retained": true,
+  "protocol_hash": "31bd366e50565531df966bd48b91e29307f1782c50c7707770b7361a3a3801d5",
+  "predictions_checked": 9600
+}

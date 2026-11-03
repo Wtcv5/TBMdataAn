@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-02",
+  "status": "data_prepared_not_trained",
+  "scope": "Retrospective cross-device development extension;TBM8project not certified;old baseline exposure retained",
+  "primary_direction": "TBM10_to_TBM8",
+  "secondary_direction": "TBM9_to_TBM8",
+  "choice_basis": "Available source-before-target capacity and matching named six signals;no TBM8prediction scores used",
+  "input": [
+    "F",
+    "T",
+    "n",
+    "v",
+    "n_set",
+    "v_set",
+    "relative_time_minutes"
+  ],
+  "history_steps": 4,
+  "horizon": [
+    20,
+    25
+  ],
+  "budgets": [
+    100,
+    500,
+    1000
+  ],
+  "source_train": 5000,
+  "source_validation": 800,
+  "target_validation": 1000,
+  "target_evaluation": 3000,
+  "source_cut": "All source labels strictly before first TBM8history2024-03-05T15:03:00;80/20source active days then day-balanced sampling",
+  "target_sampling": "Earliest100subset500subset1000query windows;validation rows1001..2000;day-balanced3000evaluation from rows2001..end;seed20261102",
+  "cost": "100training uses1000extra validationlabels;allbudgets evaluation starts after common validation maturity;not first100contiguoussensor observations",
+  "normalization": "Fixed earliest100target histories/labels;log1p6signals and standardized log torque increment;std floors.05;real relative time unchanged",
+  "eligibility": "Capacity P0/P1commands6cohorts,same file,real4history,maxgap60s,nonoverlap,20..25s true label,retainfuturezeros",
+  "method": "Same fixed four-group historical Fn/T correction hypothesis;source-onlyIQR and75pct thresholds,no new mechanism or adaptive threshold",
+  "intended_architectures": {
+    "base": 3209,
+    "regime": 3309,
+    "bias": 3213,
+    "uniform": 3309,
+    "random": 3309,
+    "lstm": 3257
+  },
+  "intended_controls": "Full2x2 G0/G1/R0/R1;source frozen;shared-source head reset/permutation;bias/uniform/random;LSTM/Ridge/HistGB at matched data budgets",
+  "intended_training": "Same fixed sourceSmoothL1 and targetrawMAE/fixed100trainingmean optimization as twin56;five seeds42..46;no development tuning;separate execution code/record required",
+  "reporting": "Both source directions and all3budgets separately;validation-based selection and paired day-block uncertainty;no independent-test or certified-twin claim",
+  "no_automatic_training": true,
+  "new_neural_fits": 0,
+  "new_prediction_scores": 0
+}

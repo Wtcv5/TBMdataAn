@@ -1,0 +1,8 @@
+{
+  "status": "recovered",
+  "reason": "The fixed source-validation date interval has zero eligible TBM9 windows; scoring an empty input failed after the first inertia-model fit.",
+  "extra_interrupted_model_fits": 1,
+  "change": "Skip scoring empty source-validation groups; preserve all dates, budgets, conditions and target evaluation rules. Verify source-training maturity before target validation instead.",
+  "source_validation_used_for_selection": false,
+  "target_results_used_to_change_protocol": false
+}

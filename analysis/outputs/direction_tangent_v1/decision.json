@@ -1,0 +1,17 @@
+{
+  "status": "mechanism_test_completed",
+  "new_neural_fits": 65,
+  "source_fits": 5,
+  "target_fits": 60,
+  "reused_source_checkpoints_second_phase": 5,
+  "parameters": 3209,
+  "new_trainable_mechanism_parameters": 0,
+  "primary_development_gain_percent": 0.04303586498156653,
+  "uniform_MAE_development_gain_percent": 0.277800778842785,
+  "actual_direction_drift_reduction_percent": 94.15071999083838,
+  "conclusion": "Selective response protection works numerically and preserves actual source direction contrast, but does not establish useful prediction advantage over plain/random/inertia/output controls. Retain direction-information evidence; do not finalize this protection mechanism.",
+  "novelty": "Gradient projection established in OGD2020; application-specific protected response alone not proven independent contribution",
+  "independent_final_test": false,
+  "physical_causality": false,
+  "limitations": "Fixed tangent,notexact nonlinear preservation;samepair/vieweddevelopment;selector sensitivity follows observation of original results"
+}

@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "input_hashes": {
+    "F:\\WTC\\TBM11\\analysis\\outputs\\power_transport_v1\\TBM10_to_TBM9\\dataset.npz": "0402620f127c08f2ba951c7d3aa907dc0eda2a9dbe65f6fc28a4f4ff2f083ff2",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\power_transport_v1\\TBM10_to_TBM9\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\power_transport_v1\\TBM10_to_TBM9\\manifest.csv": "cd71717c1c8ff61e1773f42ba2c933f219a3d10987cde8a30a798f489bdd1bb4",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\regime_prediction_v1\\TBM10_to_TBM9\\groups.npz": "f192ab8c8c46f51a8a42892422be99c863227bebda9c73e532270903a5b41f2f",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\regime_prediction_v1\\TBM10_to_TBM9\\group_config.json": "15700824ce4a556126f47a7c630856232f687b1c6cc486d23ccf6443af71d734",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\models\\pretrain_full_42.pt": "ecc7493b17bacda0da7077c31d66f65c1458df194e90622ff0284efa4d0a0784",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\models\\pretrain_full_43.pt": "c95e50246c5d1f53d773b7c1cde455193bc9c7a819f21e72dda4f8b3170f6b50",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\models\\pretrain_full_44.pt": "a00fb6bc5770bfc4c8db7e4983a545f0035f01bd5fee6a925e28c24c951c3ad6",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\models\\pretrain_full_45.pt": "f684319b45e62fac518fcb00997fb284c8b3d8eced4ec43661b4baf9fa5bc038",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\models\\pretrain_full_46.pt": "bf13f1a47fe1ce5fde90a6634b13e0e7f33c27d457930f75b99de15b698e70e9",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\power_transport_v1\\TBM9_to_TBM10\\dataset.npz": "4136955f4a6e1f3dc837bc4c85a95622752d6ffc3e4cef14b6caa876c8cc5a70",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\power_transport_v1\\TBM9_to_TBM10\\data_config.json": "ddd7a70637810af8b368fd1ba3bf8cbb272b9dd5d50bb1b4501e39820b36d84d",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\power_transport_v1\\TBM9_to_TBM10\\manifest.csv": "35fb250edf475ed2116cd4341ca0d90c3ee7783c568b421cb960534c5aa69c19",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\regime_prediction_v1\\TBM9_to_TBM10\\groups.npz": "15e2009bf93e453ff4c2257a0515f476fb0babd950990680432f049f134e899c",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\regime_prediction_v1\\TBM9_to_TBM10\\group_config.json": "e39ed82d284e5fa4fa581a18fa1d7ad34c9cb2bf53379af3fea15f7bd46e6f5b",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\power_transport_v1\\TBM9_to_TBM10\\models\\source_42.pt": "33d3d8931a22cf485a7070f49c4c29e2af4e06545cbce9bf488acf599e82dbdc",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\power_transport_v1\\TBM9_to_TBM10\\models\\source_43.pt": "72f6fdc71f335705d7f90b956482f5283bdd309e91b120d7ec644d5a7f91baf9",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\power_transport_v1\\TBM9_to_TBM10\\models\\source_44.pt": "06aceb3619eed466c1e0c4392a9ebd0dd274ce2408770be017db550b02d546d4",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\power_transport_v1\\TBM9_to_TBM10\\models\\source_45.pt": "9e4898ddc0002707dd61005f3f8a7561fc7ccb32b3f1b6350062df9f70ac2944",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\power_transport_v1\\TBM9_to_TBM10\\models\\source_46.pt": "4b18e74e9ad22a6c760c25337e6737eef58dbf61fa0a000e843e374d04ebe674"
+  },
+  "structure_checks": [
+    {
+      "direction": "TBM10_to_TBM9",
+      "mode": "base",
+      "parameters": 3209,
+      "zero_identity": true
+    },
+    {
+      "direction": "TBM10_to_TBM9",
+      "mode": "bias",
+      "parameters": 3213,
+      "zero_identity": true
+    },
+    {
+      "direction": "TBM10_to_TBM9",
+      "mode": "regime",
+      "parameters": 3309,
+      "zero_identity": true
+    },
+    {
+      "direction": "TBM10_to_TBM9",
+      "mode": "random",
+      "parameters": 3309,
+      "zero_identity": true
+    },
+    {
+      "direction": "TBM10_to_TBM9",
+      "mode": "uniform",
+      "parameters": 3309,
+      "zero_identity": true
+    },
+    {
+      "direction": "TBM9_to_TBM10",
+      "mode": "base",
+      "parameters": 3209,
+      "zero_identity": true
+    },
+    {
+      "direction": "TBM9_to_TBM10",
+      "mode": "bias",
+      "parameters": 3213,
+      "zero_identity": true
+    },
+    {
+      "direction": "TBM9_to_TBM10",
+      "mode": "regime",
+      "parameters": 3309,
+      "zero_identity": true
+    },
+    {
+      "direction": "TBM9_to_TBM10",
+      "mode": "random",
+      "parameters": 3309,
+      "zero_identity": true
+    },
+    {
+      "direction": "TBM9_to_TBM10",
+      "mode": "uniform",
+      "parameters": 3309,
+      "zero_identity": true
+    }
+  ],
+  "protocol_hash": "f6805c9971b111633fe8d6ff3096d9673ca3b09afa77cf3d36d24bdaf44e5713"
+}

@@ -1,0 +1,36 @@
+{
+  "question": "Does the candidate signed load-context information generalize to the reverse TBM9source toTBM10target direction?",
+  "boundary": "New response-transfer direction, not a new tunnel/project or certified independent final test; raw data and previous baseline audit were examined.",
+  "frozen_dates": {
+    "source_train_label_before": "2024-01-06T00:00:00",
+    "source_validation_label_before": "2024-01-27T00:07:50",
+    "target_train_label_before": "2024-01-27T00:07:50",
+    "target_validation_label_before": "2024-04-07T22:17:20",
+    "target_evaluation_query_after": "2024-04-07T22:17:20"
+  },
+  "windows": "Same4realobservations,20..25s torque label, originaleligible/interval-thinning/day-balancing rules, no future controls,retain stop labels",
+  "budgets": {
+    "source_train_max": 5000,
+    "source_validation_max": 800,
+    "target_train": 100,
+    "target_validation_max": 1000,
+    "target_evaluation_max": 3000
+  },
+  "scaling": "100reverse-target training histories and labels only; target labels used for scaling, no target estimator fitted",
+  "models": [
+    "inertia",
+    "static_load",
+    "signed",
+    "magnitude",
+    "F_n_signed_v_magnitude",
+    "sign_null_301",
+    "sign_null_302",
+    "sign_null_303",
+    "sign_null_304",
+    "sign_null_305"
+  ],
+  "estimator": "Identical fixed absolute-error HistGB,80iterations,7leaves,min10leaf,L2.1,lr.1,no earlystop or validation selection",
+  "criterion": "Report signed vs magnitude, F+npartialvsallmagnitude, all5signnulls, and inertia/static/persistence. No best-subset selection or date adjustment based on results.",
+  "new_neural_fits": 0,
+  "limitations": "One twin pair, candidate physical units, observational relative-change information, not physical causality"
+}

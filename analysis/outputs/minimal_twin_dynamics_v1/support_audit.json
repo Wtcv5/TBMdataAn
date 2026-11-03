@@ -1,0 +1,11 @@
+{
+  "training_windows": 23,
+  "candidate_sections": 20,
+  "days": 19,
+  "first_query": "2023-10-16 01:19:20",
+  "last_label": "2023-11-28 04:49:20",
+  "overlapping_intervals": 0,
+  "largest_section_windows": 3,
+  "future_stop_zero_labels": 1,
+  "caveat": "Disjoint intervals and20candidate sections do not establish20independent geologies or identify causal machine parameters."
+}

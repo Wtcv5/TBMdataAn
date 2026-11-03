@@ -1,0 +1,7 @@
+{
+  "rows": 781,
+  "same_candidate_distance_median": 40.93995163953299,
+  "same_candidate_distance_q95": 41.43690119019857,
+  "nearest_bin_offset_median": 10.0,
+  "caveat": "Uses restored candidate XYZ and median source archive coordinates; no certified reference frame, survey accuracy or common-geology identity. Nearest-XYZ bin not adopted as a corrected correspondence; no outcomes used."
+}

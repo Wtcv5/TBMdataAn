@@ -1,0 +1,32 @@
+{
+  "input_mean": [
+    9.443923950195312,
+    8.046250343322754,
+    1.7826069593429565,
+    3.245218276977539,
+    1.7914271354675293,
+    3.381699323654175
+  ],
+  "input_std": [
+    2.450746536254883,
+    0.8074401617050171,
+    0.17143291234970093,
+    1.0959770679473877,
+    0.1738673597574234,
+    0.7214274406433105
+  ],
+  "label_delta_mean": 0.05404200512733225,
+  "label_delta_std": 0.2802813251851865,
+  "input_hashes": {
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_knowledge_v1\\TBM9_commands.parquet": "deca2a6f76950cae5ae0869524515983630cd3bfa634b2c5a5b2c3a97a24a873",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_knowledge_v1\\TBM10_commands.parquet": "d4d502a971f41dde6add4d425af44e961380eb83462d5cc34547e894255f2773"
+  },
+  "group_counts": {
+    "source_train": 5000,
+    "source_validation": 0,
+    "target_train": 100,
+    "target_validation": 1000,
+    "target_evaluation": 3000
+  },
+  "source_validation_note": "No eligible source validation windows under fixed dates. Do not move dates; fixed estimators do not use source validation for selection."
+}

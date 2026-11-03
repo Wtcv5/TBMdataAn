@@ -1,0 +1,172 @@
+{
+  "primary": {
+    "direction": "TBM5_to_TBM6",
+    "budget": 100,
+    "prediction_conditions": false,
+    "regime_increment_conditions": false,
+    "head_transfer_conditions": false,
+    "point_conditions_met": false,
+    "unresolved_pointwise_intervals": [
+      "factorial:target_validation",
+      "target_evaluation:R_reset",
+      "target_validation:B1",
+      "target_validation:G1",
+      "target_validation:N1",
+      "target_validation:U1"
+    ],
+    "development_claim_supported": false,
+    "independent_test": false,
+    "status": "full_development_claim_not_supported",
+    "development_vs_G1_gain_percent": 1.889466004363538,
+    "validation_vs_G1_gain_percent": -1.4501224237556842
+  },
+  "all_cells": [
+    {
+      "direction": "TBM5_to_TBM6",
+      "budget": 100,
+      "prediction_conditions": false,
+      "regime_increment_conditions": false,
+      "head_transfer_conditions": false,
+      "point_conditions_met": false,
+      "unresolved_pointwise_intervals": [
+        "factorial:target_validation",
+        "target_evaluation:R_reset",
+        "target_validation:B1",
+        "target_validation:G1",
+        "target_validation:N1",
+        "target_validation:U1"
+      ],
+      "development_claim_supported": false,
+      "independent_test": false,
+      "status": "full_development_claim_not_supported",
+      "development_vs_G1_gain_percent": 1.889466004363538,
+      "validation_vs_G1_gain_percent": -1.4501224237556842
+    },
+    {
+      "direction": "TBM5_to_TBM6",
+      "budget": 500,
+      "prediction_conditions": false,
+      "regime_increment_conditions": false,
+      "head_transfer_conditions": true,
+      "point_conditions_met": false,
+      "unresolved_pointwise_intervals": [
+        "factorial:target_evaluation",
+        "factorial:target_validation",
+        "target_evaluation:B1",
+        "target_evaluation:G1",
+        "target_evaluation:R_reset",
+        "target_evaluation:U1",
+        "target_validation:B1",
+        "target_validation:G1",
+        "target_validation:N1",
+        "target_validation:U1"
+      ],
+      "development_claim_supported": false,
+      "independent_test": false,
+      "status": "full_development_claim_not_supported",
+      "development_vs_G1_gain_percent": 0.4069247551182431,
+      "validation_vs_G1_gain_percent": -1.1498234232936833
+    },
+    {
+      "direction": "TBM5_to_TBM6",
+      "budget": 1000,
+      "prediction_conditions": false,
+      "regime_increment_conditions": false,
+      "head_transfer_conditions": true,
+      "point_conditions_met": false,
+      "unresolved_pointwise_intervals": [
+        "factorial:target_evaluation",
+        "factorial:target_validation",
+        "target_evaluation:B1",
+        "target_evaluation:G1",
+        "target_evaluation:N1",
+        "target_evaluation:R_reset",
+        "target_validation:B1",
+        "target_validation:G1",
+        "target_validation:N1",
+        "target_validation:U1"
+      ],
+      "development_claim_supported": false,
+      "independent_test": false,
+      "status": "full_development_claim_not_supported",
+      "development_vs_G1_gain_percent": 0.1520943868913549,
+      "validation_vs_G1_gain_percent": 0.6547246442515697
+    },
+    {
+      "direction": "TBM6_to_TBM5",
+      "budget": 100,
+      "prediction_conditions": false,
+      "regime_increment_conditions": true,
+      "head_transfer_conditions": true,
+      "point_conditions_met": false,
+      "unresolved_pointwise_intervals": [
+        "factorial:target_validation",
+        "target_validation:B1",
+        "target_validation:G1",
+        "target_validation:U1"
+      ],
+      "development_claim_supported": false,
+      "independent_test": false,
+      "status": "full_development_claim_not_supported",
+      "development_vs_G1_gain_percent": 1.5846667640559753,
+      "validation_vs_G1_gain_percent": 1.4694674105162786
+    },
+    {
+      "direction": "TBM6_to_TBM5",
+      "budget": 500,
+      "prediction_conditions": false,
+      "regime_increment_conditions": true,
+      "head_transfer_conditions": true,
+      "point_conditions_met": false,
+      "unresolved_pointwise_intervals": [
+        "factorial:target_evaluation",
+        "factorial:target_validation",
+        "target_evaluation:B1",
+        "target_evaluation:G1",
+        "target_evaluation:U1",
+        "target_validation:B1",
+        "target_validation:G1",
+        "target_validation:N1",
+        "target_validation:R_reset",
+        "target_validation:U1"
+      ],
+      "development_claim_supported": false,
+      "independent_test": false,
+      "status": "full_development_claim_not_supported",
+      "development_vs_G1_gain_percent": 0.2691099028655275,
+      "validation_vs_G1_gain_percent": 0.6547306116811535
+    },
+    {
+      "direction": "TBM6_to_TBM5",
+      "budget": 1000,
+      "prediction_conditions": false,
+      "regime_increment_conditions": false,
+      "head_transfer_conditions": false,
+      "point_conditions_met": false,
+      "unresolved_pointwise_intervals": [
+        "factorial:target_evaluation",
+        "target_evaluation:B1",
+        "target_evaluation:G1",
+        "target_evaluation:N1",
+        "target_evaluation:R_perm",
+        "target_evaluation:R_reset",
+        "target_evaluation:U1",
+        "target_validation:B1",
+        "target_validation:G1",
+        "target_validation:N1",
+        "target_validation:R_perm",
+        "target_validation:R_reset",
+        "target_validation:U1"
+      ],
+      "development_claim_supported": false,
+      "independent_test": false,
+      "status": "full_development_claim_not_supported",
+      "development_vs_G1_gain_percent": -0.49961389594805894,
+      "validation_vs_G1_gain_percent": 0.05403761814591901
+    }
+  ],
+  "conclusion_scope": "New five-input TBM5/6 development only;old TBM9/10regime failure unchanged;no certified independent test",
+  "new_neural_fits": 390,
+  "new_statistical_fits": 28,
+  "historical_neural_total": 1041
+}

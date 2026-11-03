@@ -1,0 +1,9 @@
+model,split,mean,std
+ordinary_full_finetune,evaluation,256.8771492564082,10.17245985630295
+ordinary_full_finetune,validation,305.05900235633897,11.415966334810223
+source_encoder_target_head,evaluation,252.13641829374419,11.199708251909128
+source_encoder_target_head,validation,305.90754452327593,11.327470133637856
+source_zero_shot,evaluation,250.43084940473028,11.27989949898987
+source_zero_shot,validation,312.75608355311965,11.70625371455785
+target_encoder_source_head,evaluation,250.930050311504,10.951400126602865
+target_encoder_source_head,validation,306.626947785997,12.13803911440488

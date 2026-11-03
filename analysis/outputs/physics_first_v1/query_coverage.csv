@@ -1,0 +1,4 @@
+﻿group,windows,raw_history_candidates,repaired_history_rows,zero_T_labels
+target_evaluation,668,588,0,5
+target_train,23,19,0,1
+target_validation,90,87,0,0

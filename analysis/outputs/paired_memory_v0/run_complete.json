@@ -1,0 +1,9 @@
+{
+  "elapsed_seconds": 109.27142320002895,
+  "trained_runs": 15,
+  "split_counts": {
+    "train": 94,
+    "evaluation": 32,
+    "validation": 30
+  }
+}

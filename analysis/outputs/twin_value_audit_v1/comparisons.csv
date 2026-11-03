@@ -1,0 +1,13 @@
+split,target,reference,improvement_percent,winning_seeds,passes
+validation,F,self_mlp,3.4221776506209722,4,True
+validation,F,self_attention,7.919891165528236,5,True
+validation,F,wrong_twin_attention,4.970403003903945,5,True
+validation,T,self_mlp,2.3739395228764004,3,True
+validation,T,self_attention,-0.13955544549011378,2,False
+validation,T,wrong_twin_attention,6.445097328674532,5,True
+evaluation,F,self_mlp,9.886197867256652,5,True
+evaluation,F,self_attention,18.986774330949608,5,True
+evaluation,F,wrong_twin_attention,13.924708914227713,5,True
+evaluation,T,self_mlp,10.880517520002908,5,True
+evaluation,T,self_attention,13.199050734350937,5,True
+evaluation,T,wrong_twin_attention,12.881298557926957,5,True

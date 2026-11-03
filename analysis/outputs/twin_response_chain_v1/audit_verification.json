@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "input_hashes": {
+    "response_knowledge_v1\\TBM10_commands.parquet": "d4d502a971f41dde6add4d425af44e961380eb83462d5cc34547e894255f2773",
+    "response_knowledge_v1\\TBM9_commands.parquet": "deca2a6f76950cae5ae0869524515983630cd3bfa634b2c5a5b2c3a97a24a873",
+    "g0_geometry_availability\\TBM10_cell_episodes_5m.csv": "d66ccec4a0ed2b458fc3426232d34e59aca61f8561ef9596a4f6633880008e7b",
+    "response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be"
+  },
+  "source_response_pairs": 112484,
+  "source_sections": 331,
+  "target_query_count": 4100,
+  "causal_candidate_queries": 781,
+  "new_training_fits": 0,
+  "caveat": "Candidate 5m integer-position correspondence is not certified common chainage/geology. Source response pairs exceed the prior5000training-window budget and need matched-information baselines. Target labels/positions after query never used for admission."
+}

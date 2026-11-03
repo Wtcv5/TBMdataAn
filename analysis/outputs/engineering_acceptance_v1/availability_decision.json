@@ -1,0 +1,21 @@
+{
+  "status": "no_eligible_independent_local_period",
+  "raw_files": 1531,
+  "new_raw_files": 0,
+  "missing_raw_files": 0,
+  "raw_bytes_changes": 0,
+  "raw_files_not_matching_verified_full_backup": 0,
+  "paired_raw_ends": {
+    "TBM10": "2024-11-22 23:49:10",
+    "TBM9": "2024-10-28 23:52:50"
+  },
+  "paired_declared_development_ends": {
+    "TBM10": "2024-11-22 23:49:10",
+    "TBM9": "2024-10-28 23:52:50"
+  },
+  "new_neural_fits": 0,
+  "new_acceptance_scores": 0,
+  "frozen_baseline_checkpoints": 15,
+  "supported_frozen_task_independent_data_available": false,
+  "caveat": "Noeligibleindependentperiod for the frozen paired20s task;not a claim that every sensor record on every machine was scored."
+}

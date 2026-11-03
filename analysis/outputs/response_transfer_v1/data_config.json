@@ -1,0 +1,45 @@
+{
+  "input_hashes": {
+    "response_knowledge_v1\\TBM10_commands.parquet": "d4d502a971f41dde6add4d425af44e961380eb83462d5cc34547e894255f2773",
+    "response_knowledge_v1\\TBM9_commands.parquet": "deca2a6f76950cae5ae0869524515983630cd3bfa634b2c5a5b2c3a97a24a873"
+  },
+  "feature_order": [
+    "F",
+    "T",
+    "n",
+    "v",
+    "n_set",
+    "v_set",
+    "relative_time_minutes"
+  ],
+  "input_mean": [
+    9.481749534606934,
+    7.943483352661133,
+    1.7752697467803955,
+    3.327319622039795,
+    1.7963849306106567,
+    3.211771249771118
+  ],
+  "input_std": [
+    2.2644708156585693,
+    0.9178115725517273,
+    0.19737178087234497,
+    1.2275959253311157,
+    0.16914530098438263,
+    0.7227502465248108
+  ],
+  "label_delta_mean": 0.019200382754206657,
+  "label_delta_std": 0.6765410900115967,
+  "target_label_budget": 100,
+  "budget_sampling": "Day-balanced fixed random sample after nonoverlapping full-observation-interval thinning; selection ignores torque outcomes",
+  "source_pretraining": "5000 windows from first80% source training days; source validation last20% training days, up to800 windows; all before target validation",
+  "target_validation": "Up to1000 day-balanced nonoverlapping windows",
+  "target_evaluation": "Up to3000 day-balanced nonoverlapping windows",
+  "objective": "Predict log1p future20..25s T minus log1p currentT; decode nonnegative raw torque",
+  "caveats": [
+    "Different response task from5m section means",
+    "Commands are candidate fields, not certified causal interventions",
+    "Day sampling and thinning reduce overlap but do not create independent tunnels",
+    "One fixed source-command permutation"
+  ]
+}

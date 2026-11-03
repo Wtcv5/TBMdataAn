@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "metric_rows_recomputed": 120,
+  "trained_models": 30,
+  "input_hashes_unchanged": true,
+  "checks": [
+    "same query sets",
+    "MAE RMSE skill recomputation",
+    "capacity matching",
+    "causal wrong-context donors",
+    "normal model ignores placebo context input"
+  ],
+  "limitation": "Nonzero learned modulation does not prove beneficial or physical state/load calibration"
+}

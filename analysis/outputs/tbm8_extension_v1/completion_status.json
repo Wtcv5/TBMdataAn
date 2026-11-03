@@ -1,0 +1,11 @@
+{
+  "status": "completed_data_preparation_only",
+  "new_neural_fits": 0,
+  "new_predictions": 0,
+  "protocol_unchanged_during_recovery": true,
+  "recovery": "Final hash-check helper accepted Path only;fixed to normalize string paths. Same protocol and input/label rules;no model was trained.",
+  "code_hashes": {
+    "prepare_tbm8_extension.py": "ce06c9d526008732feaaddaacee990dd810cf5ea4305e63d50e877fc3fb4bbc7",
+    "verify_tbm8_extension.py": "401ad822ece28ac2b13f1b3be665f15f1ebcbf9bd253bc84961b8547524ec438"
+  }
+}

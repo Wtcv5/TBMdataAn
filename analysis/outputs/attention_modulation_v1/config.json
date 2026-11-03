@@ -1,0 +1,40 @@
+{
+  "primary": "attention_state_film",
+  "variants": [
+    "attention_baseline",
+    "attention_state_direct",
+    "attention_state_film",
+    "attention_film_without_state",
+    "attention_film_wrong_state",
+    "attention_state_product"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "input_hashes": {
+    "paired_memory_v0\\development_dataset.npz": "19736801da01bc9d5a7a7386de030570dfc2106aa80215ca590cc1bf3a30870b",
+    "paired_memory_v0\\config.json": "886166343270f13698d4668077b1293702d8978c8f601d942b401391c675cfa6",
+    "mechanism_probes_v1\\query_manifest.csv": "808ea51e700a2e6ef84faada255fa422df77a7b36f3037ae5aced978298c7b96",
+    "mechanism_probes_v1\\wrong_source_manifest.csv": "d68a7a7bfb389c251bb992c818a26420a91b320ba8e52ddc721f1b5506ee5094"
+  },
+  "split_counts": {
+    "train": 91,
+    "validation": 30,
+    "evaluation": 32
+  },
+  "protocol": "Same v0 normalization, joint F/T SmoothL1, AdamW .002/.001, 150 epochs max, validation patience20",
+  "mechanism": "Unchanged ordinary cross-attention Q/K; learned state-conditioned modulation of full-feature V; retain source n/v direct branch",
+  "controls": "Strong existing attention; direct-state branch only; state-removed condition; causal wrong condition; product interaction",
+  "capacity": "Participating parameters within1% of7145, adjusted prediction head widths",
+  "ranking": "Validation torque only; all developmental evaluation results retained",
+  "limitations": [
+    "Repeated previously observed developmental data",
+    "Small correlated one-pair sample",
+    "Feature modulation is established technique and not by itself novel",
+    "No independent field validation"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "input_hashes": {
+    "response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "source_relevance_v1\\predictions.csv": "5f7417dfd2b9931e7795553e7408a4b58ea9d9f6cdcd81a6c3e6e63fc05462c8",
+    "source_relevance_v1\\metrics.csv": "a7f5f98e1abd138789925c28d404158007e67f830792292864204d36cfdeda3f",
+    "conditional_source_v1\\selection.npz": "0b028430d97f8f9823a539927bcf08d2b66ff1d2a699127c1729a24550907834",
+    "conditional_source_v1\\selection_protocol.json": "7cc00a3188c12dd4fa3b5923518e60731b98ee9bb3d039d62e513fff153f787c"
+  },
+  "primary": "conditional_source vs marginal relevant_source at same1000source windows and100target labels",
+  "mechanism": "Correct estimated conditional-response compatibility, not input similarity alone",
+  "controls": "Full5000source; random1000; marginally related1000; within-day shuffled marginal relevance1000; target-response permutation1000",
+  "network": "Unchanged GRU24+MLP3209parameters, same source/target optimizers and stopping rules",
+  "caveat": "Exploratory replay with previously examined target evaluation; report all controls, do not select by evaluation"
+}

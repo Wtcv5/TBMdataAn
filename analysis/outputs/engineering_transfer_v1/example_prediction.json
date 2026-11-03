@@ -1,0 +1,10 @@
+{
+  "query_time": "2024-04-12 20:22:50",
+  "bin_id": 203146,
+  "F_mean": 22602.28237202457,
+  "T_mean": 3516.267153481825,
+  "unit_basis": "original export units",
+  "quantity": "candidate5m equal-position running mean; not instantaneous peak",
+  "model": "twin_attention",
+  "seed": 43
+}

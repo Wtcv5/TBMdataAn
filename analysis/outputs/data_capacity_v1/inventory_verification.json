@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "csv_files": 1531,
+  "raw_rows": 7628284,
+  "raw_bytes": 9283669372,
+  "new_files": [],
+  "missing_files": [],
+  "sha_mismatches": 0,
+  "header_mismatches": 0,
+  "raw_files_modified": false,
+  "new_neural_fits": 0,
+  "elapsed_seconds": 82.5146411000751
+}

@@ -1,0 +1,159 @@
+{
+  "status": "frozen_awaiting_independent_data",
+  "date": "2026-11-01 Asia/Shanghai",
+  "task": "Existing20..25s TBM10source toTBM9target torque forecasting, four actual observations,3209parameter GRU",
+  "models": [
+    "persistence",
+    "target_only",
+    "source_pretrained",
+    "uniform_transfer"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "model_selection": "All5predeclared seeds; report mean per-seed errors,never ensemble predictions or choose best development seed. No new fitting,calibration,gating or model selection on acceptance data.",
+  "budgets": "Original100targettrainlabels,1000targetvalidationlabels,5000source train and800source validation; source-pretrained also used target100normalizers,notzero-target-label",
+  "supported_machine": "TBM9",
+  "other_machine_policy": "Other equipment/direction needs a separately preregistered matched-budget recipe,not direct reuse of TBM9 target-only checkpoint as its comparator.",
+  "previous_declared_exposure_end": {
+    "TBM10": "2024-11-22 23:49:10",
+    "TBM9": "2024-10-28 23:52:50"
+  },
+  "earliest_new_history_start": {
+    "TBM10": "2024-11-24 00:00:00",
+    "TBM9": "2024-10-30 00:00:00"
+  },
+  "period": "First30calendar days of genuinely new post-boundary batch,chosen by timestamps before scoring;report shorter coverage rather than extending after outcomes. No carving unused subsamples from known development periods.",
+  "provenance": "New export batch with verified device/source and consistent measurement definitions; timestamps alone do not certify independence. OriginalCSV/Excel/backups/segmented copies cannot count as new data.",
+  "eligibility": "Use original4history20..25s label/nointerpolation/same-source/gap<=60s/commandcandidate rules; preserve all futurezero labels. Prior raw candidates are not certified SI physics.",
+  "metrics": "Raw-unit MAE/RMSE per device, paired relativeMAE to persistence,target-only,source-pretrained;day-block descriptive intervals,allseeds and stop-label accounting. No allseed/pvalue-only success criterion.",
+  "engineering_success": "Useful repeatable reduction over both persistence and target-only on the locked period;source-pretrained comparison separates pretraining from adaptation. Scoped input-defined benefit can be reported with coverage; no control/safety claim without labels.",
+  "no_independent_data": "Do not produce acceptance scores,rename currentdevelopment or fit new models. Freeze evidence and report missing independent interval explicitly.",
+  "closed_mechanisms": "All previously rejected algorithm branches stay closed; this is engineering verification,not new method search.",
+  "model_files": [
+    {
+      "kind": "source_pretrained",
+      "seed": 42,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\pretrain_full_42.pt",
+      "frozen_file": "models\\source_pretrained_42.pt",
+      "sha256": "ecc7493b17bacda0da7077c31d66f65c1458df194e90622ff0284efa4d0a0784",
+      "bytes": 16523
+    },
+    {
+      "kind": "source_pretrained",
+      "seed": 43,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\pretrain_full_43.pt",
+      "frozen_file": "models\\source_pretrained_43.pt",
+      "sha256": "c95e50246c5d1f53d773b7c1cde455193bc9c7a819f21e72dda4f8b3170f6b50",
+      "bytes": 16523
+    },
+    {
+      "kind": "source_pretrained",
+      "seed": 44,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\pretrain_full_44.pt",
+      "frozen_file": "models\\source_pretrained_44.pt",
+      "sha256": "a00fb6bc5770bfc4c8db7e4983a545f0035f01bd5fee6a925e28c24c951c3ad6",
+      "bytes": 16523
+    },
+    {
+      "kind": "source_pretrained",
+      "seed": 45,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\pretrain_full_45.pt",
+      "frozen_file": "models\\source_pretrained_45.pt",
+      "sha256": "f684319b45e62fac518fcb00997fb284c8b3d8eced4ec43661b4baf9fa5bc038",
+      "bytes": 16523
+    },
+    {
+      "kind": "source_pretrained",
+      "seed": 46,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\pretrain_full_46.pt",
+      "frozen_file": "models\\source_pretrained_46.pt",
+      "sha256": "bf13f1a47fe1ce5fde90a6634b13e0e7f33c27d457930f75b99de15b698e70e9",
+      "bytes": 16523
+    },
+    {
+      "kind": "uniform_transfer",
+      "seed": 42,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\transfer_full_42.pt",
+      "frozen_file": "models\\uniform_transfer_42.pt",
+      "sha256": "9897a5bb23b53dea984234fc6509828cfa3b56bf29bbe142b9db3fb9badefa9c",
+      "bytes": 16523
+    },
+    {
+      "kind": "uniform_transfer",
+      "seed": 43,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\transfer_full_43.pt",
+      "frozen_file": "models\\uniform_transfer_43.pt",
+      "sha256": "ef2d24d28bb8c800f9c7ac68c91c1654f90365b848533e43481bf835f08528f3",
+      "bytes": 16523
+    },
+    {
+      "kind": "uniform_transfer",
+      "seed": 44,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\transfer_full_44.pt",
+      "frozen_file": "models\\uniform_transfer_44.pt",
+      "sha256": "d868c1ccab33ae6709970ad0814454beec6a4596c2caf82260be0bb766a1e732",
+      "bytes": 16523
+    },
+    {
+      "kind": "uniform_transfer",
+      "seed": 45,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\transfer_full_45.pt",
+      "frozen_file": "models\\uniform_transfer_45.pt",
+      "sha256": "be1dcda8f7153f62cf3a00723c6691dbee6d03cbc8810748ac62661a06b852c3",
+      "bytes": 16523
+    },
+    {
+      "kind": "uniform_transfer",
+      "seed": 46,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\transfer_full_46.pt",
+      "frozen_file": "models\\uniform_transfer_46.pt",
+      "sha256": "064ad17d72b09561fb8f736bd958dd0757e006c4861552ca71ee39b5d456704a",
+      "bytes": 16523
+    },
+    {
+      "kind": "target_only",
+      "seed": 42,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\target_only_full_42.pt",
+      "frozen_file": "models\\target_only_42.pt",
+      "sha256": "28f83aeee4fdec849fc307efecf9a6064f5e6dc4533cb4c893dc68b92694e87e",
+      "bytes": 16565
+    },
+    {
+      "kind": "target_only",
+      "seed": 43,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\target_only_full_43.pt",
+      "frozen_file": "models\\target_only_43.pt",
+      "sha256": "10df8fbe71a857542f407c3594d7ff8279359624815f4aed7cd0dc430824f81f",
+      "bytes": 16565
+    },
+    {
+      "kind": "target_only",
+      "seed": 44,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\target_only_full_44.pt",
+      "frozen_file": "models\\target_only_44.pt",
+      "sha256": "fb6d2ad4645a5d056287995fbd0dab069bbaabfdd47db6a1bdef9a71499edb7c",
+      "bytes": 16565
+    },
+    {
+      "kind": "target_only",
+      "seed": 45,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\target_only_full_45.pt",
+      "frozen_file": "models\\target_only_45.pt",
+      "sha256": "0044baf5b8567fc21d7cada9fcde22ea83d54ba3a47667356b1b8624528b8b51",
+      "bytes": 16565
+    },
+    {
+      "kind": "target_only",
+      "seed": 46,
+      "source": "analysis\\outputs\\response_transfer_v1\\models\\target_only_full_46.pt",
+      "frozen_file": "models\\target_only_46.pt",
+      "sha256": "3b31e19fb6afdadc61e90c0eab246ad508a6f5674ff4468ea3da452127a07033",
+      "bytes": 16565
+    }
+  ]
+}

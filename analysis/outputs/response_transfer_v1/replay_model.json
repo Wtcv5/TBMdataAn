@@ -1,0 +1,7 @@
+{
+  "model": "transfer_full",
+  "seed": 44,
+  "selected_by": "validation raw torque MAE only; tie lower seed",
+  "checkpoint": "models/transfer_full_44.pt",
+  "task": "20..25s future torque from four observed past/current states and known commands; separate from5m task"
+}

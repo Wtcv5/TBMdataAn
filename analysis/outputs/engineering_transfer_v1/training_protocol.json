@@ -1,0 +1,39 @@
+{
+  "primary_model": "twin_attention",
+  "primary_target": "T",
+  "primary_metric": "MAE",
+  "primary_reference": "self_attention",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "variants": [
+    "self_mlp",
+    "self_attention",
+    "twin_attention"
+  ],
+  "input_hashes": {
+    "engineering_transfer_v1\\dataset.npz": "942574b08b6462fe1588b09515e4bc4f974e387c05bf1c88190ec417ca0fd60f",
+    "engineering_transfer_v1\\query_manifest.csv": "efd621458fe9290b4861941219de76aa31e4b7c5188128258a63b564850a8431",
+    "engineering_transfer_v1\\data_config.json": "f643a84ec373bf2a19916fd15c9491950d1706abd4123cbf31185148bc3a04ff"
+  },
+  "split_counts": {
+    "train": 108,
+    "validation": 31,
+    "evaluation": 37
+  },
+  "training": "Same AdamW .002/.001, joint standardized logF/T SmoothL1, batch<=16, max150,validation patience20",
+  "use": "At running candidate5m-cell entry, section mean operating-load trend reference, not peak or instantaneous safety control",
+  "evidence": "Assess primary torque benefit in specified developmental engineering setting; report seed repeatability and all regressions; no all-target/all-condition victory requirement",
+  "checkpoint_for_replay": "Within preselected twin architecture, choose seed by validation torque MAE only; no evaluation selection",
+  "subgroup_policy": "Report expanded evaluation, old32evaluation bins and new5evaluation bins separately; new bins are correlated developmental data, not independent validation",
+  "limitations": [
+    "No proposed new neural enhancement module",
+    "Candidate spatial mapping and raw export units",
+    "Future label qualification is offline evaluation-only",
+    "Prediction accuracy does not establish field benefit or alarm reliability"
+  ]
+}

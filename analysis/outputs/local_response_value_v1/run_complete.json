@@ -1,0 +1,7 @@
+{
+  "neural_fits": 0,
+  "reused_neural_checkpoints": 5,
+  "ridge_fits": 160,
+  "final_ridge_models": 40,
+  "input_hashes_unchanged": true
+}

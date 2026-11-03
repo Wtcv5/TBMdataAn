@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "models": [
+    {
+      "kind": "source_pretrained",
+      "seed": 42,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "source_pretrained",
+      "seed": 43,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "source_pretrained",
+      "seed": 44,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "source_pretrained",
+      "seed": 45,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "source_pretrained",
+      "seed": 46,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "uniform_transfer",
+      "seed": 42,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "uniform_transfer",
+      "seed": 43,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "uniform_transfer",
+      "seed": 44,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "uniform_transfer",
+      "seed": 45,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "uniform_transfer",
+      "seed": 46,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "target_only",
+      "seed": 42,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "target_only",
+      "seed": 43,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "target_only",
+      "seed": 44,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "target_only",
+      "seed": 45,
+      "parameters": 3209,
+      "hash_ok": true
+    },
+    {
+      "kind": "target_only",
+      "seed": 46,
+      "parameters": 3209,
+      "hash_ok": true
+    }
+  ],
+  "acceptance_protocol_sha256": "e8eeb66760824181198bcca6c28afdaaa578b21486d9c6e7f082952279808a58",
+  "evidence_snapshot_verified": true,
+  "old_data_preflight_rejected": true,
+  "no_new_fitting": true
+}

@@ -1,0 +1,26 @@
+{
+  "machines": [
+    "TBM9",
+    "TBM10"
+  ],
+  "position_field": "导向盾首里程",
+  "plausible_position_band": [
+    1000000.0,
+    1100000.0
+  ],
+  "exploratory_bin_widths_m": [
+    5,
+    20,
+    50
+  ],
+  "exclusions": "P0 file and row exclusions; not original bilateral quarantine",
+  "active_definition": "F,T,v positive; n not used, not final model eligibility",
+  "speed_check": "trapezoid v * dt / 60000, assumed mm/min; dt<=60, same file, both active, v<=200",
+  "limitations": [
+    "Exported position not independently georeferenced",
+    "Observed bins do not prove continuous spatial coverage",
+    "First observation is not completion or online archive maturity",
+    "Quality and overlap are retrospective diagnostics, not online sample filters",
+    "No position interpolation or inferred geographic correction"
+  ]
+}

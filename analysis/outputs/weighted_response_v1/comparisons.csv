@@ -1,0 +1,17 @@
+stage,split,reference,improvement_percent,winning_seeds
+source_only,evaluation,full_source,-0.845176697562855,2
+source_only,evaluation,conditional_source,6.263214392034088,5
+source_only,evaluation,marginal_weight,5.6928239177846285,5
+source_only,evaluation,permuted_response_weight,2.121786040056517,4
+source_only,validation,full_source,1.6964175717140817,3
+source_only,validation,conditional_source,6.9513553986886745,5
+source_only,validation,marginal_weight,4.46271325740264,4
+source_only,validation,permuted_response_weight,-1.482237887572735,1
+target_adapted,evaluation,full_source,-0.9206186925417414,2
+target_adapted,evaluation,conditional_source,5.931249676008587,5
+target_adapted,evaluation,marginal_weight,5.933811255507426,5
+target_adapted,evaluation,permuted_response_weight,3.0238212291404998,5
+target_adapted,validation,full_source,0.7117260739424536,1
+target_adapted,validation,conditional_source,5.411632536548128,5
+target_adapted,validation,marginal_weight,2.3458583207157435,5
+target_adapted,validation,permuted_response_weight,-0.7511035351317474,1

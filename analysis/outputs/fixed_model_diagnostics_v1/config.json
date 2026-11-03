@@ -1,0 +1,80 @@
+{
+  "input_hashes": {
+    "paired_memory_v0\\development_dataset.npz": "19736801da01bc9d5a7a7386de030570dfc2106aa80215ca590cc1bf3a30870b",
+    "paired_memory_v0\\config.json": "886166343270f13698d4668077b1293702d8978c8f601d942b401391c675cfa6",
+    "mechanism_probes_v1\\query_manifest.csv": "808ea51e700a2e6ef84faada255fa422df77a7b36f3037ae5aced978298c7b96",
+    "mechanism_probes_v1\\predictions.csv": "6b89585f57d8ad3491ed4aefd1306da1a0b4eaf2e35a7ba8c8e85446fd601cf4",
+    "attention_modulation_v1\\predictions.csv": "74359e6bd6e6945df9f0386251648e46881f7925fc17276f3f4fc44221d52ffc"
+  },
+  "thresholds_from_91_training_queries": {
+    "source_age_days": [
+      12.813194444444445,
+      15.724305555555556,
+      16.953530092592594
+    ],
+    "history_variation": [
+      0.02138146571815014,
+      0.025882061570882797,
+      0.05322112515568733
+    ],
+    "source_variation": [
+      0.05487855710089207,
+      0.08407838642597198,
+      0.11808725073933601
+    ],
+    "state_mismatch": [
+      0.2765144556760788,
+      0.4509930908679962,
+      0.8139923810958862
+    ],
+    "training_distance": [
+      0.20825494263368982,
+      0.267932761786685,
+      0.3434568121773312
+    ],
+    "target_v_mean": [
+      27.226927065935133,
+      33.76919617281033,
+      41.798480855433034
+    ]
+  },
+  "aggregation": "Mean absolute error over seeds within query, then equal query averaging; not ensemble prediction error",
+  "comparisons": [
+    [
+      "film_vs_attention",
+      "attention_state_film",
+      "attention_baseline"
+    ],
+    [
+      "product_vs_attention",
+      "attention_state_product",
+      "attention_baseline"
+    ],
+    [
+      "correct_vs_wrong",
+      "correct_source_memory",
+      "wrong_source_random_memory"
+    ],
+    [
+      "correct_vs_self_memory",
+      "correct_source_memory",
+      "self_memory"
+    ],
+    [
+      "attention_vs_persistence",
+      "attention_baseline",
+      "persistence"
+    ]
+  ],
+  "trained_models": 0,
+  "time_blocks": "Four contiguous query-order blocks separately in validation and evaluation; sensitivity only, not confidence intervals",
+  "outcome_only_fields": [
+    "target_duration_hours"
+  ],
+  "limitations": [
+    "Repeated developmental data; no model or gate selected by subgroup performance",
+    "Feature associations are descriptive and do not establish causes",
+    "Source positions counts are token availability, not sensor correctness",
+    "Distances and activity summaries are candidate numerical descriptions, not geology labels"
+  ]
+}

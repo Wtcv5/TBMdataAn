@@ -1,0 +1,8 @@
+{
+  "new_source_fits": 15,
+  "new_target_fits": 15,
+  "auxiliary_selector_fits": 3,
+  "reused_checkpoints": 10,
+  "elapsed_seconds": 20.788012499921024,
+  "input_hashes_unchanged": true
+}

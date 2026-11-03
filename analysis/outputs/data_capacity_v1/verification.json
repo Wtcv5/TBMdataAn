@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "raw_csv_files": 1531,
+  "raw_sha256_matches": 1531,
+  "rebuilt_rows": 6608202,
+  "valid_active_rows": 989726,
+  "major5_valid_active_rows": 985137,
+  "machines": 9,
+  "cohorts": 54,
+  "indexed_windows_checked": 919661,
+  "note": "Summed windows overlap across alternative tasks/horizons;not a count of independent samples.",
+  "coldstart_source_maturity_checked": true,
+  "new_neural_fits": 0,
+  "new_predictions": 0,
+  "new_acceptance_scores": 0,
+  "independent_test_certified": false
+}

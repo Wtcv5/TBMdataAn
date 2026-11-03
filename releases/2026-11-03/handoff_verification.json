@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "portable_prediction_parity_checks": 190,
+  "invalid_window_rejections": 4,
+  "default_seed": 42,
+  "default_seed_selection": "targetvalidationonly",
+  "new_neural_fits": 0,
+  "example": {
+    "target_machine": "TBM5",
+    "source_machine": "TBM6",
+    "query_time": "2024-04-01 01:10:10",
+    "nominal_horizon_seconds": 20,
+    "label_horizon_seconds": [
+      20,
+      25
+    ],
+    "regime": "R2",
+    "prediction": 937.8422241210938,
+    "persistence": 1020.0,
+    "seed": 42,
+    "weight_mode": "joint_source_frozen"
+  }
+}

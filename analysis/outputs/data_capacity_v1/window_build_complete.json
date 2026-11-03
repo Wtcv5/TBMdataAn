@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "machines": 9,
+  "cohorts": 54,
+  "standardization": "Existing P0/P1 reconstruction into new directory;counts match old P1 metadata",
+  "label_eligibility": "P1 valid_core for core/command tasks;stricter than legacy response_knowledge core_valid in some files",
+  "new_neural_fits": 0,
+  "raw_inputs_modified": false,
+  "elapsed_seconds": 16552.902307599783
+}

@@ -1,0 +1,22 @@
+{
+  "features": [
+    "F",
+    "recorded p",
+    "raw n",
+    "raw v"
+  ],
+  "log_lower": [
+    9.725216507657837,
+    1.4837281406331715,
+    1.3925537652609705,
+    2.7780572380818604
+  ],
+  "log_upper": [
+    10.408093744919627,
+    6.336261798860883,
+    1.9168271454239354,
+    8.091137889923726
+  ],
+  "source_fit_rows": 437,
+  "note": "Source-fitting .005/.995 range flags are distribution diagnostics, not sensor fault limits; no row or prediction label is deleted"
+}

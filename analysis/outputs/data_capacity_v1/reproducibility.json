@@ -1,0 +1,23 @@
+{
+  "python": "3.11.7 | packaged by Anaconda, Inc. | (main, Dec 15 2023, 18:05:47) [MSC v.1916 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "numpy": "1.26.4",
+  "pandas": "2.1.4",
+  "pyarrow": "14.0.2",
+  "input_hashes": {
+    "analysis/outputs/file_audit.csv": "34b10041fda8e00017457ed8b6fb2d27c467bd2047c7bfcffc16ba96fd8e6a96",
+    "analysis/outputs/schemas.json": "7cb2d6591668153c26ae4e0acfbc7daaa95049acac435072602912b01801f735",
+    "analysis/outputs/p0/trusted_sources.csv": "141eb8aa2cedbc2690b40a69a93f7bf0d2ea2a694278db6b4afdbefce677ec3f",
+    "analysis/outputs/p0/row_exclusions.csv": "5293c4ccf68995e6305dd7d42e3da0df94d3093a1d4791e06306f4c5484c2ba0",
+    "analysis/outputs/p0/counter_events.csv": "9b134040f5e66c045742794d1244495b7cc571d6ac6009482966dc73a05e1201",
+    "analysis/outputs/p0/file_provenance.csv": "608adbeb7b7963f874df4f78e66481810497c823229b55916015c5f84b29228f",
+    "analysis/outputs/standard_v1/manifest.json": "a0830c226968e7ad5118879269e03f844d776f0fcd3b4cc18fb7a823636e8bfa",
+    "analysis/outputs/standard_v1/flag_summary.csv": "65dce9e924e232de5deea00cd604dba948fbc9a05699f40a281e5008c4360def",
+    "analysis/p1_standardize.py": "c9789520b06e4ff1d40c319ab3c2d57e460e1f48e685739f632d3f285d8552ef",
+    "analysis/prepare_response_transfer.py": "cd961cc8ba346dab320dc07cba37dc8c9925490e538fca8759172918aa8e327c",
+    "analysis/audit_data.py": "d6bb328dc1d87eb45fae73f99457944a830019f9a8c44e4ebeca9ba6e818fae6",
+    "analysis/p0_file_provenance.py": "639675df3fde80d182853e30c334efd3bd84e471c19ddd1e554e18d95747d02c"
+  },
+  "raw_fingerprints": "raw_inventory.csv;1531 current hashes equal prior verified inventory",
+  "new_neural_fits": 0
+}

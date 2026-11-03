@@ -1,0 +1,33 @@
+{
+  "primary": "learned_readout",
+  "variants": [
+    "final_state",
+    "uniform_readout",
+    "learned_readout"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "input_hashes": {
+    "long_history_v1\\query_manifest.csv": "3b8b936dd517f70039ae72f2dbac6fdbc0383bca05c26b069ec4167d1626d7ac",
+    "long_history_v1\\history_dataset.npz": "8682c5bc45d9ffd1b1b6bb6b66d66638684c683aa0d4f066476b266af008b84b",
+    "long_history_v1\\predictions.csv": "9b15e36e1639b28e38786529eee737947a7a802d159a1f42ebb4c9838f5a11bf",
+    "paired_memory_v0\\development_dataset.npz": "19736801da01bc9d5a7a7386de030570dfc2106aa80215ca590cc1bf3a30870b",
+    "paired_memory_v0\\config.json": "886166343270f13698d4668077b1293702d8978c8f601d942b401391c675cfa6"
+  },
+  "split_counts": {
+    "train": 36,
+    "validation": 8,
+    "evaluation": 13
+  },
+  "hypothesis": "Direct access to earlier GRU states avoids forcing all historical information through its final state",
+  "mechanism": "Query from current target state and source readout; keys from historical GRU states and actual relative time; masked softmax; nonlinear concatenated decoder",
+  "controls": "Same30min128positions; final-state strong baseline; uniform historical-state readout; heads adjusted for active parameter counts",
+  "training": "Same joint log-target SmoothL1; AdamW .002/.001; 3 batches of12; max150 epochs; validation patience20",
+  "decision": "Continue this route only if learned readout has lower mean torque MAE than both controls in BOTH validation and developmental evaluation, with >=3 of5 paired seed wins for each comparison and split",
+  "caveat": "Predeclared continuation criterion on explored data, not independent confirmation or proof of novelty"
+}

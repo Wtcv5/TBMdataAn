@@ -1,0 +1,13 @@
+{
+  "status": "fixed_suite_completed_and_verified",
+  "date": "2026-11-02",
+  "new_neural_fits": 390,
+  "new_statistical_fits": 28,
+  "historical_neural_rounds": 25,
+  "historical_neural_fits": 1041,
+  "primary_claim": "not_supported",
+  "local_signal": "TBM6toTBM5budget100joint-source regime model:validation1.47pct/development1.58pct improvement over ordinary transfer;all5sourceweights retained byepoch0selection;uncertainty remains",
+  "old_TBM9_10_results": "unchanged",
+  "independent_test": false,
+  "TBM8_extension": "data_prepared_and_verified_only;training0;prediction_scores0"
+}

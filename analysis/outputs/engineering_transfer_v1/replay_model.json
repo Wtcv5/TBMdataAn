@@ -1,0 +1,7 @@
+{
+  "model": "twin_attention",
+  "seed": 43,
+  "selected_by": "minimum validation torque MAE; ties lower seed",
+  "validation_T_MAE": 537.0529745591446,
+  "checkpoint": "models/twin_attention_43.pt"
+}

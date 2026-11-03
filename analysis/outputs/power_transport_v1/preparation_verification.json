@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "new_neural_fits": 0,
+  "input_hashes": {
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\operation_reverse_v1\\dataset.npz": "0129933b947945d9409364590b2e06cb38cb9ff4fc12a0647498690b284eee87",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\operation_reverse_v1\\data_config.json": "ddd7a70637810af8b368fd1ba3bf8cbb272b9dd5d50bb1b4501e39820b36d84d",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\operation_reverse_v1\\manifest.csv": "278577d371ca0dae83d72aece665d6faa39ac9f724ed7924d8de68da4bc241cc",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_knowledge_v1\\TBM9_commands.parquet": "deca2a6f76950cae5ae0869524515983630cd3bfa634b2c5a5b2c3a97a24a873"
+  },
+  "raw_inputs_unchanged": true
+}

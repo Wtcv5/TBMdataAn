@@ -1,5 +1,65 @@
 # TBM数据审计与初始预测基线
 
+2026-11-03 的当前交付、独立推理入口、环境快照、完整证据归档与隔离复现步骤见 [规范交付说明](../releases/2026-11-03/README.md)。当前结论以 `outputs/建模进展与当前结论 改.md` 为准。
+
+## 当前建模进展（2026-11-02）
+
+2026-11-03按用户“小幅提升即可”的目标更新研究取舍：保留TBM6→TBM5、100训练标签下的工况感知源预训练模型。开发MAE相对普通迁移改善1.58%、相对持久性改善1.52%，详见[小幅收益保留决定](outputs/engineering_retention_20261103/小幅收益保留决定.md)。收益限当前场景；旧预设检验及其他方向／预算结果保留。本次未重训，累计1041次。
+
+最新完成[TBM5/6五输入完整实验](outputs/twin56_regime_v1/TBM5与TBM6工况迁移完整实验报告.md)：完整2×2、同骨干工况头消融、容量对照和主流基线覆盖双向100/500/1000预算。新增390神经拟合及28统计拟合，神经累计1041次。主方向未支持完整论点，反向100预算有局部源头知识线索，预测等于未更新的联合源模型；完整正负结果保留。
+
+```powershell
+python analysis/twin56_experiment.py prepare  # 首次冻结，拒绝覆盖
+python -u analysis/twin56_experiment.py train # 已完成时退出，不重训
+python -u analysis/verify_twin56_experiment.py
+python analysis/plot_twin56_experiment.py
+python analysis/test_twin56_mechanisms.py
+```
+
+另项[TBM8源先成熟扩展](outputs/tbm8_extension_v1/TBM8源先成熟扩展数据说明.md)只完成数据准备与核验，未训练或生成精度。入口为`prepare_tbm8_extension.py`和`verify_tbm8_extension.py`；它不是五输入套件或独立验收。
+
+最新完成[全量数据容量核查](outputs/data_capacity_v1/数据资源容量与任务扩展核查.md)：全量1,531份CSV哈希及表头复核一致，重建9台6,608,202行；TBM5/6/8分别有38,884／27,659／20,993个四信号20秒非重叠窗口，TBM8两设定量数值候选完整。[数据扩展路径](outputs/data_capacity_v1/可执行的数据扩展路径.md)明确候选TBM5/6双洞开发及TBM9/10→TBM8源先成熟任务。现有数据可继续开发研究，独立验收资格另行处理；本轮未训练。
+
+```powershell
+python -u analysis/audit_data_capacity.py all
+python analysis/audit_capacity_coldstart.py
+python -u analysis/verify_data_capacity.py
+python analysis/plot_data_capacity.py
+```
+
+重建只写`outputs/data_capacity_v1`，不覆盖旧标准数据或模型；已有容量缓存会复用。54个队列按9台设备、三种不同输入任务和两种时域保存，不能将跨队列窗口总数当作独立样本数。
+
+新增[工况迁移GRU证据补全规程](outputs/regime_evidence_spec_v1/工况迁移GRU证据补全规程.md)，将缺失2×2对照、同骨干工况头消融、嵌套预算与独立复核要求写成机器规程和登记格式。它是尚未执行的规范补齐，当前工况候选关闭状态及651次神经训练计数不变。
+
+```powershell
+python analysis/validate_regime_evidence_spec.py --output analysis/outputs/regime_evidence_spec_v1/spec_validation.json
+python analysis/test_regime_evidence_spec.py
+```
+
+规范与实际数据／模型登记分别检查；空模板未就绪是预期结果，不能当作独立证据通过。实际登记格式及返回码见[登记与检查说明](outputs/regime_evidence_spec_v1/登记与检查说明.md)。
+
+最新补齐[同协议主流预测基线](outputs/prediction_benchmarks_v1/同协议主流预测基线报告.md)：Ridge、HistGB、3257参数LSTM与原GRU/持久性在相同双向窗口和预算下比较；完成30次新神经拟合及12次统计拟合，神经累计651次。当前结果没有双向稳定赢家，反向验证选择存在明显后期退化。论文近邻与证据见同目录`literature_review.md`、`paper_evidence.md`。
+
+```powershell
+python analysis/prediction_benchmarks.py prepare  # 首次冻结，拒绝覆盖
+python -u analysis/prediction_benchmarks.py train # 已完成时直接退出
+python -u analysis/verify_prediction_benchmarks.py
+python analysis/plot_prediction_benchmarks.py
+```
+
+研究已推进到双洞20–25秒扭矩预测。当前结论见[建模进展与当前结论 改](outputs/建模进展与当前结论%20改.md)；最新[工况感知固定实验报告](outputs/regime_prediction_v1/工况感知预测固定实验报告.md)完成双向五种子、100次新拟合及110个预测检查点回放。工况修正头未取得一致独立收益，当前候选关闭；原有迁移收益与失败结果均保留。已有数据仍属于开发证据。
+
+本轮依赖既有`power_transport_v1`双向数据、`response_knowledge_v1`命令缓存和原始源GRU检查点；并非仅从P3数据即可直接启动。首次准备、训练、独立核验及绘图入口：
+
+```powershell
+python analysis/regime_prediction.py prepare   # 已有冻结协议时拒绝覆盖
+python -u analysis/regime_prediction.py train
+python -u analysis/verify_regime_prediction.py
+python analysis/plot_regime_prediction.py
+```
+
+已完成实验只需运行核验和绘图，无需重训。完整配置、覆盖、逐窗口预测、模型、月份指标及日块区间在`outputs/regime_prediction_v1`。
+
 原始数据位于 `../TBMData/TBMData`。脚本不修改原始文件，全部输出写入 `outputs`。
 本项目使用当前已安装的Python环境，依赖版本见 `requirements.txt`。
 

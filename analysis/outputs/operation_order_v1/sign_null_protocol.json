@@ -1,0 +1,16 @@
+{
+  "question": "Does correctly aligned source orientation matter beyond the magnitude of past-mean/current F/n/v deviation?",
+  "trigger": "Signed representation beats unsigned deviation on both target validation/development; test source-sign association rather than adding a network.",
+  "null": "Shared random Rademacher multiplier per source window applied to all3signed F/n/v deviations, preserving exact magnitude, cross-channel relative orientation, currentF/n/v, torque history, timing and labels. Target inputs not randomized.",
+  "interpretation": "Tests shared orientation association in engineered observable coordinates, not an admissible physical control intervention; relative cross-channel orientation remains.",
+  "frozen": "Same5000source labels;28input columns;fixed80iteration7leaf absolute-error HistGB;100target-label scaling;no target fit or selection",
+  "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305
+  ],
+  "new_neural_fits": 0,
+  "independent_final_test": false
+}

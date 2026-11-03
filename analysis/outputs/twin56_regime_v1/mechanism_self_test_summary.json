@@ -1,0 +1,7 @@
+{
+  "command": "python analysis/test_twin56_mechanisms.py",
+  "tests": 5,
+  "passed": 5,
+  "failures": 0,
+  "new_neural_fits": 0
+}

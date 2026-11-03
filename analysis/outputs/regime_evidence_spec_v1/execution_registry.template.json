@@ -1,0 +1,21 @@
+{
+  "protocol_id": "regime_evidence_spec_v1",
+  "protocol_sha256": null,
+  "direction": "TBM10_to_TBM9",
+  "target_machine": "TBM9",
+  "batch_id": null,
+  "new_batch_first_record": null,
+  "independent_period_start": null,
+  "independent_period_end_exclusive": null,
+  "final_models_frozen_at_utc": null,
+  "new_label_values_first_accessed_at_utc": null,
+  "certifications": {},
+  "data_files": [],
+  "target_budget_manifests": {},
+  "normalization_file": null,
+  "regime_config_file": null,
+  "model_bindings": [],
+  "new_neural_fits": 0,
+  "new_acceptance_scores": 0,
+  "status": "template_no_data_or_model_binding"
+}

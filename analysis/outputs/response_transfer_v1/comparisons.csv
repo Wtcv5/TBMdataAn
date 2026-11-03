@@ -1,0 +1,11 @@
+split,model,reference,improvement_percent,winning_seeds
+validation,transfer_full,target_only_full,10.736995128298688,5
+validation,transfer_no_commands,target_only_no_commands,4.723513776961563,4
+validation,transfer_full,transfer_no_commands,2.7443172739789357,4
+validation,transfer_full,transfer_shuffled_commands,4.547909998835308,4
+validation,target_only_full,target_only_no_commands,-3.807615805409248,0
+evaluation,transfer_full,target_only_full,7.240694507926094,5
+evaluation,transfer_no_commands,target_only_no_commands,7.7858262235884546,5
+evaluation,transfer_full,transfer_no_commands,-0.9036080445603334,2
+evaluation,transfer_full,transfer_shuffled_commands,7.6366129024629466,4
+evaluation,target_only_full,target_only_no_commands,-0.31061355545698444,2

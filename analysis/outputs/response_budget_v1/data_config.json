@@ -1,0 +1,19 @@
+{
+  "input_hashes": {
+    "response_knowledge_v1\\TBM9_commands.parquet": "deca2a6f76950cae5ae0869524515983630cd3bfa634b2c5a5b2c3a97a24a873",
+    "response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be"
+  },
+  "budgets": [
+    100,
+    500,
+    1000
+  ],
+  "nested": true,
+  "fixed_scaling": "Original100training sample scaling for all budgets;100sample subset belongs to every training budget",
+  "heldout": "Identical original1000target validation and3000target evaluation windows",
+  "source_weights": "Same previously learned source checkpoints; no new source pretraining",
+  "sampling": "Same nonoverlap and day-balanced fixed sampling; no outcome-based selection",
+  "limitation": "Budget sensitivity in an explored one-pair replay; label budget counts training examples, validation1000labels remain additional"
+}

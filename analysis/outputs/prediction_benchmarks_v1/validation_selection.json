@@ -1,0 +1,22 @@
+[
+  {
+    "direction": "TBM10_to_TBM9",
+    "model": "gru",
+    "stage": "finetune",
+    "validation_MAE": 300.6373378833911,
+    "development_MAE_seed_mean": 259.16416628670083,
+    "single_validation_selected_seed": 44,
+    "single_development_MAE": 249.93145446864585,
+    "selection": "Architecture/stage by mean validationMAE;single seed by validationMAE;no development selection."
+  },
+  {
+    "direction": "TBM9_to_TBM10",
+    "model": "ridge",
+    "stage": "balanced_pool",
+    "validation_MAE": 290.6366776751356,
+    "development_MAE_seed_mean": 355.44458885018116,
+    "single_validation_selected_seed": -1,
+    "single_development_MAE": 355.44458885018116,
+    "selection": "Architecture/stage by mean validationMAE;single seed by validationMAE;no development selection."
+  }
+]

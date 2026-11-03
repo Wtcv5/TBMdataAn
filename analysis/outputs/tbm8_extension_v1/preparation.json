@@ -1,0 +1,23 @@
+{
+  "status": "passed_data_preparation_only",
+  "input_hashes": {
+    "F:\\WTC\\TBM11\\analysis\\outputs\\data_capacity_v1\\TBM10_capacity.parquet": "862eb6ebdd591fb84b996a6bc5bb1c9da5fd71200687a7d5b4739fbfc080be93",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\data_capacity_v1\\TBM10_commands6_20s_windows.csv": "95893827ced20d498063c7122cb391644ebc9f27c4eb2af9ad0ed8b988d6982f",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\data_capacity_v1\\TBM8_capacity.parquet": "a2ec1324186aaf3547a72c625164bc90d536156569b25511e47da21b222a696d",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\data_capacity_v1\\TBM8_commands6_20s_windows.csv": "2c4925613ec31984820237fcf8e2226b075cd64d266a3b5cea28a5f493ead559",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\tbm8_extension_v1\\TBM10_to_TBM8\\dataset.npz": "a57550c6a2fae61ee6fd9371b59ccf8612727f5ef757ffeff0cf9426dce76983",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\tbm8_extension_v1\\TBM10_to_TBM8\\manifest.csv": "eeb445a0b54e03b9bb0f5ff98de2608d609e76bb36f78fa7bb164f366fa36956",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\tbm8_extension_v1\\TBM10_to_TBM8\\data_config.json": "8c5b151e3fd60c8bd649e749789303e4c74cd4e314d603e558d6f18212b4295b",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\tbm8_extension_v1\\TBM10_to_TBM8\\group_config.json": "ef1c4db25f1de792ad8b02c6bb4ec6cee0d813dd4dd229e45f256e7e0c555799",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\data_capacity_v1\\TBM9_capacity.parquet": "9819a60506de8f1ef55063ee6181b732c931ecfb7c25d9d601b2ac127405828a",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\data_capacity_v1\\TBM9_commands6_20s_windows.csv": "91e27d5c59c450ec923cc1a60a2b5eaa79f58ed3fe8ef499358d26c6952902dc",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\tbm8_extension_v1\\TBM9_to_TBM8\\dataset.npz": "d7ba38482ba6bae3542d67c9c5f52490e4951444cb103217dfdf4103cc755cac",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\tbm8_extension_v1\\TBM9_to_TBM8\\manifest.csv": "cc070df2a639a7ae4a741726b7a8c25d850cc6c28df95c126f6d20c5e377c1ff",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\tbm8_extension_v1\\TBM9_to_TBM8\\data_config.json": "8c5b151e3fd60c8bd649e749789303e4c74cd4e314d603e558d6f18212b4295b",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\tbm8_extension_v1\\TBM9_to_TBM8\\group_config.json": "9173aaa8a7dd3099c1f3b9c52f1f11b1ba09c7c9d6a592a7e6c9f19bf1016a7d"
+  },
+  "protocol_sha256": "6aec0f18a956a6d96fbdd3d53fb919dec559b31bb34fff98d8a43871045cd505",
+  "new_neural_fits": 0,
+  "new_predictions": 0,
+  "independent_test": false
+}

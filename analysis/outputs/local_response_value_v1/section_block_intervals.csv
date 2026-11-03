@@ -1,0 +1,13 @@
+split,reference,section_blocks,skill_percent,lower_percent,upper_percent,interval_reported
+evaluation,global_response,12,-12.341190119352996,-20.326554672262866,-2.393927785053144,True
+evaluation,correct_static,12,0.45554711825941396,-0.09467061032052082,1.077409551851139,True
+evaluation,matched_wrong_dynamic,12,1.2034765612222498,0.31558970354529486,2.130747644250706,True
+evaluation,correct_static_wrong_response,12,0.03143980062164653,-0.1524759630561101,0.1889720012224466,True
+evaluation,correct_permuted_response,12,-0.23928077747039644,-0.670272101609074,-0.010728084845497162,True
+evaluation,global_matched_dynamic,12,-12.763418779620084,-20.928742398633563,-2.550162074198084,True
+validation,global_response,2,-12.406521547497263,,,False
+validation,correct_static,2,1.0245211359173223,,,False
+validation,matched_wrong_dynamic,2,2.76053678161039,,,False
+validation,correct_static_wrong_response,2,0.15636080202436897,,,False
+validation,correct_permuted_response,2,-0.48582442737956644,,,False
+validation,global_matched_dynamic,2,-12.410695783932656,,,False

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "input_hashes": {
+    "dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be"
+  },
+  "history_spans_match_manifest": true,
+  "new_training_fits": 0,
+  "caveat": "Existing development evaluation timing was inspected descriptively; this is not a new independent test. Context availability does not prove identifiability or model improvement."
+}

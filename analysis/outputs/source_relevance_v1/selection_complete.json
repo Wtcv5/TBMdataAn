@@ -1,0 +1,13 @@
+{
+  "input_hashes": {
+    "dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb"
+  },
+  "selector_fits": 3,
+  "selected_source_windows": 1000,
+  "source_days": 76,
+  "equal_day_quotas": true,
+  "no_heldout_target_inputs": true,
+  "no_future_torque_labels": true
+}

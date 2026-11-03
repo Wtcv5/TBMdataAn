@@ -1,0 +1,8 @@
+group,status,queries
+target_evaluation,causal_candidate_source_available,668
+target_evaluation,no_qualified_source_archive,1320
+target_evaluation,source_not_mature_before_history,1012
+target_train,causal_candidate_source_available,23
+target_train,no_qualified_source_archive,77
+target_validation,causal_candidate_source_available,90
+target_validation,no_qualified_source_archive,910

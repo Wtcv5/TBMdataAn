@@ -1,0 +1,7 @@
+{
+  "status": "plotting_runtime_isolated",
+  "event": "The combined verification/plot process exited with an OpenMP duplicate-runtime error during plot rendering, after checkpoint and metric verification had completed and written verification.json.",
+  "correction": "Run torch verification and matplotlib/NumPy rendering in separate processes. Do not enable KMP_DUPLICATE_LIB_OK.",
+  "extra_training": 0,
+  "model_or_protocol_changes": false
+}

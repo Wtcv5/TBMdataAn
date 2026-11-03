@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "neural_fits": 0,
+  "diagnostic_HistGB_fits": 2,
+  "matched_response_records_checked": 432,
+  "no_validation_or_evaluation_selection": true,
+  "earliest_target_history": 1697419110.0,
+  "latest_global_source_label": 1695453830.0,
+  "physics_input_sha256": "05e062bf98e0b06eb49439bb77c536bf7a9c89e522aeeb620091c6fc88702998",
+  "label_caveat": "All original labels retained in input; restricted diagnostic cohorts explicitly reported; no independent test"
+}

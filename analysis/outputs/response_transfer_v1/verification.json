@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "history_observations_reconciled": 39600,
+  "target_training_labels": 100,
+  "nonoverlapping_observation_intervals": true,
+  "training_only_scaling": true,
+  "source_pretraining_before_target_validation": true,
+  "source_command_permutation_same_day": true,
+  "metric_rows_recomputed": 50,
+  "all_target_checkpoints_replayed": true,
+  "input_hashes_unchanged": true,
+  "limitation": "Temporal development replay; daily intervals do not establish independent-machine generalization"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "direction": "TBM10_to_TBM9",
+    "day": "2024-04-09",
+    "seed": 42,
+    "queries": 44,
+    "rule": "Earliest day tied for largest development query count; no model errors or label magnitudes used."
+  },
+  {
+    "direction": "TBM9_to_TBM10",
+    "day": "2024-04-07",
+    "seed": 42,
+    "queries": 29,
+    "rule": "Earliest day tied for largest development query count; no model errors or label magnitudes used."
+  }
+]

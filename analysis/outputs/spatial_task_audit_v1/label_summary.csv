@@ -1,0 +1,4 @@
+split,queries,median_duration_hours,median_running_fragments,multi_fragment_queries,multi_file_labels,median_gap_hours
+evaluation,32,8.818055555555556,9.0,32,14,0.019444444444444445
+train,91,6.95,8.0,91,36,0.019444444444444445
+validation,30,9.866666666666667,8.0,30,17,0.0

@@ -1,0 +1,40 @@
+{
+  "question": "Is beyond-inertia F/n/v-history information chronological response, or unordered past operating-state information?",
+  "trigger": "Narrow donor torque matching made operation perturbations small; use within-window order controls without donor availability restriction.",
+  "primary": "Chronological source F/n/v history versus canonical joint-bag history, holding all observed past F/n/v joint tuples, currentF/n/v, all torque history and all time intervals fixed.",
+  "secondary": [
+    "Past3F/n/v arithmetic means plus current values",
+    "Five source-only random permutations of past3jointF/n/v tuples",
+    "Five inference-only permutations with frozen chronological source predictor",
+    "CurrentF/n/v only",
+    "Pure torque history"
+  ],
+  "estimator": "Same fixed source5000-window HistGB: absolute_error,80iterations,7leaves,min10leaf,L2.1; no target predictor fitting, earlystop or tuning.",
+  "budget": "Existing100target-label scaling protocol; validation1000/development3000 originalwindows; no target labels fitted in this experiment; not zero-label transfer.",
+  "source_time": "Source pretraining complete before target validation; offline source schedule not per-target-training-query online.",
+  "representations": "Joint-bag is a deterministic unordered-set encoding used consistently at source fit and target prediction. It is not a physically reordered raw measurement.",
+  "permutation": "Source training exchange past3F/n/v jointly, retaining true torque/times/currentF/n/v. Target inputs stay chronological. Inference-only control reported separately.",
+  "regime": "All; rich_history if max normalized F/n/v past3 absolute adjacent-change RMS exceeds source-training75pct. Threshold uses inputs only, before new outcomes.",
+  "decision": "Chronological knowledge requires chronological to beat joint-bag and source order-null controls on both validation/development or a prespecified meaningful regime. If bag adequate, focus on historical state context; if no perturbation power, inconclusive.",
+  "caveats": [
+    "Non-neural diagnostic, not new algorithm",
+    "Permutation is not a causal intervention and can alter T/load temporal consistency",
+    "Capacity limit equal but representation inductive bias differs",
+    "Repeatedly viewed development, no independent confirmation",
+    "Control settings excluded; no rock-property identification"
+  ],
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205
+  ],
+  "input_hashes": {
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "F:\\WTC\\TBM11\\analysis\\probe_operation_order.py": "7361f3dd142317a3281c40f244c4eebbb8fe94bd54e9cf073cd0c0bd07242aa1"
+  },
+  "new_neural_fits": 0
+}

@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "stage": "D1 internal physical provenance audit; external certification pending",
+  "neural_fits": 0,
+  "diagnostic_fits": 0,
+  "raw_files_modified": 0,
+  "input_hashes": {
+    "analysis\\outputs\\file_audit.csv": "34b10041fda8e00017457ed8b6fb2d27c467bd2047c7bfcffc16ba96fd8e6a96",
+    "analysis\\outputs\\schemas.json": "7cb2d6591668153c26ae4e0acfbc7daaa95049acac435072602912b01801f735",
+    "analysis\\outputs\\quarantined_files.csv": "6863e20e6e972ab5851bf782549e5b0d765378ae0d9fbba26a643a651ce0b4dd",
+    "analysis\\outputs\\p0\\trusted_sources.csv": "141eb8aa2cedbc2690b40a69a93f7bf0d2ea2a694278db6b4afdbefce677ec3f",
+    "analysis\\outputs\\p0\\row_exclusions.csv": "5293c4ccf68995e6305dd7d42e3da0df94d3093a1d4791e06306f4c5484c2ba0",
+    "analysis\\outputs\\response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "analysis\\outputs\\twin_operator_transport_v1\\query_manifest.csv": "38b52fb4baa382dab3d1273c4050562cc5d2131724439d80038a7fc707746f23",
+    "analysis\\outputs\\canonical\\TBM9-2023-6f-伯舒拉岭右线.parquet": "269bfd8ede5f3b70837047540a8f1d982b37b3a6ca0601d37fb6e92843591167",
+    "analysis\\outputs\\canonical\\TBM9-2024-6f-伯舒拉岭右线.parquet": "df272f24ce3583f3ad04a69df8c4c4f8bbbac03da80dccd1213fe551f01cc83c",
+    "analysis\\outputs\\canonical\\TBM10-2023-6f-伯舒拉岭左线.parquet": "b2eff3d7f10fb131af9da4a68ae0f417a1401f6d57b4ecc261730b9e99bbc9fa",
+    "analysis\\outputs\\canonical\\TBM10-2024-6f-伯舒拉岭左线.parquet": "411c1c28708391a8889cbd66f7c6e055af8a000419914bf61bd795ab2e4ae0d1",
+    "analysis\\outputs\\response_knowledge_v1\\TBM9_commands.parquet": "deca2a6f76950cae5ae0869524515983630cd3bfa634b2c5a5b2c3a97a24a873",
+    "analysis\\outputs\\response_knowledge_v1\\TBM10_commands.parquet": "d4d502a971f41dde6add4d425af44e961380eb83462d5cc34547e894255f2773"
+  },
+  "rows_raw": 2241355,
+  "rows_joined": 2236391,
+  "query_windows": 781,
+  "checks": [
+    "source-row one-to-one and timestamps",
+    "F/T/p cache equality to canonical; v differences are documented signal-invalid masks",
+    "n reconstruction reproduced separately",
+    "original query history and zero labels retained",
+    "input SHA256 unchanged"
+  ],
+  "caveats": [
+    "same export row does not prove sensor synchronization",
+    "recorded p may already be a PLC-derived channel",
+    "0..12 is an inherited numerical screen, not a certified rotation limit",
+    "positive four signals do not certify stable rock cutting",
+    "no unit conversion, specific energy, net cutter thrust, or geology labels inferred"
+  ]
+}

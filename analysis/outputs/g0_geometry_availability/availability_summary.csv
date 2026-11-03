@@ -1,0 +1,13 @@
+﻿target,source,bin_width_m,min_active_position_fraction,target_query_cells,source_ready_at_query,both_eligible_and_source_ready,eligible_with_at_least_5_support,eligible_with_at_least_20_support,support_count_median,support_count_max
+TBM9,TBM10,5,0.5,604,233,213,208,193,106.0,234.0
+TBM10,TBM9,5,0.5,438,31,21,21,21,221.0,231.0
+TBM9,TBM10,5,0.8,604,227,204,199,184,101.5,224.0
+TBM10,TBM9,5,0.8,438,30,20,20,20,212.5,222.0
+TBM9,TBM10,20,0.5,167,63,54,49,34,26.5,53.0
+TBM10,TBM9,20,0.5,122,8,4,4,4,56.5,58.0
+TBM9,TBM10,20,0.8,167,55,43,38,23,21.0,42.0
+TBM10,TBM9,20,0.8,122,6,3,3,3,45.0,46.0
+TBM9,TBM10,50,0.5,71,23,21,16,1,10.0,20.0
+TBM10,TBM9,50,0.5,53,3,2,2,2,22.5,23.0
+TBM9,TBM10,50,0.8,71,18,13,8,0,6.0,12.0
+TBM10,TBM9,50,0.8,53,2,0,0,0,,

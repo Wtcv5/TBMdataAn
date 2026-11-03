@@ -1,0 +1,17 @@
+group,model,MAE
+target_validation,inertia,315.7165480584432
+target_validation,static,309.6188540670882
+target_validation,chronological,305.17980139886055
+target_validation,past_mean,306.632656784005
+target_validation,joint_bag,306.065616327601
+target_validation,signed,295.88622352683086
+target_validation,magnitude,303.89691870335395
+target_validation,sign_null_mean,305.9937995676136
+target_evaluation,inertia,297.202720962746
+target_evaluation,static,263.7126095082028
+target_evaluation,chronological,251.77021765888165
+target_evaluation,past_mean,250.93368445195537
+target_evaluation,joint_bag,250.0834043486259
+target_evaluation,signed,244.56082659211623
+target_evaluation,magnitude,249.17630260299492
+target_evaluation,sign_null_mean,253.94898153963715

@@ -1,0 +1,20 @@
+[
+  {
+    "direction": "TBM10_to_TBM9",
+    "day": "2024-04-09",
+    "queries": 44,
+    "model": "gru",
+    "stage": "finetune",
+    "seed": 44,
+    "rule": "Earliest day tied for largest development query count;not chosen by error or torque magnitude."
+  },
+  {
+    "direction": "TBM9_to_TBM10",
+    "day": "2024-04-07",
+    "queries": 29,
+    "model": "ridge",
+    "stage": "balanced_pool",
+    "seed": -1,
+    "rule": "Earliest day tied for largest development query count;not chosen by error or torque magnitude."
+  }
+]

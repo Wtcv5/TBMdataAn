@@ -1,0 +1,7 @@
+{
+  "initial_attempt": "OpenMP runtime conflict when NumPy SVD was first invoked after completing seed42 source fit and12two-parameter solves",
+  "recovery": "Use PyTorch SVD/rank throughout; resume saved seed42source checkpoint; no duplicate-runtime environment override",
+  "completed_source_fit_reused": 1,
+  "repeated_two_parameter_solves_on_recovery": 12,
+  "note": "Final60main solves are reported separately from these12repeated first-attempt solves. No first-attempt evaluation metrics were produced."
+}

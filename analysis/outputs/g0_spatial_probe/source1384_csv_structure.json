@@ -1,0 +1,39 @@
+{
+  "source_id": 1384,
+  "header_fields": 330,
+  "row_field_count_distribution": {
+    "330": 5143
+  },
+  "examples": [
+    {
+      "row": 400,
+      "fields": 330,
+      "head_exported": "1015615",
+      "v_exported": "4.960999"
+    },
+    {
+      "row": 401,
+      "fields": 330,
+      "head_exported": "1015629",
+      "v_exported": "5.328369"
+    },
+    {
+      "row": 402,
+      "fields": 330,
+      "head_exported": "1015615",
+      "v_exported": "5.879578"
+    },
+    {
+      "row": 403,
+      "fields": 330,
+      "head_exported": "1015615",
+      "v_exported": "6.430786"
+    },
+    {
+      "row": 404,
+      "fields": 330,
+      "head_exported": "1015629",
+      "v_exported": "6.981995"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "new_neural_fits": 0,
+  "diagnostic_source_fits": 8,
+  "diagnostic_target_fits": 11,
+  "total_diagnostic_fits": 19,
+  "original_stop_labels_retained": true,
+  "input_hashes_unchanged": true,
+  "protocol_sha256": "cdff06bf016b88f07ec89b562bd1901bcc899e4f8fc433b2f5bb35e40a3e3c45",
+  "independent_final_test": false
+}

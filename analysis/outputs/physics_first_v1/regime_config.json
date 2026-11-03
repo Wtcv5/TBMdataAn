@@ -1,0 +1,41 @@
+{
+  "stage": "D2 numerical regime audit completed; external physical/space certification unresolved",
+  "fit_rows": 437,
+  "fit_cutoff_unix": 1697419110.0,
+  "fit_latest_maturity": 1695453830.0,
+  "range_features": [
+    "log1p F",
+    "log1p recorded p",
+    "log1p raw n"
+  ],
+  "range_lower": [
+    9.725216507657837,
+    1.4837281406331715,
+    1.3925537652609705
+  ],
+  "range_upper": [
+    10.408093744919627,
+    6.336261798860883,
+    1.9168271454239354
+  ],
+  "rate_features": [
+    "F",
+    "T",
+    "raw n",
+    "raw v"
+  ],
+  "rate_limit": [
+    0.030033718760755335,
+    0.1659846180502278,
+    0.002897635463652959,
+    0.20471848802593406
+  ],
+  "rule": "Slow candidate: raw-valid four-row history; F,p,n inside .005..995 quantiles of source fitting period; every absolute log change scaled to20s <=source fitting75th percentile. No label-based filtering.",
+  "caveat": "Numerical low-variation candidate, not stable rock-cutting truth; quantile choices are diagnostic rules, not new physics or trainable mechanism.",
+  "units": "unconfirmed; only record-scale/log-scale empirical comparisons",
+  "neural_fits": 0,
+  "hashes": {
+    "physics_first_v1\\physical_inputs.npz": "05e062bf98e0b06eb49439bb77c536bf7a9c89e522aeeb620091c6fc88702998",
+    "physics_first_v1\\history_regimes.csv": "a4ba9db72d00e3edbaa118f55381547fe7b11d5d927ecd7444b27366c2d3535f"
+  }
+}

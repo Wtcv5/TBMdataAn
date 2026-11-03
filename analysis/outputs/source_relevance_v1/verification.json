@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "selector_checkpoints_replayed": 3,
+  "training_only_relevance": true,
+  "heldout_source_days_excluded_from_selector_fit": true,
+  "identical_source_day_quotas": true,
+  "selected_source_budget": 1000,
+  "metric_rows_recomputed": 80,
+  "all40response_checkpoints_replayed": true,
+  "reused_full_source_predictions_match": true,
+  "input_hashes_unchanged": true,
+  "caveat": "Forecast development results do not establish target-like states guarantee compatible responses"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "metric_rows_recomputed": 100,
+  "source_artifact_hashes_unchanged": true,
+  "gradient_parameter_difference_at_most": 10,
+  "checks": [
+    "MAE RMSE skill recomputation",
+    "capacity counts",
+    "support-only permutation preserves available data",
+    "reference prediction reproduction in training script"
+  ],
+  "note": "Diagnostics describe this fit; neither high entropy nor a single shuffle establishes universal mechanism failure"
+}

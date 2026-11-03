@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "new_neural_fits": 0,
+  "calibrated_metrics_replayed": 150,
+  "LAD_optimality_conditions_checked": 40,
+  "predictions_checked": 260000,
+  "all_original_zero_labels_retained": true,
+  "input_hashes_unchanged": true,
+  "training_only_calibration": true,
+  "heldout_calibration_or_model_selection": false
+}

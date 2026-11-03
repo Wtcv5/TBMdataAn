@@ -1,0 +1,7 @@
+{
+  "status": "completed",
+  "new_GRU_fits": 25,
+  "lowdim_fits": 40,
+  "reused_source_checkpoints": 5,
+  "protocol_hash": "71f937b7f3086548c52a04295dd6ced32507037855abecaf15fbd445b51d46a6"
+}

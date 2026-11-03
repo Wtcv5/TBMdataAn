@@ -1,0 +1,6 @@
+seed,epochs,best_epoch,resumed_checkpoint
+42,35,27,True
+43,40,39,False
+44,36,28,False
+45,40,37,False
+46,40,38,False

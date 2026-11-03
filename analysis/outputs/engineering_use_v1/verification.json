@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "diagnostic_rows_recomputed": 128,
+  "thresholds_training_only": true,
+  "seed_selection_validation_only": true,
+  "undefined_recall_preserved": true,
+  "no_refit_or_threshold_tuning": true,
+  "input_hashes_unchanged": true
+}

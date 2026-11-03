@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "metric_rows_recomputed": 64,
+  "support_maturity_references_checked": 4586,
+  "split_counts": {
+    "train": 94,
+    "evaluation": 32,
+    "validation": 30
+  },
+  "checks": [
+    "time split and label purge",
+    "source maturity",
+    "support maturity",
+    "MAE RMSE skill recomputation",
+    "padded memory invariance"
+  ],
+  "limitations": "Artifact checks do not certify geography, statistical independence, or novel method effectiveness"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "source_checkpoints_replayed": 5,
+  "target_two_parameter_checkpoints": 15,
+  "metric_rows_recomputed": 70,
+  "causal_source_context_links": 71302,
+  "correct_and_wrong_archives_budget_matched": true,
+  "validation_only_selection": true,
+  "source_operator_received_training_updates": true,
+  "analytic_jacobians_match_finite_differences": true,
+  "zero_horizon_identity": true,
+  "constrained_linear_symmetric_part_negative": true,
+  "input_hashes_unchanged": true,
+  "training_profiles_recomputed": 35,
+  "unregularized_deletion_objectives_recomputed": 22,
+  "caveat": "Numerical Jacobian rank and spectral constraint do not establish structural identifiability, physical stability or forecast improvement."
+}

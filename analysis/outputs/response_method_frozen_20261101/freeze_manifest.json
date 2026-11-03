@@ -1,0 +1,66 @@
+{
+  "freeze_date": "2026-11-01 Asia/Shanghai",
+  "research_method": "Full-source conditional-response density-ratio weighted pretraining followed by target adaptation",
+  "method_status": "Architecture and training recipe frozen for confirmatory evaluation; not established superior to uniform transfer",
+  "selected_seed": 46,
+  "selection_rule": "Within fixed conditional-weight method, lowest target validation raw-torque MAE; tie lower seed. Evaluation excluded from seed choice.",
+  "caveat": "Method was developed after repeated examination of current evaluation; seed validation selection does not make current evaluation independent.",
+  "architecture": "GRU7->24 plus24->32 GELU->1,3209parameters; four real observations; standardized log torque increment",
+  "weights": "exp(joint-domain logit minus history-domain logit), source mean normalized to1; all5000 source windows retained",
+  "target_training_labels": 100,
+  "target_validation_labels": 1000,
+  "source_training_windows": 5000,
+  "comparator": {
+    "method": "Uniform full-source pretraining and target adaptation",
+    "seed": 44,
+    "role": "Strong engineering reference; not displaced by weighted method"
+  },
+  "stop_structure_search": true,
+  "no_prediction_mixing": true,
+  "no_test_based_gating": true,
+  "next_work": "Implement unchanged recipe on new predeclared time/device evaluations; source provenance and signal semantics checks; do not relabel existing development split as independent test",
+  "files": {
+    "models\\conditional_response.pt": {
+      "original": "outputs\\weighted_response_v1\\models\\conditional_weight_target_adapted_46.pt",
+      "sha256": "c54bf4a45da761fa56c9f89c8b874de650560f82bde495783332bd778c86f8d3"
+    },
+    "models\\uniform_transfer.pt": {
+      "original": "outputs\\response_transfer_v1\\models\\transfer_full_44.pt",
+      "sha256": "d868c1ccab33ae6709970ad0814454beec6a4596c2caf82260be0bb766a1e732"
+    },
+    "data_config.json": {
+      "original": "outputs\\response_transfer_v1\\data_config.json",
+      "sha256": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb"
+    },
+    "source\\train_weighted_response.py": {
+      "original": "train_weighted_response.py",
+      "sha256": "3c739716dadd80f6af28111ada5bc9b695ff73c6c4ceba3e2f3f5e76cf6befd4"
+    },
+    "source\\train_response_transfer.py": {
+      "original": "train_response_transfer.py",
+      "sha256": "a84351436fadb3bdd5afe9af683047488d628e7a00998fcd679d94ec091530c0"
+    },
+    "source\\prepare_conditional_source.py": {
+      "original": "prepare_conditional_source.py",
+      "sha256": "ac005b62a0dfcb3cdd9017b40eca5e6c85d4c4c466eec0f83df9096b1f9ea8d6"
+    },
+    "source\\prepare_source_relevance.py": {
+      "original": "prepare_source_relevance.py",
+      "sha256": "7ba1810d52ba50d29f2bcaf8130b994d5951768ddb9816af3ff9fbcfda3b8a70"
+    },
+    "source\\train_source_relevance.py": {
+      "original": "train_source_relevance.py",
+      "sha256": "6a1fc63155600f93b3d801c8ec0fad7e4b2d37a77f39802704a9734de91d2c3f"
+    },
+    "source\\verify_weighted_response.py": {
+      "original": "verify_weighted_response.py",
+      "sha256": "8c1730285b7bb5fddbc5d3cbed5bb4755ed4265b7a250e5ee24e0cd621991da4"
+    }
+  },
+  "development_dataset_sha256": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+  "verification": {
+    "copied_files_sha256_match": true,
+    "selected_checkpoints_replayed": 2,
+    "metric_rows_recomputed": 4
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "source_hashes": {
+    "development_dataset.npz": "19736801da01bc9d5a7a7386de030570dfc2106aa80215ca590cc1bf3a30870b",
+    "query_manifest.csv": "a2122184455f3c0aa67ef4eb9aa9b92bf9c8fd37798ddaa54b711b57041e2a5a",
+    "config.json": "886166343270f13698d4668077b1293702d8978c8f601d942b401391c675cfa6"
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "variants": [
+    "paired_memory",
+    "source_attention_matched",
+    "context_memory_matched",
+    "paired_shuffled_source",
+    "paired_no_entry_state"
+  ],
+  "capacity_policy": "Match gradient-participating parameter counts to original 7138: source7145, context7140; no inactive dummy-parameter padding",
+  "training": "Same AdamW, learning rate, batch size, max epochs, validation patience and F/T loss as v0",
+  "data": "Immutable v0 94/30/32 split, input and label standardization reused",
+  "shuffled_source": "One fixed within-query mature-support permutation; same realization for all optimizer seeds",
+  "limitations": [
+    "Previously inspected developmental evaluation; no new untouched test",
+    "Five optimizer seeds are not five independent engineering cases",
+    "One fixed shuffle realization is a diagnostic, not a complete permutation test",
+    "Parameter-count matching does not imply identical functional capacity or tuning optimum"
+  ],
+  "torch_version": "2.15.0+cpu",
+  "script_sha256": "e74b90d1e90c3ff0361b437c447650d6d2ecbe4c3d6b2a045a93b4eb5a9a63b4"
+}

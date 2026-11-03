@@ -1,0 +1,4 @@
+group,windows,sections,days
+target_evaluation,63,12,9
+target_train,10,8,8
+target_validation,59,2,2

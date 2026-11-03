@@ -1,0 +1,43 @@
+{
+  "question": "Does source operation/load response carry predictive information beyond transferred torque inertia?",
+  "distinction": "No-commands still contains F,n,v and is not torque-only. Test torque history+timing explicitly.",
+  "dataset": "Existing100target train/1000validation/3000development windows; same future20..25s task, all stop/zero labels retained",
+  "source_budget": 5000,
+  "source_validation": 800,
+  "target_training_labels": 100,
+  "target_validation_labels": 1000,
+  "normalization": "Existing fixed100target-training-label protocol, same for every arm; not23-label or zero-label transfer",
+  "frozen_backbone": "Non-neural information probe only: HistGB absolute_error,80iterations,7leaves,min10leaf,L2.1,lr.1,no earlystop or parameter selection",
+  "representation": "Source operation-specific score = full source conditional log increment minus torque-history-only source conditional log increment",
+  "primary": "Target full-input probe + source inertia + aligned source operation score versus same probe + source inertia alone",
+  "null": "5 source conditional block replacements: retain exact torque history, day and all3time intervals; choose donor operation block among10nearest torque histories; labels unchanged; no target outcomes used",
+  "controls": [
+    "target torque only",
+    "target full inputs",
+    "target torque+source inertia",
+    "target full+source inertia",
+    "target full+source inertia+source no-command increment",
+    "target full+source inertia+aligned source operation increment",
+    "target full+source inertia+each5conditionally disrupted source operation increments"
+  ],
+  "fairness": "Every target probe receives30columns with absent channels zero; identical estimator and same100train labels. No averaging target predictions or hand-tuned transfer coefficient.",
+  "null_caveat": "Conditional replacement only approximate; narrow torque donor mismatches reported. It tests observational association and may create inconsistent operating states; not causal intervention.",
+  "regimes": "All; operation-changing: max standardized history difference norm acrossF,n,v,n_set,v_set >targettrain75pct; torque-quiet: torque-history range <=targettrain50pct. Fixed before new outcome results.",
+  "source_time": "Offline source pretraining and target calibration both finish before target validation. Source pretraining extends after early target-training queries; do not call query-causal online training.",
+  "decision": "Require aligned source score to improve over source-inertia control and conditional source null controls in validation and development, or in a predeclared meaningful regime with stated coverage; report day-block uncertainty without an all-seed/significance-only rule.",
+  "limitations": "One source-target direction, repeatedly examined development cohort; negative probe cannot disprove all nonlinear information; positive probe cannot establish physical parameter identification.",
+  "input_hashes": {
+    "outputs\\response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "outputs\\response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "outputs\\response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "probe_operation_beyond_inertia.py": "057a4e84d54aec24d29387a8a434caee9d36d37c09dbc1c6c9c32bdaec27538f"
+  },
+  "new_neural_fits": 0,
+  "null_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ]
+}

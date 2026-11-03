@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "metric_rows_recomputed": 140,
+  "trained_models": 35,
+  "input_hashes_unchanged": true,
+  "checks": [
+    "same fixed query set",
+    "MAE RMSE skill recomputation",
+    "gradient parameter matching",
+    "source F/T cannot alter primary attention weights",
+    "source n/v cannot directly alter primary value encoding"
+  ],
+  "limitation": "Semantic implementation checks do not imply performance benefit or physical causality"
+}

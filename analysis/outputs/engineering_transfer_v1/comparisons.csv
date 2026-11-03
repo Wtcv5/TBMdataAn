@@ -1,0 +1,9 @@
+split,target,reference,improvement_percent,winning_seeds
+validation,F,self_mlp,2.5049784362588645,4
+validation,F,self_attention,7.824268659151567,5
+validation,T,self_mlp,4.823688272701377,5
+validation,T,self_attention,2.613066423340049,4
+evaluation,F,self_mlp,8.232254922835857,5
+evaluation,F,self_attention,13.793745611212692,5
+evaluation,T,self_mlp,7.5393645363346256,5
+evaluation,T,self_attention,12.38033840295868,5

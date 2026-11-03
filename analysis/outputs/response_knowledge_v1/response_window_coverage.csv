@@ -1,0 +1,9 @@
+machine,split,eligible_windows,distinct_days,first_query,last_query,zero_torque_labels
+TBM9,train,45004,57,2023-09-15 17:38:10,2023-11-29 23:59:20,86
+TBM9,validation,11135,14,2024-03-18 08:12:40,2024-03-31 07:17:10,33
+TBM9,evaluation,32279,84,2024-04-09 00:01:00,2024-10-28 21:52:30,46
+TBM9,purged,0,0,,,0
+TBM10,train,71063,96,2023-09-15 14:26:10,2024-01-25 19:36:10,142
+TBM10,validation,9944,20,2024-03-18 19:03:00,2024-04-07 22:16:40,26
+TBM10,evaluation,45701,109,2024-04-07 22:17:50,2024-11-14 22:52:40,96
+TBM10,purged,0,0,,,0

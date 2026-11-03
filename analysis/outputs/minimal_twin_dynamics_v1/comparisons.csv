@@ -1,0 +1,11 @@
+split,reference,improvement_percent,winning_seeds
+evaluation,source_no_update,1.7715919212412778,2
+evaluation,output_two,-16.893449149586104,0
+evaluation,unconstrained_damping_two,3.4529003492694055,3
+evaluation,persistence,-30.366320276492754,0
+evaluation,dynamic_two_wrong_section,-17.908683846266605,0
+validation,source_no_update,3.9733344095605583,3
+validation,output_two,-0.29570103525735636,2
+validation,unconstrained_damping_two,-0.7638449049659046,1
+validation,persistence,1.5961383110073002,3
+validation,dynamic_two_wrong_section,2.480143459566575,4

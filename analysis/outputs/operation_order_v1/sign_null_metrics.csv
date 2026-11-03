@@ -1,0 +1,16 @@
+model,group,MAE,n,zero_labels
+sign_null_301,source_validation,342.83355065230774,800,2
+sign_null_301,target_validation,306.74763076511994,1000,5
+sign_null_301,target_evaluation,253.5474505916295,3000,8
+sign_null_302,source_validation,341.44337289024975,800,2
+sign_null_302,target_validation,306.8958771609211,1000,5
+sign_null_302,target_evaluation,252.48530376775008,3000,8
+sign_null_303,source_validation,344.2640659416765,800,2
+sign_null_303,target_validation,305.16845894572975,1000,5
+sign_null_303,target_evaluation,254.36707092648652,3000,8
+sign_null_304,source_validation,344.2397157143012,800,2
+sign_null_304,target_validation,305.54644090732785,1000,5
+sign_null_304,target_evaluation,254.00737215648195,3000,8
+sign_null_305,source_validation,345.7292186980306,800,2
+sign_null_305,target_validation,305.6105900589696,1000,5
+sign_null_305,target_evaluation,255.33771025583758,3000,8

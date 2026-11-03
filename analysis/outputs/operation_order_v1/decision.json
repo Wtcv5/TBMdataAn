@@ -1,0 +1,15 @@
+{
+  "status": "candidate_information_narrowed",
+  "chronological_past3_order": "not_established_as_necessary",
+  "transferable_candidate": "Signed deviation of past3mean log1p(F,n,v) from current values, conditional on torque history/current operating levels/real past time intervals",
+  "evidence": "Signed vs magnitude improves validation/development2.64%/1.85%; aligned source orientations outperform5source sign-null controls on both target splits.",
+  "no_new_information_claim": "Signed and pastmean+current encodings are invertible equivalents; their difference in finite-tree accuracy is representation bias, not additional measurements or automatic algorithm novelty.",
+  "scope": "Global sourceTBM10 to targetTBM9 predictive association; not local5m transfer, causal intervention, rock parameter identification or independent confirmation",
+  "new_neural_fits": 0,
+  "new_diagnostic_conditions": 14,
+  "actual_diagnostic_fits": 17,
+  "deterministic_recomputations": 3,
+  "independent_final_test": false,
+  "new_algorithm_demonstrated": false,
+  "next_step": "Keep one core candidate: inertia-conditioned signed load-context transfer. Validate this information with fixed controls/independent data before designing a minimal neural implementation; do not add high-order dynamics without evidence."
+}

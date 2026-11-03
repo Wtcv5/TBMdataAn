@@ -1,0 +1,31 @@
+{
+  "feature_order": [
+    "F",
+    "T",
+    "n",
+    "v",
+    "n_set",
+    "v_set",
+    "relative_time_minutes"
+  ],
+  "input_mean": [
+    9.411199249583058,
+    7.863606447722155,
+    1.7259679139027282,
+    3.0046570439037508,
+    1.739844002389489,
+    2.890381052896476
+  ],
+  "input_std": [
+    2.288011558277738,
+    0.7169121041982693,
+    0.1654537112374083,
+    0.938682056683322,
+    0.1576173933730273,
+    0.7827428198353685
+  ],
+  "label_delta_mean": -0.24259755508648623,
+  "label_delta_std": 1.2592213626762354,
+  "target_label_budget": 23,
+  "scaling": "Only23paired target training windows; no old100-label scaler reused"
+}

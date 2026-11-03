@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "new_neural_fits": 30,
+  "reused_source_checkpoints": 5,
+  "checkpoints_checked": 35,
+  "metrics_replayed": 70,
+  "projection_constraints_checked": 20,
+  "all3209parameters": true,
+  "validation_MAE_no_worse_than_epoch0": true,
+  "original_zero_labels_retained": true
+}

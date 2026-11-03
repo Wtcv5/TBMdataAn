@@ -1,0 +1,14 @@
+{
+  "specification": "completed",
+  "execution": "not_started",
+  "historical_neural_fits": 651,
+  "new_neural_fits": 0,
+  "new_predictions": 0,
+  "new_acceptance_scores": 0,
+  "old_branch": "closed",
+  "historical_reference_hashes": {
+    "analysis\\outputs\\regime_prediction_v1\\decision.json": "4d4687d6639413b2eebffe6521917447a1db3f7086d0a58c3f8f44023edc9c6d",
+    "analysis\\outputs\\prediction_benchmarks_v1\\verification.json": "23dee218357909a9ec8e6453752756b440cd4a10567feb48e952cf98ca3c54cf",
+    "analysis\\outputs\\engineering_acceptance_v1\\acceptance_protocol.json": "e8eeb66760824181198bcca6c28afdaaa578b21486d9c6e7f082952279808a58"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-03",
+  "status": "retained_scoped_small_prediction_gain",
+  "basis": "User updated engineering objective after completed results;not retroactive prespecified-test success",
+  "direction": "TBM6_to_TBM5",
+  "target_train_labels": 100,
+  "target_validation_labels": 1000,
+  "parameters": 3165,
+  "development_MAE": 398.4193392593333,
+  "development_vs_ordinary_transfer_gain_percent": 1.5846667640559753,
+  "development_vs_persistence_gain_percent": 1.5170501225209576,
+  "benefit_attribution": "joint source regime pretraining retained;all5selected epoch0;not target gradient adaptation",
+  "original_prespecified_primary_gate": "not_supported_and_preserved",
+  "independent_test": false,
+  "new_neural_fits": 0,
+  "historical_neural_fits": 1041
+}

@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "neural_fits": 0,
+  "unique_diagnostic_conditions": 22,
+  "actual_diagnostic_fits": 30,
+  "deterministic_recomputations": 8,
+  "target_train_labels": 100,
+  "target_validation_labels": 1000,
+  "target_development_windows": 3000,
+  "independent_final_test": false,
+  "supported": "Frozen source-trained non-neural probes with F/n/v history beat matched torque-history-only and current-F/n/v-only probes on both target validation and development.",
+  "not_supported": [
+    "Additional command-specific benefit",
+    "100label target readout reliably exploits source operation-specific score",
+    "Accuracy loss after narrow torque-conditional operation replacement",
+    "Identified causal or physical response law",
+    "Local spatial transfer"
+  ],
+  "transfer_object_candidate": "Predictive information in joint thrust/rotational-speed/advance-speed history conditional on torque history and actual past timing",
+  "next_decision": "Keep load-history information as a candidate. Do not start a new architecture or claim identified operation response; resolve narrow conditional-control power and attribution first."
+}

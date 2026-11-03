@@ -1,0 +1,9 @@
+split,target,reference,model,improvement_percent,winning_seeds
+validation,F,short_32,long_128,-2.0221451088464626,0
+validation,F,short_128,long_128,-2.0061828078227872,0
+validation,T,short_32,long_128,-0.17831749253793827,2
+validation,T,short_128,long_128,-0.21628151959287578,2
+evaluation,F,short_32,long_128,-0.7459541807925296,3
+evaluation,F,short_128,long_128,-0.7484223656544442,3
+evaluation,T,short_32,long_128,0.5894411821462886,4
+evaluation,T,short_128,long_128,0.5886844642963962,4

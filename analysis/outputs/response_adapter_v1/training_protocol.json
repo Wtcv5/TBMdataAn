@@ -1,0 +1,48 @@
+{
+  "variants": [
+    "source_zero_shot",
+    "full_finetune",
+    "head_only",
+    "generic_adapter",
+    "tracking_adapter",
+    "stale_tracking_adapter"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "input_hashes": {
+    "response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "response_adapter_v1\\context_dataset.npz": "ccb5d418d398694d01de8d2a71f1b97e15c33152de3092249ebb021e01c06372",
+    "response_adapter_v1\\context_config.json": "20a5d7ef64da312593298447ff211a37058934be71c3321117d4ceee2587df1a",
+    "response_transfer_v1\\models\\pretrain_full_42.pt": "ecc7493b17bacda0da7077c31d66f65c1458df194e90622ff0284efa4d0a0784",
+    "response_transfer_v1\\models\\transfer_full_42.pt": "9897a5bb23b53dea984234fc6509828cfa3b56bf29bbe142b9db3fb9badefa9c",
+    "response_transfer_v1\\models\\pretrain_full_43.pt": "c95e50246c5d1f53d773b7c1cde455193bc9c7a819f21e72dda4f8b3170f6b50",
+    "response_transfer_v1\\models\\transfer_full_43.pt": "ef2d24d28bb8c800f9c7ac68c91c1654f90365b848533e43481bf835f08528f3",
+    "response_transfer_v1\\models\\pretrain_full_44.pt": "a00fb6bc5770bfc4c8db7e4983a545f0035f01bd5fee6a925e28c24c951c3ad6",
+    "response_transfer_v1\\models\\transfer_full_44.pt": "d868c1ccab33ae6709970ad0814454beec6a4596c2caf82260be0bb766a1e732",
+    "response_transfer_v1\\models\\pretrain_full_45.pt": "f684319b45e62fac518fcb00997fb284c8b3d8eced4ec43661b4baf9fa5bc038",
+    "response_transfer_v1\\models\\transfer_full_45.pt": "be1dcda8f7153f62cf3a00723c6691dbee6d03cbc8810748ac62661a06b852c3",
+    "response_transfer_v1\\models\\pretrain_full_46.pt": "bf13f1a47fe1ce5fde90a6634b13e0e7f33c27d457930f75b99de15b698e70e9",
+    "response_transfer_v1\\models\\transfer_full_46.pt": "064ad17d72b09561fb8f736bd958dd0757e006c4861552ca71ee39b5d456704a"
+  },
+  "target_training_labels": 100,
+  "target_validation_labels": 1000,
+  "problem": "Ordinary100sample fine tuning slightly changes source dynamics yet can worsen future-period prediction; retain shared response and adapt conditional state",
+  "mechanism": "Freeze source GRU and source head; learned rank4 nonlinear latent-state adapter conditioned on current/past setpoint-measurement discrepancies; starts as identity",
+  "controls": "Source zero shot; ordinary full fine tune; head-only; unconditioned rank5 adapter (more trainable parameters); stale training-context rank4 adapter",
+  "primary": "tracking_adapter vs ordinary full_finetune raw20s torque MAE; report zero-shot and adaptation controls, no all-conditions victory requirement",
+  "mechanism_evidence": "Current discrepancy conditioning needs gains over generic and stale-context controls; beating fine tuning alone does not prove this condition is needed",
+  "training": "Same fixed100/1000/3000 data,100epochs max,patience15,AdamW .0005/.0001,batch16,clip1;epoch0 eligible; no prediction-level manual coefficients",
+  "limitations": [
+    "Same explored response replay",
+    "Bottleneck adapter and state conditioning are established forms, no novelty proven by naming",
+    "Generic269 vs conditional244 trainable parameters; no exact functional-capacity equality",
+    "Pretrained dynamics may already be adequate without adaptation"
+  ]
+}

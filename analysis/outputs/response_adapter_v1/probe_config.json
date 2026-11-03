@@ -1,0 +1,16 @@
+{
+  "checkpoint_hashes": {
+    "models\\pretrain_full_42.pt": "ecc7493b17bacda0da7077c31d66f65c1458df194e90622ff0284efa4d0a0784",
+    "models\\transfer_full_42.pt": "9897a5bb23b53dea984234fc6509828cfa3b56bf29bbe142b9db3fb9badefa9c",
+    "models\\pretrain_full_43.pt": "c95e50246c5d1f53d773b7c1cde455193bc9c7a819f21e72dda4f8b3170f6b50",
+    "models\\transfer_full_43.pt": "ef2d24d28bb8c800f9c7ac68c91c1654f90365b848533e43481bf835f08528f3",
+    "models\\pretrain_full_44.pt": "a00fb6bc5770bfc4c8db7e4983a545f0035f01bd5fee6a925e28c24c951c3ad6",
+    "models\\transfer_full_44.pt": "d868c1ccab33ae6709970ad0814454beec6a4596c2caf82260be0bb766a1e732",
+    "models\\pretrain_full_45.pt": "f684319b45e62fac518fcb00997fb284c8b3d8eced4ec43661b4baf9fa5bc038",
+    "models\\transfer_full_45.pt": "be1dcda8f7153f62cf3a00723c6691dbee6d03cbc8810748ac62661a06b852c3",
+    "models\\pretrain_full_46.pt": "bf13f1a47fe1ce5fde90a6634b13e0e7f33c27d457930f75b99de15b698e70e9",
+    "models\\transfer_full_46.pt": "064ad17d72b09561fb8f736bd958dd0757e006c4861552ca71ee39b5d456704a"
+  },
+  "trained_models": 0,
+  "note": "Hybrids swap existing parameter blocks without refitting. Descriptive dependence, not proof of independent mechanisms."
+}

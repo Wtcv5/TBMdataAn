@@ -1,0 +1,11 @@
+direction,seed,max_identity_error
+TBM10_to_TBM9,42,0.0
+TBM10_to_TBM9,43,0.0
+TBM10_to_TBM9,44,0.0
+TBM10_to_TBM9,45,0.0
+TBM10_to_TBM9,46,0.0
+TBM9_to_TBM10,42,0.0
+TBM9_to_TBM10,43,0.0
+TBM9_to_TBM10,44,0.0
+TBM9_to_TBM10,45,0.0
+TBM9_to_TBM10,46,0.0

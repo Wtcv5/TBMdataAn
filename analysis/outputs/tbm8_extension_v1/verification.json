@@ -1,0 +1,12 @@
+{
+  "status": "passed_data_only",
+  "directions": 2,
+  "groups_checked": 14,
+  "source_mature_before_target_start": true,
+  "nested_chronological_budgets": true,
+  "raw_inputs_reconstructed": true,
+  "new_neural_fits": 0,
+  "new_prediction_scores": 0,
+  "independent_test": false,
+  "warning": "Target validation/evaluation sampled labels contain zero stop events;cannot evaluate stop-event accuracy on this prepared sample."
+}

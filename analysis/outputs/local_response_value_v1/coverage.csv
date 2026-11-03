@@ -1,0 +1,10 @@
+group,status,queries
+target_evaluation,no_span_match,31
+target_evaluation,strict_overlap,63
+target_evaluation,weak_overlap,574
+target_train,no_span_match,3
+target_train,strict_overlap,10
+target_train,weak_overlap,10
+target_validation,no_span_match,3
+target_validation,strict_overlap,59
+target_validation,weak_overlap,28

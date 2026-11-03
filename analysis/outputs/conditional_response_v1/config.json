@@ -1,0 +1,41 @@
+{
+  "primary": "conditional_deviation",
+  "variants": [
+    "raw_source",
+    "state_only",
+    "conditional_deviation",
+    "matched_wrong_deviation"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "input_hashes": {
+    "paired_memory_v0\\development_dataset.npz": "19736801da01bc9d5a7a7386de030570dfc2106aa80215ca590cc1bf3a30870b",
+    "paired_memory_v0\\config.json": "886166343270f13698d4668077b1293702d8978c8f601d942b401391c675cfa6",
+    "mechanism_probes_v1\\query_manifest.csv": "808ea51e700a2e6ef84faada255fa422df77a7b36f3037ae5aced978298c7b96"
+  },
+  "split_counts": {
+    "train": 86,
+    "validation": 30,
+    "evaluation": 32
+  },
+  "source_response": "Two fixed HistGB absolute-error response surfaces mapping standardized log n/v to standardized log F/T;80 iterations,7leaves,leaf15,l2=1,bins32; no target labels",
+  "crossfit": "Three contiguous query-group folds for training transformations; final86-query surface for heldout transformations. Offline fitting, not sequential training-time replay.",
+  "models": "All source_attention_matched with7145 active neural parameters; retrain every variant on same86queries",
+  "donor": "Nearest mean source n/v among same-mask archives already matured at query and >=100m away; retain correct current source n/v, replace deviation channels only",
+  "training": "Same joint logF/T SmoothL1, AdamW .002/.001, batchmax16,150epochs,validation patience20",
+  "decision": "Conditional deviation must beat raw_source, state_only, matched_wrong_deviation in mean torque MAE in BOTH validation and evaluation with >=3/5 paired seed wins each",
+  "limitations": [
+    "Explored one-pair developmental data, no final test",
+    "n/v are observed responses, not proven exogenous controls",
+    "No geological interpretation; unobserved machine and operational confounding remain",
+    "Transformation adds no new measurements; may alter inductive bias",
+    "Auxiliary response surfaces add learned complexity beyond matched neural parameter counts",
+    "Crossfit training and full-fit heldout transformations differ; matched wrong deviations may be out of distribution",
+    "Correct versus wrong feature replacement is a predictive diagnostic, not geological causality"
+  ]
+}

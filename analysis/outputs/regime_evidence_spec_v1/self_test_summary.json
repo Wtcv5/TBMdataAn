@@ -1,0 +1,8 @@
+{
+  "command": "python analysis/test_regime_evidence_spec.py",
+  "tests_run": 18,
+  "passed": 18,
+  "failures": 0,
+  "errors": 0,
+  "scope": "Synthetic scientific-protocol guardrails;no research fitting or independent-data evidence"
+}

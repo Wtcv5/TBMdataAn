@@ -1,0 +1,18 @@
+[
+  {
+    "direction": "TBM5_to_TBM6",
+    "day": "2023-07-09",
+    "budget": 100,
+    "seed": 42,
+    "queries": 89,
+    "rule": "Earliest day tied for largest development query count;not chosen by model errors."
+  },
+  {
+    "direction": "TBM6_to_TBM5",
+    "day": "2024-05-08",
+    "budget": 100,
+    "seed": 42,
+    "queries": 123,
+    "rule": "Earliest day tied for largest development query count;not chosen by model errors."
+  }
+]

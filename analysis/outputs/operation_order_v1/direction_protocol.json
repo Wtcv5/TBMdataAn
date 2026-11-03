@@ -1,0 +1,13 @@
+{
+  "question": "Does the sign of current-versus-past-mean F/n/v deviation carry extra cross-tunnel predictive value?",
+  "trigger": "Past3order not required, but past-mean/current encodings retain net trend; do not infer dynamics absent from order-null alone.",
+  "representations": {
+    "signed": "T history+past timing; currentF/n/v; signed past3mean minus currentF/n/v",
+    "magnitude": "Same, but only absolute magnitude of past3mean minus currentF/n/v",
+    "reference": "Existing past3mean plus currentF/n/v, exactly information-equivalent to signed encoding"
+  },
+  "estimator": "Identical source5000window80iteration7leaf absolute-error HistGB;100target-label scaling; no target fit or validation tuning",
+  "inference": "Signed vs magnitude positive on validation/development can support low-order directional information in this probe, not physical causality. Signed and reference differ only in representation; finite-tree bias can affect performance.",
+  "caveat": "Unsigned comparison also removes the side on which past operating levels lie. Any effect is not uniquely derivative or response-speed identification.",
+  "new_neural_fits": 0
+}

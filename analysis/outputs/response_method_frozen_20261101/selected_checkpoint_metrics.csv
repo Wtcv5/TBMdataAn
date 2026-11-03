@@ -1,0 +1,5 @@
+model,seed,split,n,MAE
+conditional_response,46,validation,1000,298.59728015522387
+conditional_response,46,evaluation,3000,248.61965806832117
+uniform_transfer,44,validation,1000,296.6114327997952
+uniform_transfer,44,evaluation,3000,255.3706202196347

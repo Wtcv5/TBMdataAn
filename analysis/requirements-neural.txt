@@ -1,0 +1,4 @@
+# Optional CPU neural training environment used for paired_memory_v0.
+# Base analysis dependencies remain in requirements.txt.
+--index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu

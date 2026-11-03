@@ -1,0 +1,3 @@
+﻿machine,rows,active_F_T_v_rows,conflicting_timestamp_rows,head_valid_rows,head_min,head_max,head_unique,active_head_unique,linked_active_intervals,linked_active_position_unchanged_share,speed_integral_m,speed_integral_under_unchanged_position_m,largest_unchanged_position_speed_integral_m,linked_head_negative_steps,linked_head_steps_over_5m,middle_valid_rows,tail_valid_rows,head_minus_middle_median,head_minus_middle_unique
+TBM9,1231797,266650,0,1229765,1013197.0,1017398.0,2804,2770,261720,0.9507947424728718,2626.1230541649998,2504.125383931174,9.033697353225,26739,53101,720440,2030,14.0,2
+TBM10,1004594,192311,0,1002100,1013547.0,1017511.0,2006,1941,188548,0.9910420688631012,1797.0191621616505,1777.480623804734,5.49704045665,195,21,1002100,0,14.0,15

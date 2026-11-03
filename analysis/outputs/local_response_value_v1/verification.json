@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "matching_pairs_checked": 2705,
+  "source_training_caliper_anchors": 800,
+  "source_checkpoints_replayed": 5,
+  "ridge_models_checked": 40,
+  "ridge_candidates_recomputed": 160,
+  "metrics_recomputed": 90,
+  "causal_archive_times": true,
+  "same_pair_budget": true,
+  "exact_history_span_matching": true,
+  "response_permutation_respects_section_and_times": true,
+  "validation_only_selection": true,
+  "input_hashes_unchanged": true,
+  "neural_fits": 0,
+  "caveat": "Evidence concerns these fixed conditional probes and protocol-defined overlap only. Residual confounding, candidate alignment and limited section coverage remain."
+}

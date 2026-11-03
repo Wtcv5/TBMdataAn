@@ -1,0 +1,9 @@
+split,target,reference,improvement_percent,winning_seeds,passes
+validation,F,short_baseline,-4.463782677698824,1,False
+validation,F,latest_segment,-2.483377957403987,1,False
+validation,T,short_baseline,-0.14347374533729695,3,False
+validation,T,latest_segment,0.7241869418148417,2,False
+evaluation,F,short_baseline,-8.348629769707872,0,False
+evaluation,F,latest_segment,-6.911256842901947,0,False
+evaluation,T,short_baseline,-4.080997968297151,1,False
+evaluation,T,latest_segment,0.2363061054289961,2,False

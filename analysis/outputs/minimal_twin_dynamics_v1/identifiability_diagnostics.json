@@ -1,0 +1,6 @@
+{
+  "status": "completed",
+  "diagnostic_seed_selected_by_validation": 43,
+  "additional_unregularized_refits": 22,
+  "scope": "All5seed unregularized-fit Jacobians; training-only damping profiles; selected-seed section and stop-label deletion. No evaluation-based choice or new forecast model."
+}

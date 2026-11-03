@@ -1,0 +1,605 @@
+﻿machine,source_id,file,rows,schema,quarantined,n_state,units_certified,net_cutter_thrust_certified,sensor_synchronization_certified,column_F,column_T,column_n,column_v,column_p
+TBM9,1202,TBM9-2023-6f-伯舒拉岭右线\tbm_data (1).csv,199,110,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1203,TBM9-2023-6f-伯舒拉岭右线\tbm_data (10).csv,4342,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1204,TBM9-2023-6f-伯舒拉岭右线\tbm_data (11).csv,5029,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1205,TBM9-2023-6f-伯舒拉岭右线\tbm_data (12).csv,317,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1206,TBM9-2023-6f-伯舒拉岭右线\tbm_data (13).csv,6,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1207,TBM9-2023-6f-伯舒拉岭右线\tbm_data (14).csv,1,111,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1208,TBM9-2023-6f-伯舒拉岭右线\tbm_data (15).csv,3132,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1209,TBM9-2023-6f-伯舒拉岭右线\tbm_data (16).csv,4980,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1210,TBM9-2023-6f-伯舒拉岭右线\tbm_data (17).csv,4661,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1211,TBM9-2023-6f-伯舒拉岭右线\tbm_data (18).csv,4648,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1212,TBM9-2023-6f-伯舒拉岭右线\tbm_data (19).csv,4943,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1213,TBM9-2023-6f-伯舒拉岭右线\tbm_data (2).csv,1382,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1214,TBM9-2023-6f-伯舒拉岭右线\tbm_data (20).csv,4923,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1215,TBM9-2023-6f-伯舒拉岭右线\tbm_data (21).csv,5007,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1216,TBM9-2023-6f-伯舒拉岭右线\tbm_data (22).csv,5032,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1217,TBM9-2023-6f-伯舒拉岭右线\tbm_data (23).csv,4964,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1218,TBM9-2023-6f-伯舒拉岭右线\tbm_data (24).csv,4890,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1219,TBM9-2023-6f-伯舒拉岭右线\tbm_data (25).csv,5040,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1220,TBM9-2023-6f-伯舒拉岭右线\tbm_data (26).csv,4952,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1221,TBM9-2023-6f-伯舒拉岭右线\tbm_data (27).csv,4090,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1222,TBM9-2023-6f-伯舒拉岭右线\tbm_data (28).csv,4914,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1223,TBM9-2023-6f-伯舒拉岭右线\tbm_data (29).csv,4962,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1224,TBM9-2023-6f-伯舒拉岭右线\tbm_data (3).csv,3147,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1225,TBM9-2023-6f-伯舒拉岭右线\tbm_data (30).csv,4998,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1226,TBM9-2023-6f-伯舒拉岭右线\tbm_data (31).csv,4841,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1227,TBM9-2023-6f-伯舒拉岭右线\tbm_data (32).csv,3306,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1228,TBM9-2023-6f-伯舒拉岭右线\tbm_data (33).csv,381,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1229,TBM9-2023-6f-伯舒拉岭右线\tbm_data (34).csv,1980,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1230,TBM9-2023-6f-伯舒拉岭右线\tbm_data (35).csv,4952,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1231,TBM9-2023-6f-伯舒拉岭右线\tbm_data (36).csv,4751,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1232,TBM9-2023-6f-伯舒拉岭右线\tbm_data (37).csv,3778,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1233,TBM9-2023-6f-伯舒拉岭右线\tbm_data (38).csv,2972,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1234,TBM9-2023-6f-伯舒拉岭右线\tbm_data (39).csv,4809,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1235,TBM9-2023-6f-伯舒拉岭右线\tbm_data (4).csv,2233,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1236,TBM9-2023-6f-伯舒拉岭右线\tbm_data (40).csv,4928,112,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1237,TBM9-2023-6f-伯舒拉岭右线\tbm_data (41).csv,4858,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1238,TBM9-2023-6f-伯舒拉岭右线\tbm_data (42).csv,5015,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1239,TBM9-2023-6f-伯舒拉岭右线\tbm_data (43).csv,4905,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1240,TBM9-2023-6f-伯舒拉岭右线\tbm_data (44).csv,4852,4,True,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1241,TBM9-2023-6f-伯舒拉岭右线\tbm_data (45).csv,3843,4,True,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1242,TBM9-2023-6f-伯舒拉岭右线\tbm_data (46).csv,1771,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1243,TBM9-2023-6f-伯舒拉岭右线\tbm_data (47).csv,3254,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1244,TBM9-2023-6f-伯舒拉岭右线\tbm_data (48).csv,3245,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1245,TBM9-2023-6f-伯舒拉岭右线\tbm_data (49).csv,4885,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1246,TBM9-2023-6f-伯舒拉岭右线\tbm_data (5).csv,2923,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1247,TBM9-2023-6f-伯舒拉岭右线\tbm_data (50).csv,4891,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1248,TBM9-2023-6f-伯舒拉岭右线\tbm_data (51).csv,4817,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1249,TBM9-2023-6f-伯舒拉岭右线\tbm_data (52).csv,1840,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1250,TBM9-2023-6f-伯舒拉岭右线\tbm_data (53).csv,4667,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1251,TBM9-2023-6f-伯舒拉岭右线\tbm_data (54).csv,4617,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1252,TBM9-2023-6f-伯舒拉岭右线\tbm_data (55).csv,4468,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1253,TBM9-2023-6f-伯舒拉岭右线\tbm_data (56).csv,4717,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1254,TBM9-2023-6f-伯舒拉岭右线\tbm_data (57).csv,4677,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1255,TBM9-2023-6f-伯舒拉岭右线\tbm_data (58).csv,4696,113,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1256,TBM9-2023-6f-伯舒拉岭右线\tbm_data (59).csv,2846,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1257,TBM9-2023-6f-伯舒拉岭右线\tbm_data (6).csv,5133,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1258,TBM9-2023-6f-伯舒拉岭右线\tbm_data (60).csv,1,14,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1259,TBM9-2023-6f-伯舒拉岭右线\tbm_data (61).csv,598,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1260,TBM9-2023-6f-伯舒拉岭右线\tbm_data (62).csv,4418,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1261,TBM9-2023-6f-伯舒拉岭右线\tbm_data (63).csv,4641,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1262,TBM9-2023-6f-伯舒拉岭右线\tbm_data (64).csv,4488,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1263,TBM9-2023-6f-伯舒拉岭右线\tbm_data (65).csv,4282,114,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1264,TBM9-2023-6f-伯舒拉岭右线\tbm_data (66).csv,1460,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1265,TBM9-2023-6f-伯舒拉岭右线\tbm_data (67).csv,2414,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1266,TBM9-2023-6f-伯舒拉岭右线\tbm_data (68).csv,4326,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1267,TBM9-2023-6f-伯舒拉岭右线\tbm_data (69).csv,4198,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1268,TBM9-2023-6f-伯舒拉岭右线\tbm_data (7).csv,5011,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1269,TBM9-2023-6f-伯舒拉岭右线\tbm_data (70).csv,4158,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1270,TBM9-2023-6f-伯舒拉岭右线\tbm_data (71).csv,1548,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1271,TBM9-2023-6f-伯舒拉岭右线\tbm_data (72).csv,1528,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1272,TBM9-2023-6f-伯舒拉岭右线\tbm_data (73).csv,4097,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1273,TBM9-2023-6f-伯舒拉岭右线\tbm_data (74).csv,2546,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1274,TBM9-2023-6f-伯舒拉岭右线\tbm_data (75).csv,4635,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1275,TBM9-2023-6f-伯舒拉岭右线\tbm_data (76).csv,4309,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1276,TBM9-2023-6f-伯舒拉岭右线\tbm_data (77).csv,1846,115,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1277,TBM9-2023-6f-伯舒拉岭右线\tbm_data (78).csv,354,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1278,TBM9-2023-6f-伯舒拉岭右线\tbm_data (79).csv,4176,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1279,TBM9-2023-6f-伯舒拉岭右线\tbm_data (8).csv,4091,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1280,TBM9-2023-6f-伯舒拉岭右线\tbm_data (80).csv,4209,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1281,TBM9-2023-6f-伯舒拉岭右线\tbm_data (81).csv,4021,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1282,TBM9-2023-6f-伯舒拉岭右线\tbm_data (82).csv,3416,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1283,TBM9-2023-6f-伯舒拉岭右线\tbm_data (83).csv,2350,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1284,TBM9-2023-6f-伯舒拉岭右线\tbm_data (84).csv,3347,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1285,TBM9-2023-6f-伯舒拉岭右线\tbm_data (85).csv,4160,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1286,TBM9-2023-6f-伯舒拉岭右线\tbm_data (86).csv,4079,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1287,TBM9-2023-6f-伯舒拉岭右线\tbm_data (87).csv,4152,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1288,TBM9-2023-6f-伯舒拉岭右线\tbm_data (88).csv,4209,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1289,TBM9-2023-6f-伯舒拉岭右线\tbm_data (89).csv,1387,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1290,TBM9-2023-6f-伯舒拉岭右线\tbm_data (9).csv,2461,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1291,TBM9-2023-6f-伯舒拉岭右线\tbm_data (90).csv,793,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1292,TBM9-2023-6f-伯舒拉岭右线\tbm_data (91).csv,4098,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1293,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (1).csv,4056,116,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1294,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (10).csv,3627,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1295,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (100).csv,5193,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1296,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (11).csv,3860,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1297,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (12).csv,3063,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1298,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (13).csv,5181,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1299,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (14).csv,5279,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1300,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (15).csv,5365,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1301,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (16).csv,5363,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1302,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (17).csv,4979,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1303,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (18).csv,5365,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1304,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (19).csv,5317,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1305,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (2).csv,3913,6,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1306,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (20).csv,5347,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1307,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (21).csv,5338,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1308,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (22).csv,5290,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1309,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (23).csv,5132,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1310,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (24).csv,5294,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1311,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (25).csv,5315,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1312,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (26).csv,5206,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1313,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (27).csv,5337,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1314,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (28).csv,5349,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1315,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (29).csv,5317,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1316,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (3).csv,3956,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1317,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (30).csv,5348,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1318,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (31).csv,3871,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1319,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (32).csv,2273,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1320,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (33).csv,2955,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1321,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (34).csv,5290,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1322,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (35).csv,5318,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1323,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (36).csv,5306,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1324,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (37).csv,5311,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1325,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (38).csv,5304,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1326,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (39).csv,3496,117,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1327,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (4).csv,4162,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1328,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (40).csv,5348,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1329,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (41).csv,5346,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1330,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (42).csv,5325,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1331,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (43).csv,5376,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1332,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (44).csv,5410,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1333,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (45).csv,5330,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1334,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (46).csv,5028,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1335,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (47).csv,5315,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1336,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (48).csv,5336,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1337,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (49).csv,5327,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1338,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (5).csv,4462,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1339,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (50).csv,5322,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1340,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (51).csv,5310,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1341,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (52).csv,5265,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1342,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (53).csv,5309,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1343,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (54).csv,5320,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1344,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (55).csv,5090,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1345,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (56).csv,5015,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1346,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (57).csv,5038,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1347,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (58).csv,3699,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1348,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (59).csv,4344,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1349,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (6).csv,3938,118,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1350,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (60).csv,5259,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1351,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (61).csv,5290,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1352,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (62).csv,5283,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1353,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (63).csv,5278,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1354,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (64).csv,3194,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1355,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (65).csv,4422,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1356,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (66).csv,2260,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1357,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (67).csv,5251,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1358,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (68).csv,5275,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1359,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (69).csv,5251,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1360,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (7).csv,4015,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1361,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (70).csv,2517,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1362,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (71).csv,3305,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1363,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (72).csv,5227,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1364,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (73).csv,5255,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1365,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (74).csv,5291,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1366,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (75).csv,5286,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1367,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (76).csv,4053,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1368,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (77).csv,5241,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1369,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (78).csv,5229,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1370,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (79).csv,5229,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1371,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (8).csv,4200,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1372,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (80).csv,5178,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1373,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (81).csv,5265,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1374,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (82).csv,5240,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1375,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (83).csv,5228,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1376,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (84).csv,5225,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1377,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (85).csv,4880,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1378,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (86).csv,5172,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1379,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (87).csv,4911,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1380,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (88).csv,5068,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1381,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (89).csv,5114,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1382,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (9).csv,4336,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1383,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (90).csv,3569,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1384,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (91).csv,5143,119,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1385,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (92).csv,5215,120,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1386,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (93).csv,5252,121,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1387,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (94).csv,5065,122,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1388,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (95).csv,5176,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1389,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (96).csv,5268,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1390,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (97).csv,4936,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1391,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (98).csv,4843,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1392,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part1\tbm_data (99).csv,5167,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1393,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (1).csv,5077,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1394,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (10).csv,4977,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1395,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (100).csv,4617,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1396,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (11).csv,5162,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1397,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (12).csv,5174,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1398,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (13).csv,5141,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1399,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (14).csv,4460,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1400,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (15).csv,5004,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1401,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (16).csv,4932,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1402,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (17).csv,5185,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1403,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (18).csv,5105,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1404,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (19).csv,5000,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1405,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (2).csv,4999,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1406,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (20).csv,5137,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1407,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (21).csv,5203,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1408,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (22).csv,5148,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1409,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (23).csv,5223,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1410,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (24).csv,5223,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1411,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (25).csv,4450,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1412,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (26).csv,5058,4,False,mixed,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1413,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (27).csv,5162,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1414,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (28).csv,5121,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1415,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (29).csv,5152,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1416,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (3).csv,5061,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1417,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (30).csv,2077,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1418,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (31).csv,25,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1419,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (32).csv,46,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1420,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (33).csv,46,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1421,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (34).csv,8,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1422,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (35).csv,76,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1423,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (36).csv,89,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1424,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (37).csv,62,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1425,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (38).csv,41,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1426,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (39).csv,47,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1427,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (4).csv,4956,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1428,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (40).csv,58,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1429,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (41).csv,88,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1430,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (42).csv,94,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1431,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (43).csv,84,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1432,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (44).csv,96,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1433,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (45).csv,107,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1434,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (46).csv,99,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1435,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (47).csv,83,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1436,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (48).csv,3515,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1437,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (49).csv,4430,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1438,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (5).csv,5046,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1439,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (50).csv,4463,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1440,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (51).csv,4476,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1441,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (52).csv,4395,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1442,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (53).csv,3268,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1443,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (54).csv,2499,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1444,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (55).csv,4368,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1445,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (56).csv,151,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1446,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (57).csv,1039,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1447,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (58).csv,4511,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1448,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (59).csv,4481,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1449,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (6).csv,4799,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1450,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (60).csv,4437,123,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1451,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (61).csv,4228,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1452,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (62).csv,4435,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1453,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (63).csv,4486,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1454,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (64).csv,4523,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1455,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (65).csv,1416,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1456,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (66).csv,1355,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1457,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (67).csv,59,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1458,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (68).csv,2267,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1459,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (69).csv,783,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1460,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (7).csv,4850,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1461,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (70).csv,1013,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1462,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (71).csv,6,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1463,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (72).csv,342,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1464,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (73).csv,681,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1465,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (74).csv,1683,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1466,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (75).csv,4492,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1467,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (76).csv,4299,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1468,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (77).csv,178,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1469,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (78).csv,904,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1470,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (79).csv,201,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1471,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (8).csv,5113,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1472,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (80).csv,1459,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1473,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (81).csv,4610,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1474,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (82).csv,4522,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1475,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (83).csv,4583,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1476,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (84).csv,3375,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1477,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (85).csv,1529,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1478,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (86).csv,2482,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1479,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (87).csv,2200,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1480,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (88).csv,2322,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1481,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (89).csv,4487,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1482,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (9).csv,5052,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1483,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (90).csv,4574,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1484,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (91).csv,4235,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1485,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (92).csv,4536,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1486,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (93).csv,4216,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1487,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (94).csv,165,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1488,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (95).csv,1411,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1489,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (96).csv,754,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1490,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (97).csv,338,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1491,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (98).csv,2623,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1492,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data (99).csv,4529,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1493,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T200106.679.csv,4356,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1494,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T200632.884.csv,3888,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1495,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T201144.932.csv,2002,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1496,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T201559.731.csv,1661,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1497,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T202040.040.csv,2781,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1498,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T202614.026.csv,4553,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1499,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T203133.875.csv,4642,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1500,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T203609.634.csv,1427,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1501,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T204113.722.csv,96,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1502,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T204550.850.csv,2464,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1503,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T205216.462.csv,4549,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1504,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T205844.962.csv,4318,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1505,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T210456.992.csv,4582,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1506,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T211134.976.csv,4536,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1507,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T212019.344.csv,4470,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1508,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T212906.557.csv,4448,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1509,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T213726.815.csv,2171,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1510,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T222821.086.csv,2568,28,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1511,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T223251.012.csv,4355,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1512,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T223647.626.csv,1955,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1513,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T224057.256.csv,1966,4,False,shifted,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1514,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T224519.798.csv,2668,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1515,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T224949.409.csv,4579,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1516,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T225446.275.csv,4530,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1517,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T225926.092.csv,4447,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1518,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T230518.180.csv,4405,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1519,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T231001.043.csv,3921,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1520,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T231512.208.csv,4463,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1521,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T231952.049.csv,4463,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1522,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T232449.931.csv,4455,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1523,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T233001.910.csv,4425,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1524,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T233558.320.csv,4181,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1525,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T234135.659.csv,4310,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1526,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T234719.039.csv,4429,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1527,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T235247.634.csv,3080,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1528,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-25T235742.706.csv,688,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1529,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-26T000219.217.csv,682,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM9,1530,TBM9-2024-6f-伯舒拉岭右线\TBM9-2024-part2\tbm_data - 2024-11-26T000653.862.csv,692,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,28,TBM10-2023-6f-伯舒拉岭左线\tbm_data (1).csv,818,3,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,29,TBM10-2023-6f-伯舒拉岭左线\tbm_data (10).csv,2552,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,30,TBM10-2023-6f-伯舒拉岭左线\tbm_data (11).csv,2718,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,31,TBM10-2023-6f-伯舒拉岭左线\tbm_data (12).csv,5078,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,32,TBM10-2023-6f-伯舒拉岭左线\tbm_data (13).csv,4624,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,33,TBM10-2023-6f-伯舒拉岭左线\tbm_data (14).csv,4122,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,34,TBM10-2023-6f-伯舒拉岭左线\tbm_data (15).csv,4299,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,35,TBM10-2023-6f-伯舒拉岭左线\tbm_data (16).csv,5006,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,36,TBM10-2023-6f-伯舒拉岭左线\tbm_data (17).csv,5044,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,37,TBM10-2023-6f-伯舒拉岭左线\tbm_data (18).csv,4879,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,38,TBM10-2023-6f-伯舒拉岭左线\tbm_data (19).csv,4835,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,39,TBM10-2023-6f-伯舒拉岭左线\tbm_data (2).csv,2613,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,40,TBM10-2023-6f-伯舒拉岭左线\tbm_data (20).csv,4384,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,41,TBM10-2023-6f-伯舒拉岭左线\tbm_data (21).csv,3576,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,42,TBM10-2023-6f-伯舒拉岭左线\tbm_data (22).csv,4976,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,43,TBM10-2023-6f-伯舒拉岭左线\tbm_data (23).csv,4812,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,44,TBM10-2023-6f-伯舒拉岭左线\tbm_data (24).csv,5024,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,45,TBM10-2023-6f-伯舒拉岭左线\tbm_data (25).csv,4882,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,46,TBM10-2023-6f-伯舒拉岭左线\tbm_data (26).csv,4859,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,47,TBM10-2023-6f-伯舒拉岭左线\tbm_data (27).csv,4955,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,48,TBM10-2023-6f-伯舒拉岭左线\tbm_data (28).csv,4902,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,49,TBM10-2023-6f-伯舒拉岭左线\tbm_data (29).csv,5068,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,50,TBM10-2023-6f-伯舒拉岭左线\tbm_data (3).csv,1489,5,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,51,TBM10-2023-6f-伯舒拉岭左线\tbm_data (30).csv,4303,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,52,TBM10-2023-6f-伯舒拉岭左线\tbm_data (31).csv,4236,4,True,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,53,TBM10-2023-6f-伯舒拉岭左线\tbm_data (32).csv,4972,4,True,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,54,TBM10-2023-6f-伯舒拉岭左线\tbm_data (33).csv,4895,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,55,TBM10-2023-6f-伯舒拉岭左线\tbm_data (34).csv,4985,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,56,TBM10-2023-6f-伯舒拉岭左线\tbm_data (35).csv,4766,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,57,TBM10-2023-6f-伯舒拉岭左线\tbm_data (36).csv,4740,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,58,TBM10-2023-6f-伯舒拉岭左线\tbm_data (37).csv,4896,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,59,TBM10-2023-6f-伯舒拉岭左线\tbm_data (38).csv,4888,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,60,TBM10-2023-6f-伯舒拉岭左线\tbm_data (39).csv,4538,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,61,TBM10-2023-6f-伯舒拉岭左线\tbm_data (4).csv,1192,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,62,TBM10-2023-6f-伯舒拉岭左线\tbm_data (40).csv,2777,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,63,TBM10-2023-6f-伯舒拉岭左线\tbm_data (41).csv,4784,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,64,TBM10-2023-6f-伯舒拉岭左线\tbm_data (42).csv,4596,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,65,TBM10-2023-6f-伯舒拉岭左线\tbm_data (43).csv,4745,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,66,TBM10-2023-6f-伯舒拉岭左线\tbm_data (44).csv,4680,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,67,TBM10-2023-6f-伯舒拉岭左线\tbm_data (45).csv,4723,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,68,TBM10-2023-6f-伯舒拉岭左线\tbm_data (46).csv,4604,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,69,TBM10-2023-6f-伯舒拉岭左线\tbm_data (47).csv,4648,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,70,TBM10-2023-6f-伯舒拉岭左线\tbm_data (48).csv,4625,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,71,TBM10-2023-6f-伯舒拉岭左线\tbm_data (49).csv,4770,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,72,TBM10-2023-6f-伯舒拉岭左线\tbm_data (5).csv,3156,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,73,TBM10-2023-6f-伯舒拉岭左线\tbm_data (50).csv,4759,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,74,TBM10-2023-6f-伯舒拉岭左线\tbm_data (51).csv,4288,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,75,TBM10-2023-6f-伯舒拉岭左线\tbm_data (52).csv,308,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,76,TBM10-2023-6f-伯舒拉岭左线\tbm_data (53).csv,4420,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,77,TBM10-2023-6f-伯舒拉岭左线\tbm_data (54).csv,4552,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,78,TBM10-2023-6f-伯舒拉岭左线\tbm_data (55).csv,4486,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,79,TBM10-2023-6f-伯舒拉岭左线\tbm_data (56).csv,2264,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,80,TBM10-2023-6f-伯舒拉岭左线\tbm_data (57).csv,4288,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,81,TBM10-2023-6f-伯舒拉岭左线\tbm_data (58).csv,4518,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,82,TBM10-2023-6f-伯舒拉岭左线\tbm_data (59).csv,4219,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,83,TBM10-2023-6f-伯舒拉岭左线\tbm_data (6).csv,3960,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,84,TBM10-2023-6f-伯舒拉岭左线\tbm_data (60).csv,4172,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,85,TBM10-2023-6f-伯舒拉岭左线\tbm_data (61).csv,4324,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,86,TBM10-2023-6f-伯舒拉岭左线\tbm_data (62).csv,4204,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,87,TBM10-2023-6f-伯舒拉岭左线\tbm_data (63).csv,4160,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,88,TBM10-2023-6f-伯舒拉岭左线\tbm_data (64).csv,2193,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,89,TBM10-2023-6f-伯舒拉岭左线\tbm_data (65).csv,1522,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,90,TBM10-2023-6f-伯舒拉岭左线\tbm_data (66).csv,4122,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,91,TBM10-2023-6f-伯舒拉岭左线\tbm_data (67).csv,2555,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,92,TBM10-2023-6f-伯舒拉岭左线\tbm_data (68).csv,4584,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,93,TBM10-2023-6f-伯舒拉岭左线\tbm_data (69).csv,4293,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,94,TBM10-2023-6f-伯舒拉岭左线\tbm_data (7).csv,4586,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,95,TBM10-2023-6f-伯舒拉岭左线\tbm_data (70).csv,4818,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,96,TBM10-2023-6f-伯舒拉岭左线\tbm_data (71).csv,4825,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,97,TBM10-2023-6f-伯舒拉岭左线\tbm_data (72).csv,4194,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,98,TBM10-2023-6f-伯舒拉岭左线\tbm_data (73).csv,1431,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,99,TBM10-2023-6f-伯舒拉岭左线\tbm_data (74).csv,1314,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,100,TBM10-2023-6f-伯舒拉岭左线\tbm_data (75).csv,4154,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,101,TBM10-2023-6f-伯舒拉岭左线\tbm_data (76).csv,4221,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,102,TBM10-2023-6f-伯舒拉岭左线\tbm_data (77).csv,1396,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,103,TBM10-2023-6f-伯舒拉岭左线\tbm_data (78).csv,798,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,104,TBM10-2023-6f-伯舒拉岭左线\tbm_data (79).csv,4104,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,105,TBM10-2023-6f-伯舒拉岭左线\tbm_data (8).csv,2044,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,106,TBM10-2023-6f-伯舒拉岭左线\tbm_data (9).csv,2857,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,107,TBM10-2024-6f-伯舒拉岭左线\tbm_data (1).csv,4056,6,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,108,TBM10-2024-6f-伯舒拉岭左线\tbm_data (10).csv,3622,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,109,TBM10-2024-6f-伯舒拉岭左线\tbm_data (100).csv,3943,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,110,TBM10-2024-6f-伯舒拉岭左线\tbm_data (11).csv,3856,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,111,TBM10-2024-6f-伯舒拉岭左线\tbm_data (12).csv,2991,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,112,TBM10-2024-6f-伯舒拉岭左线\tbm_data (13).csv,5287,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,113,TBM10-2024-6f-伯舒拉岭左线\tbm_data (14).csv,5096,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,114,TBM10-2024-6f-伯舒拉岭左线\tbm_data (15).csv,5277,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,115,TBM10-2024-6f-伯舒拉岭左线\tbm_data (16).csv,5333,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,116,TBM10-2024-6f-伯舒拉岭左线\tbm_data (17).csv,4981,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,117,TBM10-2024-6f-伯舒拉岭左线\tbm_data (18).csv,5356,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,118,TBM10-2024-6f-伯舒拉岭左线\tbm_data (19).csv,5315,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,119,TBM10-2024-6f-伯舒拉岭左线\tbm_data (2).csv,3806,7,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,120,TBM10-2024-6f-伯舒拉岭左线\tbm_data (20).csv,5269,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,121,TBM10-2024-6f-伯舒拉岭左线\tbm_data (21).csv,5029,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,122,TBM10-2024-6f-伯舒拉岭左线\tbm_data (22).csv,5277,8,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,123,TBM10-2024-6f-伯舒拉岭左线\tbm_data (23).csv,5330,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,124,TBM10-2024-6f-伯舒拉岭左线\tbm_data (24).csv,5072,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,125,TBM10-2024-6f-伯舒拉岭左线\tbm_data (25).csv,4347,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,126,TBM10-2024-6f-伯舒拉岭左线\tbm_data (26).csv,1,9,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,
+TBM10,127,TBM10-2024-6f-伯舒拉岭左线\tbm_data (27).csv,612,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,128,TBM10-2024-6f-伯舒拉岭左线\tbm_data (28).csv,3140,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,129,TBM10-2024-6f-伯舒拉岭左线\tbm_data (29).csv,2658,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,130,TBM10-2024-6f-伯舒拉岭左线\tbm_data (3).csv,3966,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,131,TBM10-2024-6f-伯舒拉岭左线\tbm_data (30).csv,5167,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,132,TBM10-2024-6f-伯舒拉岭左线\tbm_data (31).csv,3376,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,133,TBM10-2024-6f-伯舒拉岭左线\tbm_data (32).csv,5260,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,134,TBM10-2024-6f-伯舒拉岭左线\tbm_data (33).csv,5208,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,135,TBM10-2024-6f-伯舒拉岭左线\tbm_data (34).csv,5184,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,136,TBM10-2024-6f-伯舒拉岭左线\tbm_data (35).csv,5224,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,137,TBM10-2024-6f-伯舒拉岭左线\tbm_data (36).csv,1953,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,138,TBM10-2024-6f-伯舒拉岭左线\tbm_data (37).csv,1875,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,139,TBM10-2024-6f-伯舒拉岭左线\tbm_data (38).csv,5107,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,140,TBM10-2024-6f-伯舒拉岭左线\tbm_data (39).csv,5190,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,141,TBM10-2024-6f-伯舒拉岭左线\tbm_data (4).csv,3880,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,142,TBM10-2024-6f-伯舒拉岭左线\tbm_data (40).csv,5272,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,143,TBM10-2024-6f-伯舒拉岭左线\tbm_data (41).csv,4869,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,144,TBM10-2024-6f-伯舒拉岭左线\tbm_data (42).csv,4340,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,145,TBM10-2024-6f-伯舒拉岭左线\tbm_data (43).csv,4821,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,146,TBM10-2024-6f-伯舒拉岭左线\tbm_data (44).csv,3300,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,147,TBM10-2024-6f-伯舒拉岭左线\tbm_data (45).csv,4246,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,148,TBM10-2024-6f-伯舒拉岭左线\tbm_data (46).csv,286,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,149,TBM10-2024-6f-伯舒拉岭左线\tbm_data (47).csv,4691,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,150,TBM10-2024-6f-伯舒拉岭左线\tbm_data (48).csv,5177,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,151,TBM10-2024-6f-伯舒拉岭左线\tbm_data (49).csv,4980,10,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,152,TBM10-2024-6f-伯舒拉岭左线\tbm_data (5).csv,4313,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,153,TBM10-2024-6f-伯舒拉岭左线\tbm_data (50).csv,3993,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,154,TBM10-2024-6f-伯舒拉岭左线\tbm_data (51).csv,5046,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,155,TBM10-2024-6f-伯舒拉岭左线\tbm_data (52).csv,5012,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,156,TBM10-2024-6f-伯舒拉岭左线\tbm_data (53).csv,5053,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,157,TBM10-2024-6f-伯舒拉岭左线\tbm_data (54).csv,4801,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,158,TBM10-2024-6f-伯舒拉岭左线\tbm_data (55).csv,4392,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,159,TBM10-2024-6f-伯舒拉岭左线\tbm_data (56).csv,4464,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,160,TBM10-2024-6f-伯舒拉岭左线\tbm_data (57).csv,4751,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,161,TBM10-2024-6f-伯舒拉岭左线\tbm_data (58).csv,4946,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,162,TBM10-2024-6f-伯舒拉岭左线\tbm_data (59).csv,5081,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,163,TBM10-2024-6f-伯舒拉岭左线\tbm_data (6).csv,3939,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,164,TBM10-2024-6f-伯舒拉岭左线\tbm_data (60).csv,4953,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,165,TBM10-2024-6f-伯舒拉岭左线\tbm_data (61).csv,4856,11,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,166,TBM10-2024-6f-伯舒拉岭左线\tbm_data (62).csv,4925,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,167,TBM10-2024-6f-伯舒拉岭左线\tbm_data (63).csv,5156,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,168,TBM10-2024-6f-伯舒拉岭左线\tbm_data (64).csv,3278,12,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,169,TBM10-2024-6f-伯舒拉岭左线\tbm_data (65).csv,5025,13,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,170,TBM10-2024-6f-伯舒拉岭左线\tbm_data (66).csv,3922,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,171,TBM10-2024-6f-伯舒拉岭左线\tbm_data (67).csv,5132,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,172,TBM10-2024-6f-伯舒拉岭左线\tbm_data (68).csv,5128,15,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,173,TBM10-2024-6f-伯舒拉岭左线\tbm_data (69).csv,5009,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,174,TBM10-2024-6f-伯舒拉岭左线\tbm_data (7).csv,4019,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,175,TBM10-2024-6f-伯舒拉岭左线\tbm_data (70).csv,5134,16,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,176,TBM10-2024-6f-伯舒拉岭左线\tbm_data (71).csv,5068,17,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,177,TBM10-2024-6f-伯舒拉岭左线\tbm_data (72).csv,5040,18,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,178,TBM10-2024-6f-伯舒拉岭左线\tbm_data (73).csv,5182,19,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,179,TBM10-2024-6f-伯舒拉岭左线\tbm_data (74).csv,5225,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,180,TBM10-2024-6f-伯舒拉岭左线\tbm_data (75).csv,5197,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,181,TBM10-2024-6f-伯舒拉岭左线\tbm_data (76).csv,5131,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,182,TBM10-2024-6f-伯舒拉岭左线\tbm_data (77).csv,5172,20,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,183,TBM10-2024-6f-伯舒拉岭左线\tbm_data (78).csv,5124,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,184,TBM10-2024-6f-伯舒拉岭左线\tbm_data (79).csv,5156,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,185,TBM10-2024-6f-伯舒拉岭左线\tbm_data (8).csv,4200,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,186,TBM10-2024-6f-伯舒拉岭左线\tbm_data (80).csv,2066,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,187,TBM10-2024-6f-伯舒拉岭左线\tbm_data (81).csv,23,14,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,188,TBM10-2024-6f-伯舒拉岭左线\tbm_data (82).csv,29,21,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,189,TBM10-2024-6f-伯舒拉岭左线\tbm_data (83).csv,51,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,190,TBM10-2024-6f-伯舒拉岭左线\tbm_data (84).csv,70,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,191,TBM10-2024-6f-伯舒拉岭左线\tbm_data (85).csv,59,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,192,TBM10-2024-6f-伯舒拉岭左线\tbm_data (86).csv,44,22,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,193,TBM10-2024-6f-伯舒拉岭左线\tbm_data (87).csv,27,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,194,TBM10-2024-6f-伯舒拉岭左线\tbm_data (88).csv,46,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,195,TBM10-2024-6f-伯舒拉岭左线\tbm_data (89).csv,58,23,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,196,TBM10-2024-6f-伯舒拉岭左线\tbm_data (9).csv,4327,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,197,TBM10-2024-6f-伯舒拉岭左线\tbm_data (90).csv,72,24,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,198,TBM10-2024-6f-伯舒拉岭左线\tbm_data (91).csv,88,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,199,TBM10-2024-6f-伯舒拉岭左线\tbm_data (92).csv,103,25,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,200,TBM10-2024-6f-伯舒拉岭左线\tbm_data (93).csv,89,26,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,201,TBM10-2024-6f-伯舒拉岭左线\tbm_data (94).csv,78,12,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,202,TBM10-2024-6f-伯舒拉岭左线\tbm_data (95).csv,86,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,203,TBM10-2024-6f-伯舒拉岭左线\tbm_data (96).csv,84,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,204,TBM10-2024-6f-伯舒拉岭左线\tbm_data (97).csv,3843,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,205,TBM10-2024-6f-伯舒拉岭左线\tbm_data (98).csv,1018,27,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,206,TBM10-2024-6f-伯舒拉岭左线\tbm_data (99).csv,121,28,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,207,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T093851.204.csv,2657,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,208,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T094512.625.csv,1684,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,209,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T095026.570.csv,4504,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,210,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T095541.672.csv,4414,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,211,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T100051.893.csv,4404,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,212,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T100436.286.csv,4492,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,213,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T100807.898.csv,4500,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,214,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T101403.530.csv,4504,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,215,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T101801.433.csv,3003,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,216,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T102122.920.csv,1,14,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,217,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T120253.487.csv,1704,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,218,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T120615.350.csv,4431,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,219,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T120935.871.csv,3737,29,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,220,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T121142.689.csv,174,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,221,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T121439.602.csv,2134,30,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,222,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T121815.571.csv,4588,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,223,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T122216.705.csv,4522,31,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,224,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T122523.578.csv,1564,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,225,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T123712.857.csv,1613,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,226,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T124148.074.csv,4392,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,227,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T124637.734.csv,4261,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,228,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T125123.197.csv,4305,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,229,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T125557.946.csv,3308,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,230,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T130050.420.csv,3569,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,231,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T130625.890.csv,4374,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,232,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T131046.102.csv,2208,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,233,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T131506.535.csv,2314,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,234,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T132002.235.csv,4553,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,235,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T132455.562.csv,4581,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,236,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T132947.241.csv,4512,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,237,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T133527.998.csv,4551,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,238,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T134027.893.csv,4231,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,239,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T134510.725.csv,1571,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,240,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T134855.432.csv,788,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,241,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T135251.635.csv,507,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,242,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T135625.614.csv,358,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,243,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T141254.836.csv,2658,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,244,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T141718.216.csv,1771,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,245,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T142859.777.csv,4110,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,246,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T143445.900.csv,3909,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,247,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T144032.221.csv,2015,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,248,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T144452.043.csv,1526,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,249,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T145826.267.csv,4540,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,250,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T150348.189.csv,976,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,251,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T151307.557.csv,2400,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,252,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T151931.350.csv,4583,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,253,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T152427.760.csv,4051,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,254,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T153051.609.csv,3710,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,255,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T153536.317.csv,1413,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,256,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T154046.348.csv,4005,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,257,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T154546.920.csv,4445,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,258,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T155039.611.csv,3650,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,259,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T155616.033.csv,4508,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,260,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T160158.447.csv,4440,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,261,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T160709.787.csv,4112,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,262,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T161312.046.csv,4232,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,263,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T161952.892.csv,4417,32,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,264,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T162754.125.csv,4578,12,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,265,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T163853.943.csv,4520,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,266,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T165333.706.csv,4603,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,267,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T170718.457.csv,2852,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,268,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T171836.533.csv,484,14,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,269,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T172412.670.csv,4538,33,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,270,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T172841.388.csv,4595,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,271,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T173221.730.csv,4575,34,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,272,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T173619.304.csv,2929,35,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,273,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T174149.004.csv,4548,28,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,274,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T174811.097.csv,4576,36,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,275,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T175539.719.csv,4538,37,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,276,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T180230.359.csv,4593,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,277,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T180822.861.csv,4512,38,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,278,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T181414.773.csv,4445,39,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,279,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T181924.801.csv,4470,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,280,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T182420.060.csv,3921,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,281,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T182924.978.csv,4455,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,282,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T183411.973.csv,4466,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,283,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T183857.322.csv,4489,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,284,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T184352.910.csv,4414,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,285,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T184906.859.csv,4364,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,286,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T185411.576.csv,4551,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,287,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T185958.077.csv,4467,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,288,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T190640.402.csv,4559,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,289,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T191233.066.csv,1795,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,290,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T191734.365.csv,1986,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,291,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T192335.329.csv,4608,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,292,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T193006.363.csv,4578,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,293,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-11-30T193453.835.csv,803,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,294,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-12-01T115140.002.csv,2491,40,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,295,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-12-01T115712.524.csv,1578,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,296,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-12-01T120515.831.csv,2117,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,297,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-12-01T120930.344.csv,4386,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,298,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-12-01T121419.628.csv,4384,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,299,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-12-01T121844.066.csv,4379,4,False,ok,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,300,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-12-01T122258.787.csv,3902,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,301,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-12-01T122712.197.csv,2861,4,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度
+TBM10,302,TBM10-2024-6f-伯舒拉岭左线\tbm_data - 2024-12-01T124802.780.csv,2,14,False,not_assessable,False,False,False,推力,刀盘扭矩,刀盘实际转速,推进速度,贯入度

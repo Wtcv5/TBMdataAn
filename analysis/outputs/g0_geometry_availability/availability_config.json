@@ -1,0 +1,23 @@
+{
+  "bin_widths": [
+    5,
+    20,
+    50
+  ],
+  "min_active_position_fractions": [
+    0.5,
+    0.8
+  ],
+  "bounded_crossing": "same file; dt>0 and <=60s; step>0 and <=2m; previous observation inside cell",
+  "scope": "Candidate feasibility only, F/T/v positive, no final n or full signal qualification",
+  "limitations": [
+    "XYZ geometry uses retrospective cell medians, diagnostic only",
+    "Online episode closure uses first observed crossing, never later revisits",
+    "Coverage QC uses the completed label; queries are counted separately from eligible outcomes",
+    "Observed integer-position fraction is not independent proof of physical coverage",
+    "Stored F/T arithmetic time-row mean is diagnostic, not the final equal-space label",
+    "Timestamp instant availability assumed; no communication delay measurements",
+    "Remaining position/coordinate anomalies have not been automatically repaired",
+    "Support cell counts are correlated, not independent training examples"
+  ]
+}

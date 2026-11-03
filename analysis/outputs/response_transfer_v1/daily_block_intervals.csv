@@ -1,0 +1,4 @@
+reference,resampling_unit,days,draws,lower_percent,upper_percent
+target_only_full,target query day,84,1000,3.3654462408149373,10.513883828198782
+transfer_no_commands,target query day,84,1000,-4.270321063943943,1.934209041616179
+transfer_shuffled_commands,target query day,84,1000,4.06941194598269,11.17965302455711

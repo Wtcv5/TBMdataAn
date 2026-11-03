@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-02",
+  "retrospective": true,
+  "independent_test": false,
+  "hypothesis": "Historical F/n and T change groups help a shared GRU predict 20..25s torque.",
+  "directions": [
+    "TBM10_to_TBM9",
+    "TBM9_to_TBM10"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "modes": [
+    "base",
+    "bias",
+    "regime",
+    "random",
+    "uniform"
+  ],
+  "budgets": {
+    "source_train": 5000,
+    "source_validation": 800,
+    "target_train": 100,
+    "target_validation": 1000,
+    "target_evaluation": 3000
+  },
+  "input": "Unchanged existing power_transport_v1 bidirectional queues; four observations, six signals plus past relative time; future zeros retained.",
+  "grouping": "In original standardized log1p input coordinates: current minus mean past3, divided by source-training observation IQR. IQR <=1e-8 replaced by1. max(abs F,abs n), abs T. Source-training score75pct, strict >, r=2*Fn_high+T_high (R1,R3,R2,R4).",
+  "random_control": "Within each direction/split fixed-seed permutation of true group IDs, exact same frequencies, no label values used. Stored lookup for replay only; a negative control, not an online grouping method.",
+  "capacity_control": "100 parameters: 24->4 bias-free projection, tanh, four output weights initialized zero; all trainable, no regime input.",
+  "initialization": "Same seed/core initialization in all modes; every added correction initially exactly zero.",
+  "source_fit": "SmoothL1 on standardized log delta; AdamW lr.001 wd.0001 batch128 max60 patience10 clip1; source-validation same loss selects; reset paired RNG at fit start.",
+  "target_fit": "Raw torque MAE / fixed target-training mean; AdamW lr.0005 wd.0001 batch16 max100 patience15 clip1; raw validationMAE selects, epoch0 eligible; paired RNG reset.",
+  "comparisons": "Every source architecture evaluated frozen and after ordinary full target adaptation; base target-only plus persistence. New modes are pretrained on same source5000 before target100 adaptation.",
+  "source_reuse": "Reuse 10 existing base source checkpoints (5 original forward,5 power_transport reverse); same source inputs/loss/budget. Four augmented source modes trained anew.",
+  "planned_new_neural_fits": 100,
+  "reused_source_checkpoints": 10,
+  "primary": "Five-seed mean overall raw MAE. Candidate must improve versus plain_finetune, source_frozen, bias, random and uniform in both validation and development, separately in both directions; >0 gain required, magnitudes/day intervals/month stability reported. This operationalizes a conservative all-direction gate, not a significance/all-seed rule.",
+  "secondary": "All four groups, especially R2/R3/R4; monthly/day-block paired descriptive intervals; no outcome-based filtering.",
+  "failure": "If primary gate fails, close this candidate; no threshold/head/loss tuning or additional search on current development.",
+  "limits": "Existing exposed data only; no physical causal, geology, independent-site or100-total-label claim; no new500/1000budget runs."
+}

@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "new_neural_fits": 30,
+  "statistical_fits": 12,
+  "reused_gru_checkpoints": 30,
+  "elapsed_seconds": 88.75584900006652,
+  "protocol_hash": "45b3cdd3ba433056fedd75f8114017d7a0d7ded5818f45d3b374494dc68d1fa4"
+}

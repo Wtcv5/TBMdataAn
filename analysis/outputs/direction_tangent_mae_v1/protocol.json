@@ -1,0 +1,42 @@
+{
+  "purpose": "Uniform engineering-metric checkpoint-selection sensitivity after the original Huber-selected run",
+  "changes": "Only target validation selector becomes raw-unit MAE; same architecture,inputrepresentation,sourceweights,bases,optimizer,epochs/patience,batchorder,labels,budgets",
+  "source_weights": "Reuse5existing source checkpoints;0source retraining",
+  "target_fits": 30,
+  "variants": [
+    "target_only",
+    "finetune",
+    "direction_project",
+    "inertia_project",
+    "random_project",
+    "output_project"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "guarantee": "Original results remain unchanged. This follows examination of original development and is exploratory,not independent validation.",
+  "candidate_rule": "Every target variant includes epoch0; validationMAE only, no development choices; gradients still Huber",
+  "protected_quantity": "Samefixedsourcecontrast tangent subspace;actual nonlinear drift separately measured",
+  "input_hashes": {
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\protocol.json": "d0bdb6c422d09c3153271ad1c154c3ec9cbe6007558720a4afecfb013056331d",
+    "F:\\WTC\\TBM11\\analysis\\train_direction_tangent_mae.py": "e337a2c8a1902b14f8ca20da6165218b224ac75dd1a49091394075372b2dffa7",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\models\\source_42.pt": "70f09339c2ecc4b91b6bb576ade50bcb43ff475a727adb44e346393e618eb086",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\models\\source_43.pt": "1ce861406068f0217011e077f771a92ba920decd249e92610932af3aa2fdb4ee",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\models\\source_44.pt": "fd6d5dd4c2d43f04d47cc7ea211cd0895d4c2ac0c323483767ee94525c920240",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\models\\source_45.pt": "0991a3e4f842ab450710bde3cef7ec4be6fde152c03fa09bf7edfeb04ba7fbd9",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\models\\source_46.pt": "97041c68d62492c15136357ac6314a8bd3f36717036f47ebb97024b7e27495a8",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\bases\\protection_42.pt": "d940f0dfbac089fcc863d937d5c7be13d74548360fb4844deed641d25fce51b3",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\bases\\protection_43.pt": "89175b364f7f9874e07a882875cf8db0556bdbd8c617b8a421898cdd5140960a",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\bases\\protection_44.pt": "36a009a3adf8544e782f4f612e0bcea2308ab36a46faebe366642038d4aeec73",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\bases\\protection_45.pt": "9ef1144be68ff617e62dc91829e7ede002ac541f44d9965f544634eef9dcf67b",
+    "F:\\WTC\\TBM11\\analysis\\outputs\\direction_tangent_v1\\bases\\protection_46.pt": "ad9eba7b904f787167b536f4c27de532e93a8e3fc85931fa4bba5156814483ac"
+  },
+  "independent_final_test": false
+}

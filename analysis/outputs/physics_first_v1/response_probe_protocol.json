@@ -1,0 +1,23 @@
+{
+  "stage": "D3-5 non-neural diagnostic fixed before new response results",
+  "tasks": {
+    "level": "log current torque conditioned on log(F,p,n); target current T never enters matching or conditioner inputs",
+    "increment": "log1p future T minus log1p current T; physical conditions, observed history and actual past timing; no future inputs"
+  },
+  "conditioner": "HistGB absolute_error;80iterations,7leaves,min20leaf,L2.1,learningrate.1,seed42,no earlystop or selection",
+  "source_fit": "437 existing source training windows with raw-valid history and labels mature before earliest paired target history",
+  "matches": "Up to4nearest correct-bin mature source archive records; wrong-bin records nearest to correct records without replacement; global matched uses same budget; RMS caliper source-fit cross-bin nearest95th percentile",
+  "budget": "Common global conditioner in all arms; local/wrong/global matched arms same archival response count; target median offset only on same common training cohort, no validation selection",
+  "cohorts": "Primary raw-valid, common-input-support candidates; predeclared slow-history subset reported separately without changing fits",
+  "decision": "Local route requires beneficial correct response vs wrong and global on meaningful predefined domain; absence or insufficient support stops local claim; no significance/all-seed requirement",
+  "independent_test": false,
+  "unit_certification": false,
+  "neural_fits": 0,
+  "limitations": [
+    "Candidate chainage only",
+    "Recorded p potentially algebraic, not independent rock property",
+    "Conditioning observational, not causal",
+    "Level diagnostic not future forecasting",
+    "Already examined developmental time periods"
+  ]
+}

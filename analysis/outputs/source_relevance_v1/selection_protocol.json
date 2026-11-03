@@ -1,0 +1,10 @@
+{
+  "source_budget": 1000,
+  "target_training_windows": 100,
+  "relevance": "Cross-fitted nonlinear source-vs-target-history discriminator; high target-origin logit ranks source histories as more target-like",
+  "features": "24 current/mean/std/time-normalized-change summaries of existing six history channels; no future torque labels",
+  "split": "Three interleaved query-day folds within each training domain; heldout source histories scored by a model excluding their days",
+  "fitting": "24->16 GELU->1, balanced source/target BCE,AdamW .001/.001,max100epochs,domain-validation patience10",
+  "selection": "Day-round-robin top1000 by out-of-fold relevance; controls random scores and within-day permuted relevance, same per-day quotas",
+  "caveat": "Target-like input distribution is a hypothesis for response compatibility, not a guarantee or causal geological similarity"
+}

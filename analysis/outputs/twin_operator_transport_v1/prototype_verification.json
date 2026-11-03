@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "parameters": 8325,
+  "target_trainable_parameters": 3856,
+  "target_training_labels": 23,
+  "query_counts": {
+    "target_evaluation": 668,
+    "target_validation": 90,
+    "target_train": 23
+  },
+  "zero_initial_calibration_preserves_source_operator": true,
+  "candidate_section_checks": true,
+  "source_and_calibration_causality_checks": true,
+  "orthogonality": true,
+  "negative_symmetric_part": true,
+  "zero_horizon_identity": true,
+  "masked_response_values_ignored": true,
+  "source_response_perturbation_effect": 2.014636993408203e-05,
+  "paired_target_response_permutation_effect": 4.3213367462158203e-07,
+  "real_data_label_and_input_alignment": true,
+  "input_hashes_unchanged": true,
+  "scaling_uses_only23target_training_labels": true,
+  "no_inference_parameter_mutation": true,
+  "finite_calibration_gradients_and_frozen_source": true,
+  "new_training_fits": 0,
+  "note": "Structural tests use untrained weights and temporary diagnostic perturbations. No accuracy, physical stability, causality identification or originality claim."
+}

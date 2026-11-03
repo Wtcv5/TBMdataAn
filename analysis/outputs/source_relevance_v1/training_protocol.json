@@ -1,0 +1,48 @@
+{
+  "variants": [
+    "full_source",
+    "relevant_source",
+    "random_source",
+    "shuffled_relevance"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "input_hashes": {
+    "response_transfer_v1\\dataset.npz": "66c470ae563eed0e282e5d27c73b44acef0adfba3b4c3c931580103a5ead803f",
+    "response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "response_transfer_v1\\manifest.csv": "d641cb120d15646dccf4ae76da6c6c2fe4540564b83dcbdb3180f487329212be",
+    "source_relevance_v1\\selection.npz": "35a4881a42083ca1c634e0be7432e7de1d82f086355db59b5b49f35d5194f2bc",
+    "source_relevance_v1\\selection_protocol.json": "bd421c0f78d0be37cd635986bfa64fde32f1c7ee338fbb9dbcafffbce48cf179",
+    "source_relevance_v1\\selected_source_manifest.csv": "c2b291ba8fe103317292ca2217dd004ebef83a6597522f6968dfa3df815b8756",
+    "response_transfer_v1\\models\\pretrain_full_42.pt": "ecc7493b17bacda0da7077c31d66f65c1458df194e90622ff0284efa4d0a0784",
+    "response_transfer_v1\\models\\transfer_full_42.pt": "9897a5bb23b53dea984234fc6509828cfa3b56bf29bbe142b9db3fb9badefa9c",
+    "response_transfer_v1\\models\\pretrain_full_43.pt": "c95e50246c5d1f53d773b7c1cde455193bc9c7a819f21e72dda4f8b3170f6b50",
+    "response_transfer_v1\\models\\transfer_full_43.pt": "ef2d24d28bb8c800f9c7ac68c91c1654f90365b848533e43481bf835f08528f3",
+    "response_transfer_v1\\models\\pretrain_full_44.pt": "a00fb6bc5770bfc4c8db7e4983a545f0035f01bd5fee6a925e28c24c951c3ad6",
+    "response_transfer_v1\\models\\transfer_full_44.pt": "d868c1ccab33ae6709970ad0814454beec6a4596c2caf82260be0bb766a1e732",
+    "response_transfer_v1\\models\\pretrain_full_45.pt": "f684319b45e62fac518fcb00997fb284c8b3d8eced4ec43661b4baf9fa5bc038",
+    "response_transfer_v1\\models\\transfer_full_45.pt": "be1dcda8f7153f62cf3a00723c6691dbee6d03cbc8810748ac62661a06b852c3",
+    "response_transfer_v1\\models\\pretrain_full_46.pt": "bf13f1a47fe1ce5fde90a6634b13e0e7f33c27d457930f75b99de15b698e70e9",
+    "response_transfer_v1\\models\\transfer_full_46.pt": "064ad17d72b09561fb8f736bd958dd0757e006c4861552ca71ee39b5d456704a",
+    "source_relevance_v1\\selector_models\\fold_0.pt": "66f7aafc1f6b3db6ae533b010d270ee08576a052385325ffecb029c18539b41f",
+    "source_relevance_v1\\selector_models\\fold_1.pt": "a266af3a6283795e026d5078ca655e7f469a95747a0cad45b95d30eaf1be10a2",
+    "source_relevance_v1\\selector_models\\fold_2.pt": "db27c257cb0dbb8c64903360474359678ac46d7c4357eee75b9383c281d9b7f9"
+  },
+  "hypothesis": "A nonlinear operating-history relevance learner can preferentially transfer source responses supported by target training states",
+  "source_budget": "Relevant/random/shuffled1000windows with identical day quotas; original full-source5000 as strong reference",
+  "target_budget": "Same100training,1000validation,3000evaluation windows; original fixed normalization",
+  "fitting": "Identical GRU24+MLP, source60epochs/patience10/AdamW.001 batch128; target100epochs/patience15/AdamW.0005 batch16; epoch0 target eligible",
+  "primary": "Relevant vs random at same source amount and compute; compare original5000source baseline and within-day shuffled scores",
+  "limitations": [
+    "Input relevance is not conditional-response invariance",
+    "Full source has more source data and optimization steps per epoch",
+    "One fixed selection and permutation; optimizer seeds do not vary the selector",
+    "Explored one-pair replay; no new independent test",
+    "Selection1000 is a fixed source training budget, not a prediction mixture coefficient"
+  ]
+}

@@ -1,0 +1,6 @@
+model,registered_parameters,parameters_with_gradient
+self,8322,2786
+source_attention,8322,3282
+target_memory,8322,5474
+context_memory,8322,5538
+paired_memory,8322,7138

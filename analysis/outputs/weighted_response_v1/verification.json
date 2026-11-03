@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "response_checkpoints_replayed": 50,
+  "metrics_recomputed": 100,
+  "positive_full_source_weights": true,
+  "uniform_weight_optimizer_exactly_matches_original": true,
+  "input_hashes_unchanged": true
+}

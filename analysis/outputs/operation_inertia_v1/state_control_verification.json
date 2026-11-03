@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "new_neural_fits": 0,
+  "new_diagnostic_conditions": 3,
+  "deterministic_source_model_recomputations": 8,
+  "actual_diagnostic_fits": 11,
+  "prior_metrics_reproduced": 24,
+  "narrow_null_replaced_fraction": 0.6916,
+  "narrow_torque_caliper": 0.290479376912117,
+  "narrow_changed_operations_mean": 0.11878344416618347,
+  "protocol_hash_unchanged": true,
+  "caveat": "Conditional matching approximate; static/no-command controls are explanatory, not identified physical intervention"
+}

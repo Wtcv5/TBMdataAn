@@ -1,0 +1,23 @@
+{
+  "input_hashes": {
+    "g0_layout_probe\\TBM9_position_candidates.parquet": "a44183b1e4d9ea76e57e547c346346a48a1ae4fc688fb53200b7ec31375564a7",
+    "canonical\\TBM9-2023-6f-\u4f2f\u8212\u62c9\u5cad\u53f3\u7ebf.parquet": "269bfd8ede5f3b70837047540a8f1d982b37b3a6ca0601d37fb6e92843591167",
+    "canonical\\TBM9-2024-6f-\u4f2f\u8212\u62c9\u5cad\u53f3\u7ebf.parquet": "df272f24ce3583f3ad04a69df8c4c4f8bbbac03da80dccd1213fe551f01cc83c",
+    "paired_memory_v0\\config.json": "886166343270f13698d4668077b1293702d8978c8f601d942b401391c675cfa6",
+    "paired_memory_v0\\development_dataset.npz": "19736801da01bc9d5a7a7386de030570dfc2106aa80215ca590cc1bf3a30870b",
+    "mechanism_probes_v1\\query_manifest.csv": "808ea51e700a2e6ef84faada255fa422df77a7b36f3037ae5aced978298c7b96"
+  },
+  "history_seconds": 1800,
+  "max_segments": 18,
+  "max_points_per_segment": 114,
+  "all_observations_preserved": true,
+  "interpolation": false,
+  "state_carry_between_segments": false,
+  "split_counts": {
+    "train": 91,
+    "evaluation": 32,
+    "validation": 30
+  },
+  "policy": "Same original153 eligible queries. Finite nonnegative nonconflicting observations only. Split on invalid intervening record, file boundary, dt>60 or dt<=0. Zero-valued valid observations retained. Each segment encoded independently.",
+  "caveat": "Restores observation coverage, not independent sample count or label quality; no new test split"
+}

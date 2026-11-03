@@ -1,0 +1,58 @@
+{
+  "budgets": [
+    100,
+    500,
+    1000
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "variants": [
+    "target_only",
+    "full_finetune",
+    "head_only",
+    "source_no_update"
+  ],
+  "input_hashes": {
+    "response_budget_v1\\dataset.npz": "a11ce719543319b2f33ed61ef8df17a92ce533e74558ce63c7fd09642e483d6d",
+    "response_budget_v1\\training_manifest.csv": "d140531e9740355c47fbbf4284608eb25545b1e2a32ff965c03a9fc0296d18b2",
+    "response_budget_v1\\data_config.json": "9a4cc67d9655c60dc2f7404665da0bc235eb2a8c0455d3dd63c8593e56bf5865",
+    "response_transfer_v1\\data_config.json": "6e99a64ac567e37a51c8d4ac6f545d410cda3ea75a181a522dcc08dfe491c8fb",
+    "response_transfer_v1\\models\\pretrain_full_42.pt": "ecc7493b17bacda0da7077c31d66f65c1458df194e90622ff0284efa4d0a0784",
+    "response_transfer_v1\\models\\target_only_full_42.pt": "28f83aeee4fdec849fc307efecf9a6064f5e6dc4533cb4c893dc68b92694e87e",
+    "response_transfer_v1\\models\\transfer_full_42.pt": "9897a5bb23b53dea984234fc6509828cfa3b56bf29bbe142b9db3fb9badefa9c",
+    "response_transfer_v1\\models\\pretrain_full_43.pt": "c95e50246c5d1f53d773b7c1cde455193bc9c7a819f21e72dda4f8b3170f6b50",
+    "response_transfer_v1\\models\\target_only_full_43.pt": "10df8fbe71a857542f407c3594d7ff8279359624815f4aed7cd0dc430824f81f",
+    "response_transfer_v1\\models\\transfer_full_43.pt": "ef2d24d28bb8c800f9c7ac68c91c1654f90365b848533e43481bf835f08528f3",
+    "response_transfer_v1\\models\\pretrain_full_44.pt": "a00fb6bc5770bfc4c8db7e4983a545f0035f01bd5fee6a925e28c24c951c3ad6",
+    "response_transfer_v1\\models\\target_only_full_44.pt": "fb6d2ad4645a5d056287995fbd0dab069bbaabfdd47db6a1bdef9a71499edb7c",
+    "response_transfer_v1\\models\\transfer_full_44.pt": "d868c1ccab33ae6709970ad0814454beec6a4596c2caf82260be0bb766a1e732",
+    "response_transfer_v1\\models\\pretrain_full_45.pt": "f684319b45e62fac518fcb00997fb284c8b3d8eced4ec43661b4baf9fa5bc038",
+    "response_transfer_v1\\models\\target_only_full_45.pt": "0044baf5b8567fc21d7cada9fcde22ea83d54ba3a47667356b1b8624528b8b51",
+    "response_transfer_v1\\models\\transfer_full_45.pt": "be1dcda8f7153f62cf3a00723c6691dbee6d03cbc8810748ac62661a06b852c3",
+    "response_transfer_v1\\models\\pretrain_full_46.pt": "bf13f1a47fe1ce5fde90a6634b13e0e7f33c27d457930f75b99de15b698e70e9",
+    "response_transfer_v1\\models\\target_only_full_46.pt": "3b31e19fb6afdadc61e90c0eab246ad508a6f5674ff4468ea3da452127a07033",
+    "response_transfer_v1\\models\\transfer_full_46.pt": "064ad17d72b09561fb8f736bd958dd0757e006c4861552ca71ee39b5d456704a",
+    "response_adapter_v1\\models\\head_only_42.pt": "72d85ba1a874e9754789957f71f5d5fff0f880810d7e7eddab88d1e3d1e87c48",
+    "response_adapter_v1\\models\\head_only_43.pt": "b0e1fd3b2a2ac7544ea7cd1c8aa0934a251f7a5ef2ea8ebfd343035236b2af43",
+    "response_adapter_v1\\models\\head_only_44.pt": "2e8e4d0d646f51bf77bbbf6ad8d2a5c32142a3412f0232d71fb09321d08557bb",
+    "response_adapter_v1\\models\\head_only_45.pt": "73ca608c402f9740e15b6a03790d6af81ee4f07fb6c5b030063be6e60b090dc4",
+    "response_adapter_v1\\models\\head_only_46.pt": "a36891fb44c23b3d0043d8d9ddd46936e95b15a4ac3bd914aa0d9a5c16ff7dc8"
+  },
+  "architecture": "Identical7input GRU24 and MLP24/32/1,3209parameters; head-only trains833",
+  "training": "Original target adaptation procedure: AdamW .0005/.0001,batch16,clip1,max100epochs,patience15,initial epoch0 eligible",
+  "controls": "No changes to source weights,100sample scalers,heldout windows,loss,optimizer or task",
+  "question": "How does target sample budget change adaptation and transfer value?",
+  "temporal_analysis": "Report fixed calendar months separately; do not choose per-month models from future errors",
+  "deployment_selection": "For each budget, choose among methods/seeds only by target validation MAE; evaluate resulting chosen model without evaluation-based selection",
+  "caveats": [
+    "1000additional target validation labels for every budget",
+    "source_no_update still uses100label common scaling",
+    "Explored developmental data, not an untouched final evaluation",
+    "Nested samples span same57days and do not establish chronological cold-start learning"
+  ]
+}

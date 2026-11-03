@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "metrics_recomputed": 80,
+  "all_checkpoint_predictions_recomputed": true,
+  "target_only_source_isolation_checks": 10,
+  "self_attention_points_all_from_target_history": true,
+  "causal_wrong_source": true,
+  "matched_capacity": true,
+  "input_hashes_unchanged": true,
+  "current_twin_mainline_supported": false
+}

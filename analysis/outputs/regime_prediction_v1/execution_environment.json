@@ -1,0 +1,14 @@
+{
+  "python": "3.11.7 | packaged by Anaconda, Inc. | (main, Dec 15 2023, 18:05:47) [MSC v.1916 64 bit (AMD64)]",
+  "executable": "C:\\Users\\yuj\\anaconda3\\python.exe",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "torch": "2.15.0+cpu",
+  "numpy": "1.26.4",
+  "pandas": "2.1.4",
+  "threads": 2,
+  "source_hashes": {
+    "analysis\\regime_prediction.py": "6f3f6ab682ab4124650c800065ac936149766407f770e12ee6ff882e27fbe1ff",
+    "analysis\\verify_regime_prediction.py": "e811bb50f0c3ce28bdbec46d2b68d897cb6f7c704113252c685808aeafd9488f",
+    "analysis\\plot_regime_prediction.py": "a592b1b2bd36c58db616ace7d0b9e841c4d81b23678e10ab1072dd4ffac5a89c"
+  }
+}

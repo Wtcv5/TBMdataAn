@@ -1,0 +1,10 @@
+{
+  "source_neural_fits": 5,
+  "target_two_parameter_solves": 60,
+  "diagnostic_refits": 21,
+  "diagnostic_seed_chosen_by_validation": 43,
+  "source_parameters": 521,
+  "target_parameters": 2,
+  "elapsed_seconds": 58.56982470001094,
+  "input_hashes_unchanged": true
+}

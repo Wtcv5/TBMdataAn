@@ -1,0 +1,24 @@
+{
+  "status": "candidate_mechanism_evidence_frozen",
+  "candidate": "Torque-inertia-conditioned relative F/n direction information for short-term torque prediction; retain currentv and magnitude context, no claim v irrelevant",
+  "bidirectional_signed_and_F_n_positive": true,
+  "direction_specific_scope": "One twin pair, two transfer directions; not two independent projects",
+  "F_n_superadditive_coupling": "not_supported_in_fixed_factorial_probe",
+  "source_orientation_null": "All5forward and5reverse direction-randomization controls worse than aligned signed representation in validation/development",
+  "stop_effect": "Future-zero labels slightly worsen in forward signed diagnostic; main benefit comes from positive-torque labels, all original zero labels retained",
+  "temporal_scope": {
+    "development_months": 7,
+    "improved_months": 5,
+    "leave_day_out_gain_min": 1.6327746314382274
+  },
+  "algorithm_novelty_proven": false,
+  "physical_causality_proven": false,
+  "local5m_transfer_proven": false,
+  "new_neural_fits": 0,
+  "completed_diagnostic_fits_this_turn": 18,
+  "interrupted_then_repeated_fits": 1,
+  "new_conditions": 16,
+  "recomputed_prior_conditions": 2,
+  "next_stage": "A minimal transfer mechanism can now target this signed F/n response information; source/target inertia controls and response-direction randomization must remain. Do not add coupling or high-order temporal modules without evidence.",
+  "independent_final_test": false
+}

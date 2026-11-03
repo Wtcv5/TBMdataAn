@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "metrics_recomputed": 60,
+  "all_checkpoint_predictions_recomputed": true,
+  "readout_mask_checks": 20,
+  "reused_baseline_predictions_match": true,
+  "input_hashes_unchanged": true,
+  "same_queries_and_inputs": true,
+  "continue_history_readout_route": false
+}

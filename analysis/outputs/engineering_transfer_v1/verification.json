@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "old_queries_unchanged": 156,
+  "labels_reconstructed": 176,
+  "metrics_recomputed": 60,
+  "all_checkpoint_predictions_recomputed": true,
+  "split_purge_and_source_maturity_passed": true,
+  "subgroup_metrics_recomputed": true,
+  "validation_only_replay_seed": 43,
+  "truth_free_inference_example_matches": true,
+  "future_archive_rejected": true,
+  "input_hashes_unchanged": true
+}

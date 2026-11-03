@@ -1,0 +1,43 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "variants": [
+    "self_memory",
+    "correct_source_memory",
+    "source_no_memory",
+    "source_loads_memory",
+    "source_state_memory",
+    "wrong_source_recent_memory",
+    "wrong_source_random_memory"
+  ],
+  "split_counts": {
+    "train": 91,
+    "validation": 30,
+    "evaluation": 32
+  },
+  "excluded_no_causal_wrong_source": 3,
+  "source_hashes": {
+    "development_dataset.npz": "19736801da01bc9d5a7a7386de030570dfc2106aa80215ca590cc1bf3a30870b",
+    "query_manifest.csv": "a2122184455f3c0aa67ef4eb9aa9b92bf9c8fd37798ddaa54b711b57041e2a5a",
+    "config.json": "886166343270f13698d4668077b1293702d8978c8f601d942b401391c675cfa6"
+  },
+  "neural_capacity": "memory variants7140, no_memory7145 gradient-participating parameters",
+  "neural_training": "Same v0 optimizer, F/T loss, max150 epochs, validation early stopping20",
+  "ridge": "Diagnostic readout only, StandardScaler fit train; Ridge alpha10 fixed before fit",
+  "ranking": "Validation torque MAE only; evaluation is a previously inspected developmental set, all probes reported",
+  "controls": "Wrong source >=100m away and matured before query; recent and one fixed random donor policy",
+  "limitations": [
+    "Not final novel-algorithm validation",
+    "One pair, 5m candidate positions, correlated small samples",
+    "Same support labels in all memory variants; no_memory omits them",
+    "Source channel removal tests predictive information, not geological or control causality",
+    "Historical support source stays correct in wrong-current-source controls",
+    "Initial v0 scaler retained, including three removed training queries; no heldout statistics",
+    "Different capacities may differ in optimization; counts alone do not guarantee fairness"
+  ]
+}

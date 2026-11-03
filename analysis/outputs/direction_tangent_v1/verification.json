@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "checkpoints_checked": 35,
+  "neural_fits": 35,
+  "metrics_replayed": 70,
+  "projector_constraints_checked": 20,
+  "finite_difference_checks": 5,
+  "all3209parameters": true,
+  "nonlinear_preservation": "Measured in response_drift.csv, not asserted as mathematical invariance",
+  "input_and_protocol_hashes_unchanged": true
+}
