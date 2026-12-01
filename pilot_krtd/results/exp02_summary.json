@@ -1,0 +1,1967 @@
+{
+  "experiment": "exp02_load_lag_analysis",
+  "config": {
+    "max_gap_seconds": 60.0,
+    "resample_grid": "1min (mean within continuous block, no cross-gap interpolation)",
+    "min_segment_minutes": 60,
+    "min_excavation_ratio": 0.2,
+    "max_lag_min": 30,
+    "min_seg_valid_obs": 30,
+    "dependent_variable": "dT_p(t) = T_p(t) - T_p(t-1)",
+    "lag_convention": "u_j(t - tau) for tau in {0, 1, ..., 30} minutes",
+    "control_variables": [
+      "T_p(t-1)",
+      "内循环进水温度(t-1)",
+      "外水进水温度(t-1)"
+    ],
+    "method": "Frisch-Waugh-Lovell OLS residualization partial Pearson correlation",
+    "quarantined_files": [
+      "TBM10-2023-6f-伯舒拉岭左线/tbm_data (31).csv",
+      "TBM10-2023-6f-伯舒拉岭左线/tbm_data (32).csv"
+    ]
+  },
+  "segment_filter_stats": {
+    "total_continuous_blocks": 2799,
+    "blocks_ge_60min": 521,
+    "blocks_ge_60min_and_excav_ge_20pct": 233,
+    "qualified_active_segments": 233,
+    "qualified_2023": 113,
+    "qualified_2024": 120,
+    "total_1min_rows_qualified": 133958
+  },
+  "qualified_segment_duration_min": {
+    "count": 233,
+    "mean": 574.927,
+    "std": 440.774,
+    "min": 62.0,
+    "p25": 236.0,
+    "p50": 415.0,
+    "p75": 869.0,
+    "max": 2455.0,
+    "iqr": 633.0
+  },
+  "qualified_segment_excav_ratio": {
+    "count": 233,
+    "mean": 0.36,
+    "std": 0.132,
+    "min": 0.202,
+    "p25": 0.256,
+    "p50": 0.327,
+    "p75": 0.426,
+    "max": 0.919,
+    "iqr": 0.17
+  },
+  "components": {
+    "m1_motor": {
+      "target_col": "M1电机温度",
+      "label_cn": "M1 电机",
+      "load_proxies": {
+        "M1电机电流": {
+          "pooled_all": {
+            "peak_lag_min": 1,
+            "peak_r": 0.735,
+            "r_at_lag0": 0.6788,
+            "peak_std_beta": 0.9556,
+            "peak_p_value": 0.0,
+            "n_obs_at_peak": 133718
+          },
+          "pooled_2023": {
+            "peak_lag_min": 1,
+            "peak_r": 0.7595,
+            "r_at_lag0": 0.7019,
+            "n_obs_at_peak": 65352
+          },
+          "pooled_2024": {
+            "peak_lag_min": 1,
+            "peak_r": 0.7117,
+            "r_at_lag0": 0.6558,
+            "n_obs_at_peak": 68366
+          },
+          "cross_year_curve_corr": 0.9995,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 1,
+            "peak_r": 0.7621,
+            "r_at_lag0": 0.6793
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 231,
+            "seg_r_p50": 0.7621,
+            "frac_pos_segments": 1.0,
+            "frac_sig_pos_segments": 1.0
+          },
+          "per_seg_peak_lag_all": {
+            "count": 231,
+            "mean": 1.048,
+            "std": 0.233,
+            "min": 1.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "max": 3.0,
+            "iqr": 0.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 231,
+            "mean": 0.74,
+            "std": 0.101,
+            "min": 0.134,
+            "p25": 0.705,
+            "p50": 0.762,
+            "p75": 0.802,
+            "max": 0.92,
+            "iqr": 0.097
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 231,
+            "mean": 1.048,
+            "std": 0.233,
+            "min": 1.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "max": 3.0,
+            "iqr": 0.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 112,
+            "mean": 1.018,
+            "std": 0.133,
+            "min": 1.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "max": 2.0,
+            "iqr": 0.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 119,
+            "mean": 1.076,
+            "std": 0.296,
+            "min": 1.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "max": 3.0,
+            "iqr": 0.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 112,
+            "mean": 1.018,
+            "std": 0.133,
+            "min": 1.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "max": 2.0,
+            "iqr": 0.0
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 119,
+            "mean": 1.076,
+            "std": 0.296,
+            "min": 1.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "max": 3.0,
+            "iqr": 0.0
+          }
+        },
+        "M1电机扭矩": {
+          "pooled_all": {
+            "peak_lag_min": 0,
+            "peak_r": 0.6359,
+            "r_at_lag0": 0.6359,
+            "peak_std_beta": 0.7976,
+            "peak_p_value": 0.0,
+            "n_obs_at_peak": 133718
+          },
+          "pooled_2023": {
+            "peak_lag_min": 0,
+            "peak_r": 0.6817,
+            "r_at_lag0": 0.6817,
+            "n_obs_at_peak": 65352
+          },
+          "pooled_2024": {
+            "peak_lag_min": 0,
+            "peak_r": 0.5875,
+            "r_at_lag0": 0.5875,
+            "n_obs_at_peak": 68366
+          },
+          "cross_year_curve_corr": 0.9995,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 0,
+            "peak_r": 0.6509,
+            "r_at_lag0": 0.6509
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 231,
+            "seg_r_p50": 0.6509,
+            "frac_pos_segments": 1.0,
+            "frac_sig_pos_segments": 0.9827
+          },
+          "per_seg_peak_lag_all": {
+            "count": 231,
+            "mean": 0.766,
+            "std": 2.781,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "max": 30.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 231,
+            "mean": 0.627,
+            "std": 0.126,
+            "min": 0.188,
+            "p25": 0.561,
+            "p50": 0.654,
+            "p75": 0.711,
+            "max": 0.893,
+            "iqr": 0.15
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 230,
+            "mean": 0.77,
+            "std": 2.787,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "max": 30.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 112,
+            "mean": 0.393,
+            "std": 0.702,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "max": 4.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 119,
+            "mean": 1.118,
+            "std": 3.789,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "max": 30.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 112,
+            "mean": 0.393,
+            "std": 0.702,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "max": 4.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 118,
+            "mean": 1.127,
+            "std": 3.804,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "max": 30.0,
+            "iqr": 1.0
+          }
+        },
+        "刀盘扭矩": {
+          "pooled_all": {
+            "peak_lag_min": 0,
+            "peak_r": 0.6189,
+            "r_at_lag0": 0.6189,
+            "peak_std_beta": 0.7689,
+            "peak_p_value": 0.0,
+            "n_obs_at_peak": 133718
+          },
+          "pooled_2023": {
+            "peak_lag_min": 0,
+            "peak_r": 0.6556,
+            "r_at_lag0": 0.6556,
+            "n_obs_at_peak": 65352
+          },
+          "pooled_2024": {
+            "peak_lag_min": 0,
+            "peak_r": 0.5825,
+            "r_at_lag0": 0.5825,
+            "n_obs_at_peak": 68366
+          },
+          "cross_year_curve_corr": 0.9991,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 0,
+            "peak_r": 0.6449,
+            "r_at_lag0": 0.6449
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 232,
+            "seg_r_p50": 0.6449,
+            "frac_pos_segments": 1.0,
+            "frac_sig_pos_segments": 0.9828
+          },
+          "per_seg_peak_lag_all": {
+            "count": 232,
+            "mean": 0.724,
+            "std": 2.778,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "max": 30.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 232,
+            "mean": 0.623,
+            "std": 0.127,
+            "min": 0.206,
+            "p25": 0.558,
+            "p50": 0.652,
+            "p75": 0.708,
+            "max": 0.893,
+            "iqr": 0.151
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 231,
+            "mean": 0.727,
+            "std": 2.783,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "max": 30.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 0.336,
+            "std": 0.676,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "max": 4.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 119,
+            "mean": 1.092,
+            "std": 3.793,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "max": 30.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 113,
+            "mean": 0.336,
+            "std": 0.676,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "max": 4.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 118,
+            "mean": 1.102,
+            "std": 3.808,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 1.0,
+            "max": 30.0,
+            "iqr": 1.0
+          }
+        },
+        "刀盘实际转速": {
+          "pooled_all": {
+            "peak_lag_min": 1,
+            "peak_r": 0.2334,
+            "r_at_lag0": 0.1756,
+            "peak_std_beta": 0.2426,
+            "peak_p_value": 0.0,
+            "n_obs_at_peak": 133718
+          },
+          "pooled_2023": {
+            "peak_lag_min": 1,
+            "peak_r": 0.2153,
+            "r_at_lag0": 0.1565,
+            "n_obs_at_peak": 65352
+          },
+          "pooled_2024": {
+            "peak_lag_min": 1,
+            "peak_r": 0.2554,
+            "r_at_lag0": 0.1984,
+            "n_obs_at_peak": 68366
+          },
+          "cross_year_curve_corr": 0.9889,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 1,
+            "peak_r": 0.2621,
+            "r_at_lag0": 0.1929
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 232,
+            "seg_r_p50": 0.2621,
+            "frac_pos_segments": 1.0,
+            "frac_sig_pos_segments": 0.9095
+          },
+          "per_seg_peak_lag_all": {
+            "count": 232,
+            "mean": 2.112,
+            "std": 4.792,
+            "min": 0.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "max": 29.0,
+            "iqr": 0.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 232,
+            "mean": 0.313,
+            "std": 0.166,
+            "min": 0.028,
+            "p25": 0.209,
+            "p50": 0.272,
+            "p75": 0.367,
+            "max": 0.897,
+            "iqr": 0.158
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 220,
+            "mean": 2.036,
+            "std": 4.706,
+            "min": 0.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "max": 29.0,
+            "iqr": 0.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 2.717,
+            "std": 6.234,
+            "min": 0.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "max": 29.0,
+            "iqr": 0.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 119,
+            "mean": 1.538,
+            "std": 2.718,
+            "min": 0.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "max": 23.0,
+            "iqr": 0.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 105,
+            "mean": 2.571,
+            "std": 6.141,
+            "min": 0.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "max": 29.0,
+            "iqr": 0.0
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 115,
+            "mean": 1.548,
+            "std": 2.763,
+            "min": 0.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "max": 23.0,
+            "iqr": 0.0
+          }
+        }
+      }
+    },
+    "m3_reducer": {
+      "target_col": "M3减速机温度",
+      "label_cn": "M3 减速机",
+      "load_proxies": {
+        "M3电机电流": {
+          "pooled_all": {
+            "peak_lag_min": 18,
+            "peak_r": 0.1449,
+            "r_at_lag0": 0.1001,
+            "peak_std_beta": 0.1447,
+            "peak_p_value": 0.0,
+            "n_obs_at_peak": 129764
+          },
+          "pooled_2023": {
+            "peak_lag_min": 16,
+            "peak_r": 0.1394,
+            "r_at_lag0": 0.0951,
+            "n_obs_at_peak": 63664
+          },
+          "pooled_2024": {
+            "peak_lag_min": 30,
+            "peak_r": 0.2075,
+            "r_at_lag0": 0.137,
+            "n_obs_at_peak": 64886
+          },
+          "cross_year_curve_corr": 0.6954,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 20,
+            "peak_r": 0.1928,
+            "r_at_lag0": 0.0968
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 226,
+            "seg_r_p50": 0.184,
+            "frac_pos_segments": 0.854,
+            "frac_sig_pos_segments": 0.6858
+          },
+          "per_seg_peak_lag_all": {
+            "count": 226,
+            "mean": 17.491,
+            "std": 9.497,
+            "min": 0.0,
+            "p25": 9.25,
+            "p50": 18.0,
+            "p75": 26.0,
+            "max": 30.0,
+            "iqr": 16.75
+          },
+          "per_seg_peak_r_all": {
+            "count": 226,
+            "mean": 0.297,
+            "std": 0.172,
+            "min": -0.103,
+            "p25": 0.167,
+            "p50": 0.28,
+            "p75": 0.404,
+            "max": 0.852,
+            "iqr": 0.237
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 202,
+            "mean": 17.96,
+            "std": 9.292,
+            "min": 0.0,
+            "p25": 10.0,
+            "p50": 19.0,
+            "p75": 26.0,
+            "max": 30.0,
+            "iqr": 16.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 17.407,
+            "std": 9.318,
+            "min": 0.0,
+            "p25": 10.0,
+            "p50": 19.0,
+            "p75": 25.0,
+            "max": 30.0,
+            "iqr": 15.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 113,
+            "mean": 17.575,
+            "std": 9.713,
+            "min": 0.0,
+            "p25": 8.0,
+            "p50": 18.0,
+            "p75": 26.0,
+            "max": 30.0,
+            "iqr": 18.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 103,
+            "mean": 17.825,
+            "std": 9.03,
+            "min": 0.0,
+            "p25": 10.5,
+            "p50": 19.0,
+            "p75": 25.0,
+            "max": 30.0,
+            "iqr": 14.5
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 99,
+            "mean": 18.101,
+            "std": 9.601,
+            "min": 0.0,
+            "p25": 9.5,
+            "p50": 19.0,
+            "p75": 27.0,
+            "max": 30.0,
+            "iqr": 17.5
+          }
+        },
+        "M3电机扭矩": {
+          "pooled_all": {
+            "peak_lag_min": 18,
+            "peak_r": 0.1475,
+            "r_at_lag0": 0.0905,
+            "peak_std_beta": 0.1473,
+            "peak_p_value": 0.0,
+            "n_obs_at_peak": 129764
+          },
+          "pooled_2023": {
+            "peak_lag_min": 18,
+            "peak_r": 0.1457,
+            "r_at_lag0": 0.0853,
+            "n_obs_at_peak": 63438
+          },
+          "pooled_2024": {
+            "peak_lag_min": 30,
+            "peak_r": 0.2019,
+            "r_at_lag0": 0.1279,
+            "n_obs_at_peak": 64886
+          },
+          "cross_year_curve_corr": 0.839,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 18,
+            "peak_r": 0.1953,
+            "r_at_lag0": 0.0929
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 226,
+            "seg_r_p50": 0.1953,
+            "frac_pos_segments": 0.854,
+            "frac_sig_pos_segments": 0.7124
+          },
+          "per_seg_peak_lag_all": {
+            "count": 226,
+            "mean": 17.699,
+            "std": 9.53,
+            "min": 0.0,
+            "p25": 10.0,
+            "p50": 18.0,
+            "p75": 26.0,
+            "max": 30.0,
+            "iqr": 16.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 226,
+            "mean": 0.31,
+            "std": 0.182,
+            "min": -0.074,
+            "p25": 0.174,
+            "p50": 0.286,
+            "p75": 0.439,
+            "max": 0.902,
+            "iqr": 0.264
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 207,
+            "mean": 18.425,
+            "std": 8.98,
+            "min": 0.0,
+            "p25": 12.0,
+            "p50": 18.0,
+            "p75": 26.5,
+            "max": 30.0,
+            "iqr": 14.5
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 18.876,
+            "std": 8.949,
+            "min": 0.0,
+            "p25": 13.0,
+            "p50": 19.0,
+            "p75": 27.0,
+            "max": 30.0,
+            "iqr": 14.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 113,
+            "mean": 16.522,
+            "std": 9.978,
+            "min": 0.0,
+            "p25": 9.0,
+            "p50": 16.0,
+            "p75": 26.0,
+            "max": 30.0,
+            "iqr": 17.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 104,
+            "mean": 19.346,
+            "std": 8.511,
+            "min": 0.0,
+            "p25": 13.0,
+            "p50": 20.0,
+            "p75": 27.0,
+            "max": 30.0,
+            "iqr": 14.0
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 103,
+            "mean": 17.495,
+            "std": 9.38,
+            "min": 0.0,
+            "p25": 10.0,
+            "p50": 18.0,
+            "p75": 26.0,
+            "max": 30.0,
+            "iqr": 16.0
+          }
+        },
+        "刀盘扭矩": {
+          "pooled_all": {
+            "peak_lag_min": 18,
+            "peak_r": 0.1414,
+            "r_at_lag0": 0.0846,
+            "peak_std_beta": 0.1407,
+            "peak_p_value": 0.0,
+            "n_obs_at_peak": 129764
+          },
+          "pooled_2023": {
+            "peak_lag_min": 18,
+            "peak_r": 0.1463,
+            "r_at_lag0": 0.0856,
+            "n_obs_at_peak": 63438
+          },
+          "pooled_2024": {
+            "peak_lag_min": 30,
+            "peak_r": 0.1904,
+            "r_at_lag0": 0.112,
+            "n_obs_at_peak": 64886
+          },
+          "cross_year_curve_corr": 0.8105,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 18,
+            "peak_r": 0.192,
+            "r_at_lag0": 0.0912
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 232,
+            "seg_r_p50": 0.192,
+            "frac_pos_segments": 0.8664,
+            "frac_sig_pos_segments": 0.7241
+          },
+          "per_seg_peak_lag_all": {
+            "count": 232,
+            "mean": 17.685,
+            "std": 9.652,
+            "min": 0.0,
+            "p25": 10.0,
+            "p50": 18.0,
+            "p75": 26.0,
+            "max": 30.0,
+            "iqr": 16.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 232,
+            "mean": 0.31,
+            "std": 0.178,
+            "min": -0.037,
+            "p25": 0.176,
+            "p50": 0.284,
+            "p75": 0.426,
+            "max": 0.902,
+            "iqr": 0.25
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 215,
+            "mean": 18.284,
+            "std": 9.187,
+            "min": 0.0,
+            "p25": 11.0,
+            "p50": 18.0,
+            "p75": 27.0,
+            "max": 30.0,
+            "iqr": 16.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 18.885,
+            "std": 8.963,
+            "min": 0.0,
+            "p25": 13.0,
+            "p50": 20.0,
+            "p75": 27.0,
+            "max": 30.0,
+            "iqr": 14.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 119,
+            "mean": 16.546,
+            "std": 10.17,
+            "min": 0.0,
+            "p25": 8.0,
+            "p50": 17.0,
+            "p75": 26.0,
+            "max": 30.0,
+            "iqr": 18.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 104,
+            "mean": 19.356,
+            "std": 8.526,
+            "min": 0.0,
+            "p25": 13.0,
+            "p50": 20.5,
+            "p75": 27.0,
+            "max": 30.0,
+            "iqr": 14.0
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 111,
+            "mean": 17.279,
+            "std": 9.696,
+            "min": 0.0,
+            "p25": 9.0,
+            "p50": 18.0,
+            "p75": 26.5,
+            "max": 30.0,
+            "iqr": 17.5
+          }
+        },
+        "刀盘实际转速": {
+          "pooled_all": {
+            "peak_lag_min": 3,
+            "peak_r": 0.064,
+            "r_at_lag0": 0.0624,
+            "peak_std_beta": 0.0614,
+            "peak_p_value": 4.808e-121,
+            "n_obs_at_peak": 133259
+          },
+          "pooled_2023": {
+            "peak_lag_min": 1,
+            "peak_r": 0.0621,
+            "r_at_lag0": 0.062,
+            "n_obs_at_peak": 65359
+          },
+          "pooled_2024": {
+            "peak_lag_min": 24,
+            "peak_r": 0.1003,
+            "r_at_lag0": 0.0778,
+            "n_obs_at_peak": 65606
+          },
+          "cross_year_curve_corr": -0.654,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 20,
+            "peak_r": 0.0887,
+            "r_at_lag0": 0.0679
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 232,
+            "seg_r_p50": 0.0713,
+            "frac_pos_segments": 0.7672,
+            "frac_sig_pos_segments": 0.4138
+          },
+          "per_seg_peak_lag_all": {
+            "count": 232,
+            "mean": 14.582,
+            "std": 9.971,
+            "min": 0.0,
+            "p25": 5.0,
+            "p50": 14.5,
+            "p75": 23.0,
+            "max": 30.0,
+            "iqr": 18.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 232,
+            "mean": 0.195,
+            "std": 0.149,
+            "min": -0.043,
+            "p25": 0.101,
+            "p50": 0.158,
+            "p75": 0.245,
+            "max": 0.885,
+            "iqr": 0.144
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 180,
+            "mean": 14.744,
+            "std": 9.889,
+            "min": 0.0,
+            "p25": 5.0,
+            "p50": 15.0,
+            "p75": 23.0,
+            "max": 30.0,
+            "iqr": 18.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 13.345,
+            "std": 10.136,
+            "min": 0.0,
+            "p25": 4.0,
+            "p50": 12.0,
+            "p75": 23.0,
+            "max": 30.0,
+            "iqr": 19.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 119,
+            "mean": 15.756,
+            "std": 9.708,
+            "min": 0.0,
+            "p25": 8.0,
+            "p50": 17.0,
+            "p75": 24.0,
+            "max": 30.0,
+            "iqr": 16.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 79,
+            "mean": 13.329,
+            "std": 10.199,
+            "min": 0.0,
+            "p25": 3.5,
+            "p50": 12.0,
+            "p75": 23.0,
+            "max": 30.0,
+            "iqr": 19.5
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 101,
+            "mean": 15.851,
+            "std": 9.544,
+            "min": 0.0,
+            "p25": 8.0,
+            "p50": 16.0,
+            "p75": 24.0,
+            "max": 30.0,
+            "iqr": 16.0
+          }
+        }
+      }
+    },
+    "gear_oil_tank": {
+      "target_col": "齿轮油箱温度",
+      "label_cn": "齿轮油箱",
+      "load_proxies": {
+        "刀盘扭矩": {
+          "pooled_all": {
+            "peak_lag_min": 5,
+            "peak_r": 0.1433,
+            "r_at_lag0": 0.114,
+            "peak_std_beta": 0.1516,
+            "peak_p_value": 0.0,
+            "n_obs_at_peak": 132383
+          },
+          "pooled_2023": {
+            "peak_lag_min": 5,
+            "peak_r": 0.2307,
+            "r_at_lag0": 0.202,
+            "n_obs_at_peak": 64907
+          },
+          "pooled_2024": {
+            "peak_lag_min": 8,
+            "peak_r": 0.0891,
+            "r_at_lag0": 0.0514,
+            "n_obs_at_peak": 67119
+          },
+          "cross_year_curve_corr": 0.8219,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 8,
+            "peak_r": 0.2004,
+            "r_at_lag0": 0.1342
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 232,
+            "seg_r_p50": 0.1979,
+            "frac_pos_segments": 0.8664,
+            "frac_sig_pos_segments": 0.6897
+          },
+          "per_seg_peak_lag_all": {
+            "count": 232,
+            "mean": 10.668,
+            "std": 8.394,
+            "min": 0.0,
+            "p25": 5.0,
+            "p50": 8.0,
+            "p75": 12.0,
+            "max": 30.0,
+            "iqr": 7.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 232,
+            "mean": 0.259,
+            "std": 0.148,
+            "min": -0.141,
+            "p25": 0.161,
+            "p50": 0.259,
+            "p75": 0.358,
+            "max": 0.725,
+            "iqr": 0.197
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 199,
+            "mean": 9.472,
+            "std": 7.434,
+            "min": 0.0,
+            "p25": 5.0,
+            "p50": 8.0,
+            "p75": 10.0,
+            "max": 30.0,
+            "iqr": 5.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 7.133,
+            "std": 5.035,
+            "min": 0.0,
+            "p25": 4.0,
+            "p50": 7.0,
+            "p75": 9.0,
+            "max": 30.0,
+            "iqr": 5.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 119,
+            "mean": 14.025,
+            "std": 9.515,
+            "min": 1.0,
+            "p25": 7.0,
+            "p50": 10.0,
+            "p75": 24.0,
+            "max": 30.0,
+            "iqr": 17.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 111,
+            "mean": 6.91,
+            "std": 4.58,
+            "min": 0.0,
+            "p25": 4.0,
+            "p50": 6.0,
+            "p75": 8.0,
+            "max": 30.0,
+            "iqr": 4.0
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 88,
+            "mean": 12.705,
+            "std": 8.961,
+            "min": 2.0,
+            "p25": 6.0,
+            "p50": 9.0,
+            "p75": 19.25,
+            "max": 30.0,
+            "iqr": 13.25
+          }
+        },
+        "刀盘实际转速": {
+          "pooled_all": {
+            "peak_lag_min": 8,
+            "peak_r": 0.044,
+            "r_at_lag0": 0.0358,
+            "peak_std_beta": 0.0444,
+            "peak_p_value": 2.31e-57,
+            "n_obs_at_peak": 131687
+          },
+          "pooled_2023": {
+            "peak_lag_min": 0,
+            "peak_r": 0.0544,
+            "r_at_lag0": 0.0544,
+            "n_obs_at_peak": 65359
+          },
+          "pooled_2024": {
+            "peak_lag_min": 10,
+            "peak_r": 0.0395,
+            "r_at_lag0": 0.0225,
+            "n_obs_at_peak": 66881
+          },
+          "cross_year_curve_corr": 0.4491,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 8,
+            "peak_r": 0.0637,
+            "r_at_lag0": 0.0344
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 232,
+            "seg_r_p50": 0.0637,
+            "frac_pos_segments": 0.7974,
+            "frac_sig_pos_segments": 0.3664
+          },
+          "per_seg_peak_lag_all": {
+            "count": 232,
+            "mean": 11.418,
+            "std": 8.695,
+            "min": 0.0,
+            "p25": 6.0,
+            "p50": 9.0,
+            "p75": 16.0,
+            "max": 30.0,
+            "iqr": 10.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 232,
+            "mean": 0.16,
+            "std": 0.11,
+            "min": -0.111,
+            "p25": 0.085,
+            "p50": 0.136,
+            "p75": 0.205,
+            "max": 0.646,
+            "iqr": 0.12
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 171,
+            "mean": 10.731,
+            "std": 8.399,
+            "min": 0.0,
+            "p25": 5.0,
+            "p50": 8.0,
+            "p75": 14.0,
+            "max": 30.0,
+            "iqr": 9.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 9.416,
+            "std": 7.884,
+            "min": 0.0,
+            "p25": 4.0,
+            "p50": 8.0,
+            "p75": 12.0,
+            "max": 30.0,
+            "iqr": 8.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 119,
+            "mean": 13.319,
+            "std": 9.028,
+            "min": 0.0,
+            "p25": 7.0,
+            "p50": 11.0,
+            "p75": 21.5,
+            "max": 30.0,
+            "iqr": 14.5
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 91,
+            "mean": 9.11,
+            "std": 7.241,
+            "min": 0.0,
+            "p25": 5.0,
+            "p50": 8.0,
+            "p75": 11.5,
+            "max": 30.0,
+            "iqr": 6.5
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 80,
+            "mean": 12.575,
+            "std": 9.251,
+            "min": 0.0,
+            "p25": 6.0,
+            "p50": 9.0,
+            "p75": 21.0,
+            "max": 30.0,
+            "iqr": 15.0
+          }
+        },
+        "推力": {
+          "pooled_all": {
+            "peak_lag_min": 6,
+            "peak_r": 0.1372,
+            "r_at_lag0": 0.104,
+            "peak_std_beta": 0.144,
+            "peak_p_value": 0.0,
+            "n_obs_at_peak": 132151
+          },
+          "pooled_2023": {
+            "peak_lag_min": 5,
+            "peak_r": 0.2378,
+            "r_at_lag0": 0.2045,
+            "n_obs_at_peak": 64907
+          },
+          "pooled_2024": {
+            "peak_lag_min": 8,
+            "peak_r": 0.0838,
+            "r_at_lag0": 0.0442,
+            "n_obs_at_peak": 67119
+          },
+          "cross_year_curve_corr": 0.7356,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 7,
+            "peak_r": 0.2077,
+            "r_at_lag0": 0.1304
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 231,
+            "seg_r_p50": 0.2008,
+            "frac_pos_segments": 0.8788,
+            "frac_sig_pos_segments": 0.697
+          },
+          "per_seg_peak_lag_all": {
+            "count": 231,
+            "mean": 10.455,
+            "std": 8.212,
+            "min": 0.0,
+            "p25": 5.0,
+            "p50": 8.0,
+            "p75": 12.0,
+            "max": 30.0,
+            "iqr": 7.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 231,
+            "mean": 0.263,
+            "std": 0.148,
+            "min": -0.097,
+            "p25": 0.147,
+            "p50": 0.264,
+            "p75": 0.359,
+            "max": 0.731,
+            "iqr": 0.211
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 196,
+            "mean": 9.25,
+            "std": 7.281,
+            "min": 0.0,
+            "p25": 5.0,
+            "p50": 7.0,
+            "p75": 10.0,
+            "max": 30.0,
+            "iqr": 5.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 7.434,
+            "std": 5.477,
+            "min": 0.0,
+            "p25": 4.0,
+            "p50": 7.0,
+            "p75": 9.0,
+            "max": 30.0,
+            "iqr": 5.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 118,
+            "mean": 13.347,
+            "std": 9.306,
+            "min": 0.0,
+            "p25": 6.0,
+            "p50": 10.0,
+            "p75": 23.0,
+            "max": 30.0,
+            "iqr": 17.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 111,
+            "mean": 7.216,
+            "std": 5.084,
+            "min": 0.0,
+            "p25": 4.0,
+            "p50": 7.0,
+            "p75": 9.0,
+            "max": 30.0,
+            "iqr": 5.0
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 85,
+            "mean": 11.906,
+            "std": 8.753,
+            "min": 0.0,
+            "p25": 6.0,
+            "p50": 8.0,
+            "p75": 18.0,
+            "max": 30.0,
+            "iqr": 12.0
+          }
+        },
+        "推进速度": {
+          "pooled_all": {
+            "peak_lag_min": 0,
+            "peak_r": 0.0208,
+            "r_at_lag0": 0.0208,
+            "peak_std_beta": 0.0207,
+            "peak_p_value": 2.685e-14,
+            "n_obs_at_peak": 133311
+          },
+          "pooled_2023": {
+            "peak_lag_min": 0,
+            "peak_r": 0.0328,
+            "r_at_lag0": 0.0328,
+            "n_obs_at_peak": 65359
+          },
+          "pooled_2024": {
+            "peak_lag_min": 8,
+            "peak_r": 0.0755,
+            "r_at_lag0": 0.0354,
+            "n_obs_at_peak": 67119
+          },
+          "cross_year_curve_corr": 0.5553,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 4,
+            "peak_r": 0.1887,
+            "r_at_lag0": 0.1264
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 230,
+            "seg_r_p50": 0.1264,
+            "frac_pos_segments": 0.7739,
+            "frac_sig_pos_segments": 0.5304
+          },
+          "per_seg_peak_lag_all": {
+            "count": 230,
+            "mean": 10.822,
+            "std": 8.92,
+            "min": 0.0,
+            "p25": 5.0,
+            "p50": 8.0,
+            "p75": 13.0,
+            "max": 30.0,
+            "iqr": 8.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 230,
+            "mean": 0.25,
+            "std": 0.144,
+            "min": -0.132,
+            "p25": 0.141,
+            "p50": 0.239,
+            "p75": 0.344,
+            "max": 0.719,
+            "iqr": 0.204
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 196,
+            "mean": 9.485,
+            "std": 8.037,
+            "min": 0.0,
+            "p25": 4.0,
+            "p50": 7.0,
+            "p75": 11.0,
+            "max": 30.0,
+            "iqr": 7.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 7.239,
+            "std": 6.311,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 6.0,
+            "p75": 9.0,
+            "max": 30.0,
+            "iqr": 6.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 117,
+            "mean": 14.282,
+            "std": 9.697,
+            "min": 0.0,
+            "p25": 6.0,
+            "p50": 11.0,
+            "p75": 24.0,
+            "max": 30.0,
+            "iqr": 18.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 111,
+            "mean": 7.063,
+            "std": 6.134,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 6.0,
+            "p75": 9.0,
+            "max": 30.0,
+            "iqr": 6.0
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 85,
+            "mean": 12.647,
+            "std": 9.1,
+            "min": 0.0,
+            "p25": 6.0,
+            "p50": 9.0,
+            "p75": 20.0,
+            "max": 30.0,
+            "iqr": 14.0
+          }
+        }
+      }
+    },
+    "hydraulic_oil_tank": {
+      "target_col": "液压油箱温度",
+      "label_cn": "液压油箱",
+      "load_proxies": {
+        "推进泵压力": {
+          "pooled_all": {
+            "peak_lag_min": 0,
+            "peak_r": 0.1552,
+            "r_at_lag0": 0.1552,
+            "peak_std_beta": 0.1602,
+            "peak_p_value": 0.0,
+            "n_obs_at_peak": 133725
+          },
+          "pooled_2023": {
+            "peak_lag_min": 0,
+            "peak_r": 0.168,
+            "r_at_lag0": 0.168,
+            "n_obs_at_peak": 65359
+          },
+          "pooled_2024": {
+            "peak_lag_min": 0,
+            "peak_r": 0.1849,
+            "r_at_lag0": 0.1849,
+            "n_obs_at_peak": 68366
+          },
+          "cross_year_curve_corr": 0.9961,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 0,
+            "peak_r": 0.2683,
+            "r_at_lag0": 0.2683
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 233,
+            "seg_r_p50": 0.2683,
+            "frac_pos_segments": 0.9742,
+            "frac_sig_pos_segments": 0.8798
+          },
+          "per_seg_peak_lag_all": {
+            "count": 233,
+            "mean": 2.751,
+            "std": 4.747,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 4.0,
+            "max": 30.0,
+            "iqr": 4.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 233,
+            "mean": 0.308,
+            "std": 0.147,
+            "min": -0.024,
+            "p25": 0.214,
+            "p50": 0.297,
+            "p75": 0.371,
+            "max": 0.758,
+            "iqr": 0.158
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 221,
+            "mean": 2.805,
+            "std": 4.854,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 4.0,
+            "max": 30.0,
+            "iqr": 4.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 2.389,
+            "std": 4.771,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 3.0,
+            "max": 30.0,
+            "iqr": 3.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 120,
+            "mean": 3.092,
+            "std": 4.719,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 2.0,
+            "p75": 4.0,
+            "max": 30.0,
+            "iqr": 4.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 107,
+            "mean": 2.393,
+            "std": 4.885,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 3.5,
+            "max": 30.0,
+            "iqr": 3.5
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 114,
+            "mean": 3.193,
+            "std": 4.813,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 2.0,
+            "p75": 4.0,
+            "max": 30.0,
+            "iqr": 4.0
+          }
+        },
+        "撑靴泵压力": {
+          "pooled_all": {
+            "peak_lag_min": 3,
+            "peak_r": 0.0646,
+            "r_at_lag0": 0.0117,
+            "peak_std_beta": 0.0638,
+            "peak_p_value": 3.889e-123,
+            "n_obs_at_peak": 133259
+          },
+          "pooled_2023": {
+            "peak_lag_min": 3,
+            "peak_r": 0.0993,
+            "r_at_lag0": 0.0294,
+            "n_obs_at_peak": 65133
+          },
+          "pooled_2024": {
+            "peak_lag_min": 3,
+            "peak_r": 0.0282,
+            "r_at_lag0": -0.0104,
+            "n_obs_at_peak": 68126
+          },
+          "cross_year_curve_corr": 0.8096,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 3,
+            "peak_r": 0.1035,
+            "r_at_lag0": 0.0228
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 233,
+            "seg_r_p50": 0.1035,
+            "frac_pos_segments": 0.8498,
+            "frac_sig_pos_segments": 0.4979
+          },
+          "per_seg_peak_lag_all": {
+            "count": 233,
+            "mean": 8.064,
+            "std": 8.671,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 4.0,
+            "p75": 13.0,
+            "max": 30.0,
+            "iqr": 10.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 233,
+            "mean": 0.169,
+            "std": 0.088,
+            "min": -0.018,
+            "p25": 0.107,
+            "p50": 0.154,
+            "p75": 0.215,
+            "max": 0.522,
+            "iqr": 0.108
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 183,
+            "mean": 7.437,
+            "std": 8.276,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 7.0,
+            "max": 30.0,
+            "iqr": 4.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 7.938,
+            "std": 8.866,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 7.0,
+            "max": 30.0,
+            "iqr": 4.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 120,
+            "mean": 8.183,
+            "std": 8.518,
+            "min": 0.0,
+            "p25": 2.0,
+            "p50": 4.0,
+            "p75": 14.0,
+            "max": 30.0,
+            "iqr": 12.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 87,
+            "mean": 6.839,
+            "std": 8.055,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 4.5,
+            "max": 30.0,
+            "iqr": 1.5
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 96,
+            "mean": 7.979,
+            "std": 8.477,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 4.0,
+            "p75": 13.25,
+            "max": 30.0,
+            "iqr": 10.25
+          }
+        },
+        "辅助系统压力": {
+          "pooled_all": {
+            "peak_lag_min": 3,
+            "peak_r": 0.0897,
+            "r_at_lag0": 0.0282,
+            "peak_std_beta": 0.101,
+            "peak_p_value": 4.092e-236,
+            "n_obs_at_peak": 133259
+          },
+          "pooled_2023": {
+            "peak_lag_min": 3,
+            "peak_r": 0.0967,
+            "r_at_lag0": 0.0216,
+            "n_obs_at_peak": 65133
+          },
+          "pooled_2024": {
+            "peak_lag_min": 3,
+            "peak_r": 0.0408,
+            "r_at_lag0": -0.0135,
+            "n_obs_at_peak": 68126
+          },
+          "cross_year_curve_corr": 0.7366,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 3,
+            "peak_r": 0.2429,
+            "r_at_lag0": -0.0062
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 233,
+            "seg_r_p50": 0.2429,
+            "frac_pos_segments": 0.9185,
+            "frac_sig_pos_segments": 0.7768
+          },
+          "per_seg_peak_lag_all": {
+            "count": 233,
+            "mean": 5.717,
+            "std": 6.694,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "max": 30.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 233,
+            "mean": 0.31,
+            "std": 0.169,
+            "min": -0.035,
+            "p25": 0.181,
+            "p50": 0.302,
+            "p75": 0.432,
+            "max": 0.723,
+            "iqr": 0.252
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 207,
+            "mean": 4.87,
+            "std": 5.524,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "max": 30.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 4.965,
+            "std": 5.738,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "max": 30.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 120,
+            "mean": 6.425,
+            "std": 7.439,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "max": 30.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 106,
+            "mean": 4.302,
+            "std": 4.598,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "max": 30.0,
+            "iqr": 1.0
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 101,
+            "mean": 5.465,
+            "std": 6.321,
+            "min": 0.0,
+            "p25": 3.0,
+            "p50": 3.0,
+            "p75": 4.0,
+            "max": 30.0,
+            "iqr": 1.0
+          }
+        },
+        "钢拱架泵压力": {
+          "pooled_all": {
+            "peak_lag_min": 7,
+            "peak_r": 0.0471,
+            "r_at_lag0": 0.0255,
+            "peak_std_beta": 0.0465,
+            "peak_p_value": 6.133e-66,
+            "n_obs_at_peak": 132327
+          },
+          "pooled_2023": {
+            "peak_lag_min": 7,
+            "peak_r": 0.0671,
+            "r_at_lag0": 0.0402,
+            "n_obs_at_peak": 64681
+          },
+          "pooled_2024": {
+            "peak_lag_min": 6,
+            "peak_r": 0.0344,
+            "r_at_lag0": 0.0171,
+            "n_obs_at_peak": 67766
+          },
+          "cross_year_curve_corr": 0.4861,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 4,
+            "peak_r": 0.0423,
+            "r_at_lag0": -0.0267
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 233,
+            "seg_r_p50": 0.0238,
+            "frac_pos_segments": 0.6567,
+            "frac_sig_pos_segments": 0.2103
+          },
+          "per_seg_peak_lag_all": {
+            "count": 233,
+            "mean": 12.657,
+            "std": 9.735,
+            "min": 0.0,
+            "p25": 4.0,
+            "p50": 10.0,
+            "p75": 22.0,
+            "max": 30.0,
+            "iqr": 18.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 233,
+            "mean": 0.165,
+            "std": 0.144,
+            "min": -0.093,
+            "p25": 0.075,
+            "p50": 0.13,
+            "p75": 0.219,
+            "max": 0.763,
+            "iqr": 0.144
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 154,
+            "mean": 11.825,
+            "std": 9.404,
+            "min": 0.0,
+            "p25": 4.0,
+            "p50": 9.0,
+            "p75": 20.75,
+            "max": 30.0,
+            "iqr": 16.75
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 13.973,
+            "std": 9.823,
+            "min": 0.0,
+            "p25": 4.0,
+            "p50": 14.0,
+            "p75": 23.0,
+            "max": 30.0,
+            "iqr": 19.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 120,
+            "mean": 11.417,
+            "std": 9.526,
+            "min": 0.0,
+            "p25": 4.0,
+            "p50": 8.0,
+            "p75": 20.0,
+            "max": 30.0,
+            "iqr": 16.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 75,
+            "mean": 13.187,
+            "std": 9.625,
+            "min": 0.0,
+            "p25": 4.5,
+            "p50": 11.0,
+            "p75": 21.5,
+            "max": 30.0,
+            "iqr": 17.0
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 79,
+            "mean": 10.532,
+            "std": 9.061,
+            "min": 0.0,
+            "p25": 3.5,
+            "p50": 7.0,
+            "p75": 17.0,
+            "max": 30.0,
+            "iqr": 13.5
+          }
+        },
+        "推力": {
+          "pooled_all": {
+            "peak_lag_min": 1,
+            "peak_r": 0.1851,
+            "r_at_lag0": 0.1833,
+            "peak_std_beta": 0.1917,
+            "peak_p_value": 0.0,
+            "n_obs_at_peak": 133725
+          },
+          "pooled_2023": {
+            "peak_lag_min": 0,
+            "peak_r": 0.1935,
+            "r_at_lag0": 0.1935,
+            "n_obs_at_peak": 65359
+          },
+          "pooled_2024": {
+            "peak_lag_min": 1,
+            "peak_r": 0.2243,
+            "r_at_lag0": 0.2167,
+            "n_obs_at_peak": 68366
+          },
+          "cross_year_curve_corr": 0.9974,
+          "seg_median_curve_peak": {
+            "peak_lag_min": 1,
+            "peak_r": 0.3024,
+            "r_at_lag0": 0.2972
+          },
+          "at_pooled_peak_cross_seg": {
+            "n_segments": 231,
+            "seg_r_p50": 0.3024,
+            "frac_pos_segments": 0.9913,
+            "frac_sig_pos_segments": 0.9307
+          },
+          "per_seg_peak_lag_all": {
+            "count": 231,
+            "mean": 2.351,
+            "std": 3.906,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 3.0,
+            "max": 24.0,
+            "iqr": 3.0
+          },
+          "per_seg_peak_r_all": {
+            "count": 231,
+            "mean": 0.328,
+            "std": 0.139,
+            "min": -0.017,
+            "p25": 0.231,
+            "p50": 0.318,
+            "p75": 0.407,
+            "max": 0.8,
+            "iqr": 0.175
+          },
+          "per_seg_peak_lag_sig_pos": {
+            "count": 223,
+            "mean": 2.336,
+            "std": 3.888,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 3.0,
+            "max": 24.0,
+            "iqr": 3.0
+          },
+          "per_seg_peak_lag_2023_all": {
+            "count": 113,
+            "mean": 1.947,
+            "std": 3.265,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 2.0,
+            "max": 24.0,
+            "iqr": 2.0
+          },
+          "per_seg_peak_lag_2024_all": {
+            "count": 118,
+            "mean": 2.737,
+            "std": 4.413,
+            "min": 0.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 3.0,
+            "max": 24.0,
+            "iqr": 2.0
+          },
+          "per_seg_peak_lag_2023_sig_pos": {
+            "count": 109,
+            "mean": 1.982,
+            "std": 3.311,
+            "min": 0.0,
+            "p25": 0.0,
+            "p50": 1.0,
+            "p75": 2.0,
+            "max": 24.0,
+            "iqr": 2.0
+          },
+          "per_seg_peak_lag_2024_sig_pos": {
+            "count": 114,
+            "mean": 2.675,
+            "std": 4.357,
+            "min": 0.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 3.0,
+            "max": 24.0,
+            "iqr": 2.0
+          }
+        }
+      }
+    }
+  }
+}

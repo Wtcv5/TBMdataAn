@@ -1,0 +1,2299 @@
+{
+  "split": {
+    "train_segs": 96,
+    "train_samples": 47782,
+    "val_segs": 17,
+    "val_samples": 11005,
+    "test_segs": 120,
+    "test_samples": 61021,
+    "n_features": 57
+  },
+  "seeds": [
+    42,
+    1024,
+    2025
+  ],
+  "models": {
+    "M0_v2_BaseLumped": {
+      "name": "M0_v2_BaseLumped",
+      "slug": "M0_v2",
+      "seeds": [
+        42,
+        1024,
+        2025
+      ],
+      "per_seed": [
+        {
+          "name": "M0_v2_BaseLumped",
+          "seed": 42,
+          "best_epoch": 30,
+          "best_val_loss": 0.47575,
+          "final_reg_loss": 0.0,
+          "n_params": 276,
+          "elapsed_sec": 51.85,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 58.89
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 391.04
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 288.6
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 135.75
+              }
+            }
+          }
+        },
+        {
+          "name": "M0_v2_BaseLumped",
+          "seed": 1024,
+          "best_epoch": 30,
+          "best_val_loss": 0.47683,
+          "final_reg_loss": 0.0,
+          "n_params": 276,
+          "elapsed_sec": 59.41,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 59.8
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 392.21
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 289.09
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 124.81
+              }
+            }
+          }
+        },
+        {
+          "name": "M0_v2_BaseLumped",
+          "seed": 2025,
+          "best_epoch": 28,
+          "best_val_loss": 0.4748,
+          "final_reg_loss": 0.0,
+          "n_params": 276,
+          "elapsed_sec": 56.25,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 58.71
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 392.98
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 289.04
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 135.49
+              }
+            }
+          }
+        }
+      ],
+      "elapsed_sec": 168.95
+    },
+    "M1_v2_LaggedThermal": {
+      "name": "M1_v2_LaggedThermal",
+      "slug": "M1_v2",
+      "seeds": [
+        42,
+        1024,
+        2025
+      ],
+      "per_seed": [
+        {
+          "name": "M1_v2_LaggedThermal",
+          "seed": 42,
+          "best_epoch": 18,
+          "best_val_loss": 0.41813,
+          "final_reg_loss": 0.0,
+          "n_params": 596,
+          "elapsed_sec": 50.53,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 29.58,
+                "b_alpha": 22.119,
+                "b_beta_in": 0.4471,
+                "b_beta_ext": 0.0821,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 3
+                }
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 194.21,
+                "b_alpha": 7.295,
+                "b_beta_in": 0.6111,
+                "b_beta_ext": 0.2431,
+                "load_lags": {
+                  "M3电机扭矩": 21,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                }
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 335.19,
+                "b_alpha": 13.059,
+                "b_beta_in": 0.4916,
+                "b_beta_ext": 0.1212,
+                "load_lags": {
+                  "刀盘扭矩": 15,
+                  "推力": 5
+                }
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 66.99,
+                "b_alpha": 15.22,
+                "b_beta_in": 0.634,
+                "b_beta_ext": 0.2354,
+                "load_lags": {
+                  "推力": 25,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 9,
+                  "撑靴泵压力": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "M1_v2_LaggedThermal",
+          "seed": 1024,
+          "best_epoch": 23,
+          "best_val_loss": 0.41861,
+          "final_reg_loss": 0.0,
+          "n_params": 596,
+          "elapsed_sec": 62.91,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 29.27,
+                "b_alpha": 21.909,
+                "b_beta_in": 0.4571,
+                "b_beta_ext": 0.0774,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 2
+                }
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 195.43,
+                "b_alpha": 7.301,
+                "b_beta_in": 0.6088,
+                "b_beta_ext": 0.2492,
+                "load_lags": {
+                  "M3电机扭矩": 20,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                }
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 339.83,
+                "b_alpha": 13.033,
+                "b_beta_in": 0.49,
+                "b_beta_ext": 0.1203,
+                "load_lags": {
+                  "刀盘扭矩": 15,
+                  "推力": 5
+                }
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 68.22,
+                "b_alpha": 15.287,
+                "b_beta_in": 0.6359,
+                "b_beta_ext": 0.2254,
+                "load_lags": {
+                  "推力": 25,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 10,
+                  "撑靴泵压力": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "M1_v2_LaggedThermal",
+          "seed": 2025,
+          "best_epoch": 26,
+          "best_val_loss": 0.4183,
+          "final_reg_loss": 0.0,
+          "n_params": 596,
+          "elapsed_sec": 62.75,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 29.39,
+                "b_alpha": 21.854,
+                "b_beta_in": 0.4591,
+                "b_beta_ext": 0.0758,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 3
+                }
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 197.36,
+                "b_alpha": 7.234,
+                "b_beta_in": 0.6121,
+                "b_beta_ext": 0.2494,
+                "load_lags": {
+                  "M3电机扭矩": 20,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                }
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 343.21,
+                "b_alpha": 13.057,
+                "b_beta_in": 0.4915,
+                "b_beta_ext": 0.1181,
+                "load_lags": {
+                  "刀盘扭矩": 15,
+                  "推力": 5
+                }
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 68.64,
+                "b_alpha": 15.151,
+                "b_beta_in": 0.6349,
+                "b_beta_ext": 0.2458,
+                "load_lags": {
+                  "推力": 25,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 23,
+                  "撑靴泵压力": 1
+                }
+              }
+            }
+          }
+        }
+      ],
+      "elapsed_sec": 176.9
+    },
+    "M2_v2_RegimeDecay": {
+      "name": "M2_v2_RegimeDecay",
+      "slug": "M2_v2",
+      "seeds": [
+        42,
+        1024,
+        2025
+      ],
+      "per_seed": [
+        {
+          "name": "M2_v2_RegimeDecay",
+          "seed": 42,
+          "best_epoch": 30,
+          "best_val_loss": 0.39398,
+          "final_reg_loss": 0.0,
+          "n_params": 1160,
+          "elapsed_sec": 79.44,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 20.93,
+                "b_alpha": 21.577,
+                "b_beta_in": 0.4709,
+                "b_beta_ext": 0.0701,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 3
+                }
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 76.58,
+                "b_alpha": 6.817,
+                "b_beta_in": 0.6278,
+                "b_beta_ext": 0.243,
+                "load_lags": {
+                  "M3电机扭矩": 20,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                }
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 125.5,
+                "b_alpha": 12.991,
+                "b_beta_in": 0.4198,
+                "b_beta_ext": 0.1175,
+                "load_lags": {
+                  "刀盘扭矩": 13,
+                  "推力": 5
+                }
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 23.87,
+                "b_alpha": 15.126,
+                "b_beta_in": 0.4748,
+                "b_beta_ext": 0.1378,
+                "load_lags": {
+                  "推力": 7,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 0,
+                  "撑靴泵压力": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "M2_v2_RegimeDecay",
+          "seed": 1024,
+          "best_epoch": 29,
+          "best_val_loss": 0.39323,
+          "final_reg_loss": 0.0,
+          "n_params": 1160,
+          "elapsed_sec": 80.97,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 21.81,
+                "b_alpha": 21.635,
+                "b_beta_in": 0.4704,
+                "b_beta_ext": 0.0711,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 3
+                }
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 78.75,
+                "b_alpha": 6.785,
+                "b_beta_in": 0.6301,
+                "b_beta_ext": 0.2393,
+                "load_lags": {
+                  "M3电机扭矩": 21,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                }
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 129.29,
+                "b_alpha": 13.021,
+                "b_beta_in": 0.4226,
+                "b_beta_ext": 0.1168,
+                "load_lags": {
+                  "刀盘扭矩": 13,
+                  "推力": 5
+                }
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 23.11,
+                "b_alpha": 15.057,
+                "b_beta_in": 0.4715,
+                "b_beta_ext": 0.1394,
+                "load_lags": {
+                  "推力": 7,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 12,
+                  "撑靴泵压力": 0
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "M2_v2_RegimeDecay",
+          "seed": 2025,
+          "best_epoch": 28,
+          "best_val_loss": 0.39297,
+          "final_reg_loss": 0.0,
+          "n_params": 1160,
+          "elapsed_sec": 82.23,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 22.17,
+                "b_alpha": 21.675,
+                "b_beta_in": 0.4678,
+                "b_beta_ext": 0.0719,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 5
+                }
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 75.06,
+                "b_alpha": 6.808,
+                "b_beta_in": 0.6263,
+                "b_beta_ext": 0.2487,
+                "load_lags": {
+                  "M3电机扭矩": 22,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                }
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 125.58,
+                "b_alpha": 12.969,
+                "b_beta_in": 0.424,
+                "b_beta_ext": 0.1168,
+                "load_lags": {
+                  "刀盘扭矩": 13,
+                  "推力": 5
+                }
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 23.41,
+                "b_alpha": 15.016,
+                "b_beta_in": 0.4747,
+                "b_beta_ext": 0.1387,
+                "load_lags": {
+                  "推力": 7,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 12,
+                  "撑靴泵压力": 0
+                }
+              }
+            }
+          }
+        }
+      ],
+      "elapsed_sec": 244.15
+    },
+    "M3_v2_NoKG_Coupling": {
+      "name": "M3_v2_NoKG_Coupling",
+      "slug": "M3_v2",
+      "seeds": [
+        42,
+        1024,
+        2025
+      ],
+      "per_seed": [
+        {
+          "name": "M3_v2_NoKG_Coupling",
+          "seed": 42,
+          "best_epoch": 24,
+          "best_val_loss": 0.37133,
+          "final_reg_loss": 0.00793,
+          "n_params": 2420,
+          "elapsed_sec": 139.09,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 20.92,
+                "b_alpha": 21.611,
+                "b_beta_in": 0.4684,
+                "b_beta_ext": 0.072,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 25
+                },
+                "n_active_edges_gt_1e2": 0,
+                "top_edges": [
+                  {
+                    "source": "M10电机温度",
+                    "weight": -0.0002,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "变频器流量",
+                    "weight": -0.0001,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M1减速机温度",
+                    "weight": 0.0001,
+                    "peak_lag_min": 5,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "热水箱温度",
+                    "weight": 0.0001,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M12电机温度",
+                    "weight": -0.0001,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 78.9,
+                "b_alpha": 6.804,
+                "b_beta_in": 0.6239,
+                "b_beta_ext": 0.2181,
+                "load_lags": {
+                  "M3电机扭矩": 22,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                },
+                "n_active_edges_gt_1e2": 2,
+                "top_edges": [
+                  {
+                    "source": "M4减速机温度",
+                    "weight": -0.0649,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.0257,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "冷水箱温度",
+                    "weight": 0.0052,
+                    "peak_lag_min": 5,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "液压油箱温度",
+                    "weight": -0.0046,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0044,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 120.77,
+                "b_alpha": 12.932,
+                "b_beta_in": 0.4978,
+                "b_beta_ext": 0.1368,
+                "load_lags": {
+                  "刀盘扭矩": 13,
+                  "推力": 5
+                },
+                "n_active_edges_gt_1e2": 2,
+                "top_edges": [
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0263,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0207,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M11电机温度",
+                    "weight": -0.0064,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "变频器流量",
+                    "weight": 0.003,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "冷水泵进水温度",
+                    "weight": -0.0022,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 23.87,
+                "b_alpha": 15.079,
+                "b_beta_in": 0.4906,
+                "b_beta_ext": 0.1471,
+                "load_lags": {
+                  "推力": 6,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 0,
+                  "撑靴泵压力": 0
+                },
+                "n_active_edges_gt_1e2": 1,
+                "top_edges": [
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0154,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "变频器流量",
+                    "weight": 0.0033,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0009,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M12减速机温度",
+                    "weight": -0.0002,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.0002,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "M3_v2_NoKG_Coupling",
+          "seed": 1024,
+          "best_epoch": 27,
+          "best_val_loss": 0.37155,
+          "final_reg_loss": 0.00758,
+          "n_params": 2420,
+          "elapsed_sec": 134.2,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 21.83,
+                "b_alpha": 21.603,
+                "b_beta_in": 0.4686,
+                "b_beta_ext": 0.0715,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 25
+                },
+                "n_active_edges_gt_1e2": 0,
+                "top_edges": [
+                  {
+                    "source": "M4电机温度",
+                    "weight": -0.0001,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": -0.0001,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0001,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M11电机温度",
+                    "weight": -0.0001,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M5减速机温度",
+                    "weight": 0.0001,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 81.46,
+                "b_alpha": 6.771,
+                "b_beta_in": 0.6247,
+                "b_beta_ext": 0.2153,
+                "load_lags": {
+                  "M3电机扭矩": 20,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                },
+                "n_active_edges_gt_1e2": 2,
+                "top_edges": [
+                  {
+                    "source": "M4减速机温度",
+                    "weight": -0.0643,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.0247,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "冷水箱温度",
+                    "weight": 0.0054,
+                    "peak_lag_min": 5,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "液压油箱温度",
+                    "weight": -0.0053,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "变频器流量",
+                    "weight": 0.0048,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 128.25,
+                "b_alpha": 12.97,
+                "b_beta_in": 0.5028,
+                "b_beta_ext": 0.1355,
+                "load_lags": {
+                  "刀盘扭矩": 13,
+                  "推力": 5
+                },
+                "n_active_edges_gt_1e2": 2,
+                "top_edges": [
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0291,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0199,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M11电机温度",
+                    "weight": -0.0081,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "变频器流量",
+                    "weight": 0.0033,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "冷水泵进水温度",
+                    "weight": -0.0023,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 23.05,
+                "b_alpha": 14.997,
+                "b_beta_in": 0.4905,
+                "b_beta_ext": 0.1516,
+                "load_lags": {
+                  "推力": 7,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 12,
+                  "撑靴泵压力": 0
+                },
+                "n_active_edges_gt_1e2": 1,
+                "top_edges": [
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.015,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "变频器流量",
+                    "weight": 0.0018,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0006,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "回油流量",
+                    "weight": -0.0002,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "内循环流量",
+                    "weight": 0.0001,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "M3_v2_NoKG_Coupling",
+          "seed": 2025,
+          "best_epoch": 23,
+          "best_val_loss": 0.37112,
+          "final_reg_loss": 0.00804,
+          "n_params": 2420,
+          "elapsed_sec": 133.2,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 22.0,
+                "b_alpha": 21.687,
+                "b_beta_in": 0.4653,
+                "b_beta_ext": 0.0731,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 25
+                },
+                "n_active_edges_gt_1e2": 0,
+                "top_edges": [
+                  {
+                    "source": "M5电机温度",
+                    "weight": -0.0004,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": -0.0003,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M11电机温度",
+                    "weight": -0.0003,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M7电机温度",
+                    "weight": -0.0003,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "L2区锚杆油箱温度",
+                    "weight": 0.0002,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 76.75,
+                "b_alpha": 6.791,
+                "b_beta_in": 0.623,
+                "b_beta_ext": 0.2201,
+                "load_lags": {
+                  "M3电机扭矩": 21,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                },
+                "n_active_edges_gt_1e2": 2,
+                "top_edges": [
+                  {
+                    "source": "M4减速机温度",
+                    "weight": -0.0627,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.0244,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "冷水箱温度",
+                    "weight": 0.005,
+                    "peak_lag_min": 5,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "液压油箱温度",
+                    "weight": -0.0047,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0042,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 124.39,
+                "b_alpha": 12.921,
+                "b_beta_in": 0.5022,
+                "b_beta_ext": 0.1348,
+                "load_lags": {
+                  "刀盘扭矩": 13,
+                  "推力": 5
+                },
+                "n_active_edges_gt_1e2": 2,
+                "top_edges": [
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.029,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0196,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M11电机温度",
+                    "weight": -0.008,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "变频器流量",
+                    "weight": 0.0046,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "冷水泵进水温度",
+                    "weight": -0.0029,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 23.42,
+                "b_alpha": 14.961,
+                "b_beta_in": 0.4941,
+                "b_beta_ext": 0.1503,
+                "load_lags": {
+                  "推力": 7,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 12,
+                  "撑靴泵压力": 0
+                },
+                "n_active_edges_gt_1e2": 1,
+                "top_edges": [
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0168,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "变频器流量",
+                    "weight": 0.0045,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.0003,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M13电机温度",
+                    "weight": -0.0002,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M12减速机温度",
+                    "weight": 0.0002,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "elapsed_sec": 407.18
+    },
+    "M4_v2_KRTD_Net": {
+      "name": "M4_v2_KRTD_Net",
+      "slug": "M4_v2",
+      "seeds": [
+        42,
+        1024,
+        2025
+      ],
+      "per_seed": [
+        {
+          "name": "M4_v2_KRTD_Net",
+          "seed": 42,
+          "best_epoch": 30,
+          "best_val_loss": 0.35669,
+          "final_reg_loss": 0.00841,
+          "n_params": 2420,
+          "elapsed_sec": 135.54,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 21.32,
+                "b_alpha": 21.644,
+                "b_beta_in": 0.4812,
+                "b_beta_ext": 0.0738,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 6
+                },
+                "n_active_edges_gt_1e2": 2,
+                "top_edges": [
+                  {
+                    "source": "M11电机温度",
+                    "weight": -0.1394,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": -0.0304,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M12电机温度",
+                    "weight": -0.0001,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M6电机温度",
+                    "weight": -0.0001,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环流量",
+                    "weight": -0.0001,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  }
+                ]
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 79.89,
+                "b_alpha": 6.809,
+                "b_beta_in": 0.6234,
+                "b_beta_ext": 0.2122,
+                "load_lags": {
+                  "M3电机扭矩": 20,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                },
+                "n_active_edges_gt_1e2": 4,
+                "top_edges": [
+                  {
+                    "source": "M4减速机温度",
+                    "weight": -0.2289,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M2减速机温度",
+                    "weight": -0.0998,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.0435,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M12减速机温度",
+                    "weight": -0.0141,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "冷水箱温度",
+                    "weight": 0.0062,
+                    "peak_lag_min": 5,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 128.43,
+                "b_alpha": 12.762,
+                "b_beta_in": 0.4375,
+                "b_beta_ext": 0.1181,
+                "load_lags": {
+                  "刀盘扭矩": 13,
+                  "推力": 5
+                },
+                "n_active_edges_gt_1e2": 4,
+                "top_edges": [
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.1852,
+                    "peak_lag_min": 5,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0587,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0187,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M11电机温度",
+                    "weight": -0.0152,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "内循环流量",
+                    "weight": 0.0007,
+                    "peak_lag_min": 5,
+                    "prior_w": 1.0
+                  }
+                ]
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 24.15,
+                "b_alpha": 14.979,
+                "b_beta_in": 0.4959,
+                "b_beta_ext": 0.1519,
+                "load_lags": {
+                  "推力": 6,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 0,
+                  "撑靴泵压力": 0
+                },
+                "n_active_edges_gt_1e2": 3,
+                "top_edges": [
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.0639,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.056,
+                    "peak_lag_min": 5,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环流量",
+                    "weight": 0.0174,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环压力",
+                    "weight": 0.0005,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0002,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "M4_v2_KRTD_Net",
+          "seed": 1024,
+          "best_epoch": 28,
+          "best_val_loss": 0.35608,
+          "final_reg_loss": 0.00839,
+          "n_params": 2420,
+          "elapsed_sec": 129.86,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 22.29,
+                "b_alpha": 21.709,
+                "b_beta_in": 0.4822,
+                "b_beta_ext": 0.0755,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 6
+                },
+                "n_active_edges_gt_1e2": 2,
+                "top_edges": [
+                  {
+                    "source": "M11电机温度",
+                    "weight": -0.1411,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": -0.0312,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M5电机温度",
+                    "weight": -0.0001,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M14电机温度",
+                    "weight": -0.0001,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M10电机温度",
+                    "weight": -0.0001,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  }
+                ]
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 83.35,
+                "b_alpha": 6.765,
+                "b_beta_in": 0.6255,
+                "b_beta_ext": 0.2073,
+                "load_lags": {
+                  "M3电机扭矩": 19,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                },
+                "n_active_edges_gt_1e2": 4,
+                "top_edges": [
+                  {
+                    "source": "M4减速机温度",
+                    "weight": -0.227,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M2减速机温度",
+                    "weight": -0.0989,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.043,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M12减速机温度",
+                    "weight": -0.0139,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "冷水箱温度",
+                    "weight": 0.0063,
+                    "peak_lag_min": 5,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 132.32,
+                "b_alpha": 12.774,
+                "b_beta_in": 0.442,
+                "b_beta_ext": 0.1181,
+                "load_lags": {
+                  "刀盘扭矩": 13,
+                  "推力": 5
+                },
+                "n_active_edges_gt_1e2": 4,
+                "top_edges": [
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.187,
+                    "peak_lag_min": 5,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0596,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0184,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M11电机温度",
+                    "weight": -0.0157,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "变频器流量",
+                    "weight": 0.001,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 22.91,
+                "b_alpha": 14.914,
+                "b_beta_in": 0.5004,
+                "b_beta_ext": 0.1583,
+                "load_lags": {
+                  "推力": 7,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 12,
+                  "撑靴泵压力": 0
+                },
+                "n_active_edges_gt_1e2": 3,
+                "top_edges": [
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.0612,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0566,
+                    "peak_lag_min": 5,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环流量",
+                    "weight": 0.0168,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0006,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "变频器流量",
+                    "weight": 0.0003,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "M4_v2_KRTD_Net",
+          "seed": 2025,
+          "best_epoch": 22,
+          "best_val_loss": 0.35507,
+          "final_reg_loss": 0.00889,
+          "n_params": 2420,
+          "elapsed_sec": 128.45,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 22.38,
+                "b_alpha": 21.832,
+                "b_beta_in": 0.4771,
+                "b_beta_ext": 0.0778,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 6
+                },
+                "n_active_edges_gt_1e2": 2,
+                "top_edges": [
+                  {
+                    "source": "M11电机温度",
+                    "weight": -0.1417,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": -0.0301,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M13电机温度",
+                    "weight": -0.0006,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M9电机温度",
+                    "weight": -0.0005,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M12电机温度",
+                    "weight": -0.0003,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  }
+                ]
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 78.11,
+                "b_alpha": 6.777,
+                "b_beta_in": 0.6253,
+                "b_beta_ext": 0.2097,
+                "load_lags": {
+                  "M3电机扭矩": 20,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                },
+                "n_active_edges_gt_1e2": 4,
+                "top_edges": [
+                  {
+                    "source": "M4减速机温度",
+                    "weight": -0.2269,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M2减速机温度",
+                    "weight": -0.1014,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.0452,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M12减速机温度",
+                    "weight": -0.0142,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "冷水箱温度",
+                    "weight": 0.0069,
+                    "peak_lag_min": 5,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 130.64,
+                "b_alpha": 12.763,
+                "b_beta_in": 0.4469,
+                "b_beta_ext": 0.1186,
+                "load_lags": {
+                  "刀盘扭矩": 13,
+                  "推力": 5
+                },
+                "n_active_edges_gt_1e2": 4,
+                "top_edges": [
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.1824,
+                    "peak_lag_min": 5,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0607,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0196,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M11电机温度",
+                    "weight": -0.0136,
+                    "peak_lag_min": 15,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "M5减速机温度",
+                    "weight": -0.0008,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  }
+                ]
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 23.58,
+                "b_alpha": 14.909,
+                "b_beta_in": 0.5046,
+                "b_beta_ext": 0.1566,
+                "load_lags": {
+                  "推力": 7,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 22,
+                  "撑靴泵压力": 0
+                },
+                "n_active_edges_gt_1e2": 3,
+                "top_edges": [
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0571,
+                    "peak_lag_min": 5,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.057,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环流量",
+                    "weight": 0.0166,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环压力",
+                    "weight": 0.001,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0005,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "elapsed_sec": 396.02
+    },
+    "M5_v2_Mismatched_KG": {
+      "name": "M5_v2_Mismatched_KG",
+      "slug": "M5_v2",
+      "seeds": [
+        42,
+        1024,
+        2025
+      ],
+      "per_seed": [
+        {
+          "name": "M5_v2_Mismatched_KG",
+          "seed": 42,
+          "best_epoch": 25,
+          "best_val_loss": 0.35765,
+          "final_reg_loss": 0.00887,
+          "n_params": 2420,
+          "elapsed_sec": 134.14,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 21.33,
+                "b_alpha": 21.695,
+                "b_beta_in": 0.478,
+                "b_beta_ext": 0.0752,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 6
+                },
+                "n_active_edges_gt_1e2": 3,
+                "top_edges": [
+                  {
+                    "source": "M12电机温度",
+                    "weight": -0.1372,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": -0.0299,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0233,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M7电机温度",
+                    "weight": 0.0002,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "液压油箱温度",
+                    "weight": 0.0002,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  }
+                ]
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 79.87,
+                "b_alpha": 6.791,
+                "b_beta_in": 0.625,
+                "b_beta_ext": 0.2114,
+                "load_lags": {
+                  "M3电机扭矩": 20,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                },
+                "n_active_edges_gt_1e2": 4,
+                "top_edges": [
+                  {
+                    "source": "M4减速机温度",
+                    "weight": -0.2785,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.0422,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "冷水泵进水温度",
+                    "weight": 0.0286,
+                    "peak_lag_min": 3,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M12减速机温度",
+                    "weight": -0.021,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "液压油箱温度",
+                    "weight": -0.0079,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  }
+                ]
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 132.16,
+                "b_alpha": 12.892,
+                "b_beta_in": 0.4378,
+                "b_beta_ext": 0.1246,
+                "load_lags": {
+                  "刀盘扭矩": 12,
+                  "推力": 5
+                },
+                "n_active_edges_gt_1e2": 6,
+                "top_edges": [
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.1689,
+                    "peak_lag_min": 5,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "冷水箱温度",
+                    "weight": 0.0629,
+                    "peak_lag_min": 3,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0589,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M13电机温度",
+                    "weight": -0.0562,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "冷水泵进水温度",
+                    "weight": -0.0372,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  }
+                ]
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 23.82,
+                "b_alpha": 15.083,
+                "b_beta_in": 0.4907,
+                "b_beta_ext": 0.1476,
+                "load_lags": {
+                  "推力": 6,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 0,
+                  "撑靴泵压力": 0
+                },
+                "n_active_edges_gt_1e2": 1,
+                "top_edges": [
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0148,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "回油流量",
+                    "weight": -0.0023,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "变频器流量",
+                    "weight": 0.0018,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "2#变频柜内部水温度",
+                    "weight": -0.0012,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0009,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "M5_v2_Mismatched_KG",
+          "seed": 1024,
+          "best_epoch": 27,
+          "best_val_loss": 0.35801,
+          "final_reg_loss": 0.00868,
+          "n_params": 2420,
+          "elapsed_sec": 130.51,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 22.15,
+                "b_alpha": 21.655,
+                "b_beta_in": 0.4823,
+                "b_beta_ext": 0.0729,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 5
+                },
+                "n_active_edges_gt_1e2": 3,
+                "top_edges": [
+                  {
+                    "source": "M8电机温度",
+                    "weight": -0.1238,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": -0.0322,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0202,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M6电机温度",
+                    "weight": -0.0004,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环流量",
+                    "weight": -0.0001,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  }
+                ]
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 83.84,
+                "b_alpha": 6.769,
+                "b_beta_in": 0.6247,
+                "b_beta_ext": 0.2082,
+                "load_lags": {
+                  "M3电机扭矩": 19,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                },
+                "n_active_edges_gt_1e2": 6,
+                "top_edges": [
+                  {
+                    "source": "M4减速机温度",
+                    "weight": -0.2263,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M2减速机温度",
+                    "weight": -0.1005,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "冷水箱温度",
+                    "weight": 0.0243,
+                    "peak_lag_min": 5,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "机械手泵油箱温度",
+                    "weight": -0.0195,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "冷水泵进水温度",
+                    "weight": -0.0148,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  }
+                ]
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 134.86,
+                "b_alpha": 12.628,
+                "b_beta_in": 0.4137,
+                "b_beta_ext": 0.1047,
+                "load_lags": {
+                  "刀盘扭矩": 12,
+                  "推力": 5
+                },
+                "n_active_edges_gt_1e2": 6,
+                "top_edges": [
+                  {
+                    "source": "机械手泵油箱温度",
+                    "weight": -0.0897,
+                    "peak_lag_min": 5,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M12电机温度",
+                    "weight": -0.0676,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0602,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "冷水泵进水温度",
+                    "weight": -0.053,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M1电机温度",
+                    "weight": 0.0243,
+                    "peak_lag_min": 1,
+                    "prior_w": 1.0
+                  }
+                ]
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 23.13,
+                "b_alpha": 14.993,
+                "b_beta_in": 0.4843,
+                "b_beta_ext": 0.1499,
+                "load_lags": {
+                  "推力": 6,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 12,
+                  "撑靴泵压力": 0
+                },
+                "n_active_edges_gt_1e2": 2,
+                "top_edges": [
+                  {
+                    "source": "变频器流量",
+                    "weight": 0.0262,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0152,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.001,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "2#变频柜内部水温度",
+                    "weight": -0.0004,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "回油流量",
+                    "weight": -0.0001,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "name": "M5_v2_Mismatched_KG",
+          "seed": 2025,
+          "best_epoch": 17,
+          "best_val_loss": 0.35812,
+          "final_reg_loss": 0.01048,
+          "n_params": 2420,
+          "elapsed_sec": 109.36,
+          "device": "cuda",
+          "physics": {
+            "components": {
+              "m1_motor": {
+                "label_cn": "M1 电机",
+                "tau_base_min": 22.34,
+                "b_alpha": 22.041,
+                "b_beta_in": 0.4647,
+                "b_beta_ext": 0.0819,
+                "load_lags": {
+                  "M1电机电流": 0,
+                  "M1电机扭矩": 0,
+                  "刀盘扭矩": 6
+                },
+                "n_active_edges_gt_1e2": 2,
+                "top_edges": [
+                  {
+                    "source": "M13电机温度",
+                    "weight": -0.1393,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": -0.0316,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M8电机温度",
+                    "weight": -0.0017,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "回油流量",
+                    "weight": -0.0012,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "机械手泵油箱温度",
+                    "weight": 0.0005,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "m3_reducer": {
+                "label_cn": "M3 减速机",
+                "tau_base_min": 78.48,
+                "b_alpha": 6.733,
+                "b_beta_in": 0.6291,
+                "b_beta_ext": 0.2051,
+                "load_lags": {
+                  "M3电机扭矩": 20,
+                  "M3电机电流": 25,
+                  "刀盘扭矩": 25
+                },
+                "n_active_edges_gt_1e2": 4,
+                "top_edges": [
+                  {
+                    "source": "M4减速机温度",
+                    "weight": -0.2768,
+                    "peak_lag_min": 15,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.0387,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "冷水箱温度",
+                    "weight": 0.0216,
+                    "peak_lag_min": 5,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M12减速机温度",
+                    "weight": -0.0186,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "液压油箱温度",
+                    "weight": -0.0078,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  }
+                ]
+              },
+              "gear_oil_tank": {
+                "label_cn": "齿轮油箱",
+                "tau_base_min": 132.71,
+                "b_alpha": 12.872,
+                "b_beta_in": 0.4547,
+                "b_beta_ext": 0.1253,
+                "load_lags": {
+                  "刀盘扭矩": 12,
+                  "推力": 4
+                },
+                "n_active_edges_gt_1e2": 5,
+                "top_edges": [
+                  {
+                    "source": "内循环出水温度",
+                    "weight": -0.2129,
+                    "peak_lag_min": 5,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "冷水箱温度",
+                    "weight": 0.0571,
+                    "peak_lag_min": 3,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "M9电机温度",
+                    "weight": -0.053,
+                    "peak_lag_min": 10,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "齿轮1#油泵压力",
+                    "weight": -0.0302,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0216,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  }
+                ]
+              },
+              "hydraulic_oil_tank": {
+                "label_cn": "液压油箱",
+                "tau_base_min": 23.42,
+                "b_alpha": 15.051,
+                "b_beta_in": 0.5022,
+                "b_beta_ext": 0.152,
+                "load_lags": {
+                  "推力": 7,
+                  "推进泵压力": 0,
+                  "辅助系统压力": 13,
+                  "撑靴泵压力": 0
+                },
+                "n_active_edges_gt_1e2": 2,
+                "top_edges": [
+                  {
+                    "source": "内循环流量",
+                    "weight": 0.0225,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "外水进水流量",
+                    "weight": 0.0182,
+                    "peak_lag_min": 10,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "变频器流量",
+                    "weight": 0.0044,
+                    "peak_lag_min": 20,
+                    "prior_w": 5.0
+                  },
+                  {
+                    "source": "L1区锚杆油箱温度",
+                    "weight": -0.0021,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  },
+                  {
+                    "source": "1#变频柜内部水温度",
+                    "weight": -0.001,
+                    "peak_lag_min": 20,
+                    "prior_w": 1.0
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "elapsed_sec": 374.7
+    }
+  },
+  "total_elapsed_sec": 1768.79
+}

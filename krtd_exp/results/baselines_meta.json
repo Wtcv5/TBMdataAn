@@ -1,0 +1,168 @@
+{
+  "split": {
+    "train_segs": 96,
+    "train_samples": 47782,
+    "val_segs": 17,
+    "val_samples": 11005,
+    "test_segs": 120,
+    "test_samples": 61021,
+    "n_features": 57
+  },
+  "b1_hgb": {
+    "models": {
+      "m1_motor_H5": {
+        "best_val_rmse": 1.29111,
+        "best_iter": 100,
+        "params": {
+          "max_leaf_nodes": 63,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 80
+        },
+        "n_features": 269
+      },
+      "m1_motor_H15": {
+        "best_val_rmse": 3.97696,
+        "best_iter": 60,
+        "params": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0,
+          "min_samples_leaf": 50
+        },
+        "n_features": 269
+      },
+      "m1_motor_H30": {
+        "best_val_rmse": 6.62573,
+        "best_iter": 140,
+        "params": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 80
+        },
+        "n_features": 269
+      },
+      "m3_reducer_H5": {
+        "best_val_rmse": 0.13347,
+        "best_iter": 60,
+        "params": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0,
+          "min_samples_leaf": 50
+        },
+        "n_features": 269
+      },
+      "m3_reducer_H15": {
+        "best_val_rmse": 0.42477,
+        "best_iter": 60,
+        "params": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 80
+        },
+        "n_features": 269
+      },
+      "m3_reducer_H30": {
+        "best_val_rmse": 0.77194,
+        "best_iter": 60,
+        "params": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0,
+          "min_samples_leaf": 50
+        },
+        "n_features": 269
+      },
+      "gear_oil_tank_H5": {
+        "best_val_rmse": 0.31593,
+        "best_iter": 120,
+        "params": {
+          "max_leaf_nodes": 63,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 80
+        },
+        "n_features": 258
+      },
+      "gear_oil_tank_H15": {
+        "best_val_rmse": 0.86399,
+        "best_iter": 140,
+        "params": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 80
+        },
+        "n_features": 258
+      },
+      "gear_oil_tank_H30": {
+        "best_val_rmse": 1.34878,
+        "best_iter": 80,
+        "params": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 80
+        },
+        "n_features": 258
+      },
+      "hydraulic_oil_tank_H5": {
+        "best_val_rmse": 1.22956,
+        "best_iter": 80,
+        "params": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 10.0,
+          "min_samples_leaf": 80
+        },
+        "n_features": 280
+      },
+      "hydraulic_oil_tank_H15": {
+        "best_val_rmse": 2.37312,
+        "best_iter": 140,
+        "params": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0,
+          "min_samples_leaf": 50
+        },
+        "n_features": 280
+      },
+      "hydraulic_oil_tank_H30": {
+        "best_val_rmse": 3.4281,
+        "best_iter": 80,
+        "params": {
+          "max_leaf_nodes": 31,
+          "l2_regularization": 1.0,
+          "min_samples_leaf": 50
+        },
+        "n_features": 280
+      }
+    },
+    "elapsed_sec": 779.34
+  },
+  "b2_gru": {
+    "seeds": [
+      42,
+      1024,
+      2025
+    ],
+    "per_seed": [
+      {
+        "seed": 42,
+        "best_epoch": 4,
+        "best_val_loss": 0.31097,
+        "elapsed_sec": 119.06,
+        "device": "cpu"
+      },
+      {
+        "seed": 1024,
+        "best_epoch": 3,
+        "best_val_loss": 0.31327,
+        "elapsed_sec": 105.68,
+        "device": "cpu"
+      },
+      {
+        "seed": 2025,
+        "best_epoch": 2,
+        "best_val_loss": 0.31109,
+        "elapsed_sec": 95.22,
+        "device": "cpu"
+      }
+    ],
+    "elapsed_sec": 320.0
+  },
+  "total_elapsed_sec": 1100.96
+}

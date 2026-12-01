@@ -7,6 +7,8 @@
 /analysis/outputs/datasets/
 /analysis/outputs/models/
 /analysis/outputs/predictions/
+/krtd_exp/cache/
+/krtd_exp/results/predictions/
 
 # Local Python environments, caches and editor settings.
 __pycache__/
