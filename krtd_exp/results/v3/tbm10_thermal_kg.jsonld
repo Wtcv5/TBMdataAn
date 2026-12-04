@@ -1,0 +1,1181 @@
+{
+  "@context": {
+    "tbm": "https://w3id.org/tbm-thermal-kg#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "entityType": "tbm:entityType",
+    "channelCN": "tbm:scadaChannelName",
+    "sensorRole": "tbm:sensorRole",
+    "relationType": "tbm:relationType",
+    "category": "tbm:knowledgeCategory",
+    "engineeringBasis": "tbm:engineeringBasis"
+  },
+  "@id": "tbm:G_TBM10",
+  "name": "TBM10 Multi-System Thermal-Process Knowledge Graph",
+  "equipment": "Open-type hard-rock TBM (TBM10, Boshulaling Left Line)",
+  "nodes": [
+    {
+      "@id": "sub:main_drive",
+      "entityType": "Subsystem",
+      "rdfs:label": "Main Drive Subsystem",
+      "channelCN": null,
+      "subsystem": null,
+      "sensorRole": null
+    },
+    {
+      "@id": "sub:gear_lubrication",
+      "entityType": "Subsystem",
+      "rdfs:label": "Gear Lubrication Subsystem",
+      "channelCN": null,
+      "subsystem": null,
+      "sensorRole": null
+    },
+    {
+      "@id": "sub:hydraulic",
+      "entityType": "Subsystem",
+      "rdfs:label": "Hydraulic Actuation Subsystem",
+      "channelCN": null,
+      "subsystem": null,
+      "sensorRole": null
+    },
+    {
+      "@id": "sub:cooling",
+      "entityType": "Subsystem",
+      "rdfs:label": "Inner/Outer Cooling Water Subsystem",
+      "channelCN": null,
+      "subsystem": null,
+      "sensorRole": null
+    },
+    {
+      "@id": "sub:auxiliary_shield",
+      "entityType": "Subsystem",
+      "rdfs:label": "Auxiliary & Sealing Subsystem",
+      "channelCN": null,
+      "subsystem": null,
+      "sensorRole": null
+    },
+    {
+      "@id": "comp:m1_motor",
+      "entityType": "Component",
+      "rdfs:label": "M1 Main Drive Motor",
+      "channelCN": "M1电机温度",
+      "subsystem": "sub:main_drive",
+      "sensorRole": null
+    },
+    {
+      "@id": "sensor:temp:M1电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "M1 Main Drive Motor Temperature Sensor",
+      "channelCN": "M1电机温度",
+      "subsystem": "sub:main_drive",
+      "sensorRole": "target_temp"
+    },
+    {
+      "@id": "sensor:load:M1电机电流",
+      "entityType": "Sensor",
+      "rdfs:label": "Load Proxy (M1电机电流)",
+      "channelCN": "M1电机电流",
+      "subsystem": "sub:main_drive",
+      "sensorRole": "load"
+    },
+    {
+      "@id": "sensor:load:M1电机扭矩",
+      "entityType": "Sensor",
+      "rdfs:label": "Load Proxy (M1电机扭矩)",
+      "channelCN": "M1电机扭矩",
+      "subsystem": "sub:main_drive",
+      "sensorRole": "load"
+    },
+    {
+      "@id": "sensor:load:刀盘扭矩",
+      "entityType": "Sensor",
+      "rdfs:label": "Load Proxy (刀盘扭矩)",
+      "channelCN": "刀盘扭矩",
+      "subsystem": "sub:main_drive",
+      "sensorRole": "load"
+    },
+    {
+      "@id": "sensor:cool:内循环进水温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Cooling Channel (内循环进水温度)",
+      "channelCN": "内循环进水温度",
+      "subsystem": "sub:cooling",
+      "sensorRole": "cooling"
+    },
+    {
+      "@id": "sensor:cool:外水进水温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Cooling Channel (外水进水温度)",
+      "channelCN": "外水进水温度",
+      "subsystem": "sub:cooling",
+      "sensorRole": "cooling"
+    },
+    {
+      "@id": "sensor:cool:内循环出水温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Cooling Channel (内循环出水温度)",
+      "channelCN": "内循环出水温度",
+      "subsystem": "sub:cooling",
+      "sensorRole": "cooling"
+    },
+    {
+      "@id": "sensor:cool:内循环流量",
+      "entityType": "Sensor",
+      "rdfs:label": "Cooling Channel (内循环流量)",
+      "channelCN": "内循环流量",
+      "subsystem": "sub:cooling",
+      "sensorRole": "cooling"
+    },
+    {
+      "@id": "sensor:cool:外水进水流量",
+      "entityType": "Sensor",
+      "rdfs:label": "Cooling Channel (外水进水流量)",
+      "channelCN": "外水进水流量",
+      "subsystem": "sub:cooling",
+      "sensorRole": "cooling"
+    },
+    {
+      "@id": "comp:m3_reducer",
+      "entityType": "Component",
+      "rdfs:label": "M3 Main Drive Reducer",
+      "channelCN": "M3减速机温度",
+      "subsystem": "sub:main_drive",
+      "sensorRole": null
+    },
+    {
+      "@id": "sensor:temp:M3减速机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "M3 Main Drive Reducer Temperature Sensor",
+      "channelCN": "M3减速机温度",
+      "subsystem": "sub:main_drive",
+      "sensorRole": "target_temp"
+    },
+    {
+      "@id": "sensor:load:M3电机扭矩",
+      "entityType": "Sensor",
+      "rdfs:label": "Load Proxy (M3电机扭矩)",
+      "channelCN": "M3电机扭矩",
+      "subsystem": "sub:main_drive",
+      "sensorRole": "load"
+    },
+    {
+      "@id": "sensor:load:M3电机电流",
+      "entityType": "Sensor",
+      "rdfs:label": "Load Proxy (M3电机电流)",
+      "channelCN": "M3电机电流",
+      "subsystem": "sub:main_drive",
+      "sensorRole": "load"
+    },
+    {
+      "@id": "comp:gear_oil_tank",
+      "entityType": "Component",
+      "rdfs:label": "Gear Lubrication Oil Tank",
+      "channelCN": "齿轮油箱温度",
+      "subsystem": "sub:gear_lubrication",
+      "sensorRole": null
+    },
+    {
+      "@id": "sensor:temp:齿轮油箱温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Gear Lubrication Oil Tank Temperature Sensor",
+      "channelCN": "齿轮油箱温度",
+      "subsystem": "sub:gear_lubrication",
+      "sensorRole": "target_temp"
+    },
+    {
+      "@id": "sensor:load:推力",
+      "entityType": "Sensor",
+      "rdfs:label": "Load Proxy (推力)",
+      "channelCN": "推力",
+      "subsystem": "sub:gear_lubrication",
+      "sensorRole": "load"
+    },
+    {
+      "@id": "comp:hydraulic_oil_tank",
+      "entityType": "Component",
+      "rdfs:label": "Hydraulic Oil Tank",
+      "channelCN": "液压油箱温度",
+      "subsystem": "sub:hydraulic",
+      "sensorRole": null
+    },
+    {
+      "@id": "sensor:temp:液压油箱温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Hydraulic Oil Tank Temperature Sensor",
+      "channelCN": "液压油箱温度",
+      "subsystem": "sub:hydraulic",
+      "sensorRole": "target_temp"
+    },
+    {
+      "@id": "sensor:load:推进泵压力",
+      "entityType": "Sensor",
+      "rdfs:label": "Load Proxy (推进泵压力)",
+      "channelCN": "推进泵压力",
+      "subsystem": "sub:hydraulic",
+      "sensorRole": "load"
+    },
+    {
+      "@id": "sensor:load:辅助系统压力",
+      "entityType": "Sensor",
+      "rdfs:label": "Load Proxy (辅助系统压力)",
+      "channelCN": "辅助系统压力",
+      "subsystem": "sub:hydraulic",
+      "sensorRole": "load"
+    },
+    {
+      "@id": "sensor:load:撑靴泵压力",
+      "entityType": "Sensor",
+      "rdfs:label": "Load Proxy (撑靴泵压力)",
+      "channelCN": "撑靴泵压力",
+      "subsystem": "sub:hydraulic",
+      "sensorRole": "load"
+    },
+    {
+      "@id": "regime:excavation",
+      "entityType": "OperatingRegime",
+      "rdfs:label": "Excavation Regime",
+      "channelCN": "掘进状态",
+      "subsystem": null,
+      "sensorRole": "regime"
+    },
+    {
+      "@id": "regime:shutdown",
+      "entityType": "OperatingRegime",
+      "rdfs:label": "Shutdown / Regrip Regime",
+      "channelCN": "掘进状态",
+      "subsystem": null,
+      "sensorRole": "regime"
+    },
+    {
+      "@id": "sensor:aux:M2电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M2电机温度)",
+      "channelCN": "M2电机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M4电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M4电机温度)",
+      "channelCN": "M4电机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M5电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M5电机温度)",
+      "channelCN": "M5电机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M6电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M6电机温度)",
+      "channelCN": "M6电机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M7电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M7电机温度)",
+      "channelCN": "M7电机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M8电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M8电机温度)",
+      "channelCN": "M8电机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M9电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M9电机温度)",
+      "channelCN": "M9电机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M10电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M10电机温度)",
+      "channelCN": "M10电机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M11电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M11电机温度)",
+      "channelCN": "M11电机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M12电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M12电机温度)",
+      "channelCN": "M12电机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M13电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M13电机温度)",
+      "channelCN": "M13电机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M14电机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M14电机温度)",
+      "channelCN": "M14电机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M1减速机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M1减速机温度)",
+      "channelCN": "M1减速机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M2减速机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M2减速机温度)",
+      "channelCN": "M2减速机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M4减速机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M4减速机温度)",
+      "channelCN": "M4减速机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M5减速机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M5减速机温度)",
+      "channelCN": "M5减速机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M6减速机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M6减速机温度)",
+      "channelCN": "M6减速机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M7减速机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M7减速机温度)",
+      "channelCN": "M7减速机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M8减速机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M8减速机温度)",
+      "channelCN": "M8减速机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M9减速机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M9减速机温度)",
+      "channelCN": "M9减速机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M10减速机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M10减速机温度)",
+      "channelCN": "M10减速机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M11减速机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M11减速机温度)",
+      "channelCN": "M11减速机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:M12减速机温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (M12减速机温度)",
+      "channelCN": "M12减速机温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:内循环出水温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (内循环出水温度)",
+      "channelCN": "内循环出水温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:内循环流量",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (内循环流量)",
+      "channelCN": "内循环流量",
+      "subsystem": null,
+      "sensorRole": "aux_flow_press"
+    },
+    {
+      "@id": "sensor:aux:内循环压力",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (内循环压力)",
+      "channelCN": "内循环压力",
+      "subsystem": null,
+      "sensorRole": "aux_flow_press"
+    },
+    {
+      "@id": "sensor:aux:外水进水流量",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (外水进水流量)",
+      "channelCN": "外水进水流量",
+      "subsystem": null,
+      "sensorRole": "aux_flow_press"
+    },
+    {
+      "@id": "sensor:aux:冷水箱温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (冷水箱温度)",
+      "channelCN": "冷水箱温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:冷水泵进水温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (冷水泵进水温度)",
+      "channelCN": "冷水泵进水温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:热水箱温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (热水箱温度)",
+      "channelCN": "热水箱温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:变频器出水温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (变频器出水温度)",
+      "channelCN": "变频器出水温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:变频器流量",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (变频器流量)",
+      "channelCN": "变频器流量",
+      "subsystem": null,
+      "sensorRole": "aux_flow_press"
+    },
+    {
+      "@id": "sensor:aux:1#变频柜内部水温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (1#变频柜内部水温度)",
+      "channelCN": "1#变频柜内部水温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:2#变频柜内部水温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (2#变频柜内部水温度)",
+      "channelCN": "2#变频柜内部水温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:回油流量",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (回油流量)",
+      "channelCN": "回油流量",
+      "subsystem": null,
+      "sensorRole": "aux_flow_press"
+    },
+    {
+      "@id": "sensor:aux:齿轮1#油泵压力",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (齿轮1#油泵压力)",
+      "channelCN": "齿轮1#油泵压力",
+      "subsystem": null,
+      "sensorRole": "aux_flow_press"
+    },
+    {
+      "@id": "sensor:aux:内密封3#温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (内密封3#温度)",
+      "channelCN": "内密封3#温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:内密封4#温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (内密封4#温度)",
+      "channelCN": "内密封4#温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:L1区锚杆油箱温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (L1区锚杆油箱温度)",
+      "channelCN": "L1区锚杆油箱温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:L2区锚杆油箱温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (L2区锚杆油箱温度)",
+      "channelCN": "L2区锚杆油箱温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    },
+    {
+      "@id": "sensor:aux:机械手泵油箱温度",
+      "entityType": "Sensor",
+      "rdfs:label": "Auxiliary Channel (机械手泵油箱温度)",
+      "channelCN": "机械手泵油箱温度",
+      "subsystem": null,
+      "sensorRole": "aux_temp"
+    }
+  ],
+  "edges": [
+    {
+      "source": "comp:m1_motor",
+      "relationType": "BELONGS_TO",
+      "target": "sub:main_drive",
+      "category": "deterministic",
+      "engineeringBasis": "Equipment structural hierarchy"
+    },
+    {
+      "source": "sensor:temp:M1电机温度",
+      "relationType": "BELONGS_TO",
+      "target": "comp:m1_motor",
+      "category": "deterministic",
+      "engineeringBasis": "Direct thermal state observation"
+    },
+    {
+      "source": "sensor:load:M1电机电流",
+      "relationType": "GENERATES_HEAT",
+      "target": "comp:m1_motor",
+      "category": "deterministic",
+      "engineeringBasis": "Mechanical/hydraulic/electrical dissipation pathway"
+    },
+    {
+      "source": "sensor:load:M1电机扭矩",
+      "relationType": "GENERATES_HEAT",
+      "target": "comp:m1_motor",
+      "category": "deterministic",
+      "engineeringBasis": "Mechanical/hydraulic/electrical dissipation pathway"
+    },
+    {
+      "source": "sensor:load:刀盘扭矩",
+      "relationType": "GENERATES_HEAT",
+      "target": "comp:m1_motor",
+      "category": "deterministic",
+      "engineeringBasis": "Mechanical/hydraulic/electrical dissipation pathway"
+    },
+    {
+      "source": "sensor:cool:内循环进水温度",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:m1_motor",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:外水进水温度",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:m1_motor",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:内循环出水温度",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:m1_motor",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:内循环流量",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:m1_motor",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:外水进水流量",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:m1_motor",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "comp:m3_reducer",
+      "relationType": "BELONGS_TO",
+      "target": "sub:main_drive",
+      "category": "deterministic",
+      "engineeringBasis": "Equipment structural hierarchy"
+    },
+    {
+      "source": "sensor:temp:M3减速机温度",
+      "relationType": "BELONGS_TO",
+      "target": "comp:m3_reducer",
+      "category": "deterministic",
+      "engineeringBasis": "Direct thermal state observation"
+    },
+    {
+      "source": "sensor:load:M3电机扭矩",
+      "relationType": "GENERATES_HEAT",
+      "target": "comp:m3_reducer",
+      "category": "deterministic",
+      "engineeringBasis": "Mechanical/hydraulic/electrical dissipation pathway"
+    },
+    {
+      "source": "sensor:load:M3电机电流",
+      "relationType": "GENERATES_HEAT",
+      "target": "comp:m3_reducer",
+      "category": "deterministic",
+      "engineeringBasis": "Mechanical/hydraulic/electrical dissipation pathway"
+    },
+    {
+      "source": "sensor:load:刀盘扭矩",
+      "relationType": "GENERATES_HEAT",
+      "target": "comp:m3_reducer",
+      "category": "deterministic",
+      "engineeringBasis": "Mechanical/hydraulic/electrical dissipation pathway"
+    },
+    {
+      "source": "sensor:cool:内循环进水温度",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:m3_reducer",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:外水进水温度",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:m3_reducer",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:内循环出水温度",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:m3_reducer",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:内循环流量",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:m3_reducer",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:外水进水流量",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:m3_reducer",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "comp:gear_oil_tank",
+      "relationType": "BELONGS_TO",
+      "target": "sub:gear_lubrication",
+      "category": "deterministic",
+      "engineeringBasis": "Equipment structural hierarchy"
+    },
+    {
+      "source": "sensor:temp:齿轮油箱温度",
+      "relationType": "BELONGS_TO",
+      "target": "comp:gear_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Direct thermal state observation"
+    },
+    {
+      "source": "sensor:load:刀盘扭矩",
+      "relationType": "GENERATES_HEAT",
+      "target": "comp:gear_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Mechanical/hydraulic/electrical dissipation pathway"
+    },
+    {
+      "source": "sensor:load:推力",
+      "relationType": "GENERATES_HEAT",
+      "target": "comp:gear_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Mechanical/hydraulic/electrical dissipation pathway"
+    },
+    {
+      "source": "sensor:cool:内循环进水温度",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:gear_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:外水进水温度",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:gear_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:内循环出水温度",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:gear_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:内循环流量",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:gear_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:外水进水流量",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:gear_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "comp:hydraulic_oil_tank",
+      "relationType": "BELONGS_TO",
+      "target": "sub:hydraulic",
+      "category": "deterministic",
+      "engineeringBasis": "Equipment structural hierarchy"
+    },
+    {
+      "source": "sensor:temp:液压油箱温度",
+      "relationType": "BELONGS_TO",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Direct thermal state observation"
+    },
+    {
+      "source": "sensor:load:推力",
+      "relationType": "GENERATES_HEAT",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Mechanical/hydraulic/electrical dissipation pathway"
+    },
+    {
+      "source": "sensor:load:推进泵压力",
+      "relationType": "GENERATES_HEAT",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Mechanical/hydraulic/electrical dissipation pathway"
+    },
+    {
+      "source": "sensor:load:辅助系统压力",
+      "relationType": "GENERATES_HEAT",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Mechanical/hydraulic/electrical dissipation pathway"
+    },
+    {
+      "source": "sensor:load:撑靴泵压力",
+      "relationType": "GENERATES_HEAT",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Mechanical/hydraulic/electrical dissipation pathway"
+    },
+    {
+      "source": "sensor:cool:内循环进水温度",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:外水进水温度",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:内循环出水温度",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:内循环流量",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "sensor:cool:外水进水流量",
+      "relationType": "REGULATES_COOLING",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Cooling-reference anchoring and dissipation rate modulation"
+    },
+    {
+      "source": "regime:excavation",
+      "relationType": "GOVERNS_REGIME",
+      "target": "comp:m1_motor",
+      "category": "deterministic",
+      "engineeringBasis": "Operating-state modulation of heat generation and cooling"
+    },
+    {
+      "source": "regime:excavation",
+      "relationType": "GOVERNS_REGIME",
+      "target": "comp:m3_reducer",
+      "category": "deterministic",
+      "engineeringBasis": "Operating-state modulation of heat generation and cooling"
+    },
+    {
+      "source": "regime:excavation",
+      "relationType": "GOVERNS_REGIME",
+      "target": "comp:gear_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Operating-state modulation of heat generation and cooling"
+    },
+    {
+      "source": "regime:excavation",
+      "relationType": "GOVERNS_REGIME",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Operating-state modulation of heat generation and cooling"
+    },
+    {
+      "source": "regime:shutdown",
+      "relationType": "GOVERNS_REGIME",
+      "target": "comp:m1_motor",
+      "category": "deterministic",
+      "engineeringBasis": "Operating-state modulation of heat generation and cooling"
+    },
+    {
+      "source": "regime:shutdown",
+      "relationType": "GOVERNS_REGIME",
+      "target": "comp:m3_reducer",
+      "category": "deterministic",
+      "engineeringBasis": "Operating-state modulation of heat generation and cooling"
+    },
+    {
+      "source": "regime:shutdown",
+      "relationType": "GOVERNS_REGIME",
+      "target": "comp:gear_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Operating-state modulation of heat generation and cooling"
+    },
+    {
+      "source": "regime:shutdown",
+      "relationType": "GOVERNS_REGIME",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "deterministic",
+      "engineeringBasis": "Operating-state modulation of heat generation and cooling"
+    },
+    {
+      "source": "sensor:aux:M1减速机温度",
+      "relationType": "CO_MOUNTED_WITH",
+      "target": "comp:m1_motor",
+      "category": "candidate",
+      "engineeringBasis": "Direct shaft/housing conduction between M1 motor and M1 reducer"
+    },
+    {
+      "source": "sensor:aux:M2电机温度",
+      "relationType": "ADJACENT_TO",
+      "target": "comp:m1_motor",
+      "category": "candidate",
+      "engineeringBasis": "Circumferentially adjacent main-drive motor on cutterhead ring"
+    },
+    {
+      "source": "sensor:aux:M14电机温度",
+      "relationType": "ADJACENT_TO",
+      "target": "comp:m1_motor",
+      "category": "candidate",
+      "engineeringBasis": "Circumferentially adjacent main-drive motor on cutterhead ring"
+    },
+    {
+      "source": "sensor:aux:M11电机温度",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:m1_motor",
+      "category": "candidate",
+      "engineeringBasis": "Parallel main-drive motor sharing inner-loop cooling manifold"
+    },
+    {
+      "source": "sensor:aux:M12电机温度",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:m1_motor",
+      "category": "candidate",
+      "engineeringBasis": "Parallel main-drive motor sharing inner-loop cooling manifold"
+    },
+    {
+      "source": "sensor:aux:变频器出水温度",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:m1_motor",
+      "category": "candidate",
+      "engineeringBasis": "Main-drive VFD cooling loop thermally linked to motor excitation"
+    },
+    {
+      "source": "sensor:aux:1#变频柜内部水温度",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:m1_motor",
+      "category": "candidate",
+      "engineeringBasis": "VFD cabinet #1 cooling water temperature"
+    },
+    {
+      "source": "sensor:aux:内循环出水温度",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:m1_motor",
+      "category": "candidate",
+      "engineeringBasis": "Shared inner-loop return water manifold"
+    },
+    {
+      "source": "sensor:aux:内循环流量",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:m1_motor",
+      "category": "candidate",
+      "engineeringBasis": "Shared inner-loop cooling circulation flow"
+    },
+    {
+      "source": "sensor:aux:外水进水流量",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:m1_motor",
+      "category": "candidate",
+      "engineeringBasis": "Outer-loop heat-exchanger cooling supply flow"
+    },
+    {
+      "source": "sensor:aux:M2减速机温度",
+      "relationType": "ADJACENT_TO",
+      "target": "comp:m3_reducer",
+      "category": "candidate",
+      "engineeringBasis": "Circumferentially adjacent main-drive reducer on ring gear"
+    },
+    {
+      "source": "sensor:aux:M4减速机温度",
+      "relationType": "ADJACENT_TO",
+      "target": "comp:m3_reducer",
+      "category": "candidate",
+      "engineeringBasis": "Circumferentially adjacent main-drive reducer on ring gear"
+    },
+    {
+      "source": "sensor:aux:M1减速机温度",
+      "relationType": "ADJACENT_TO",
+      "target": "comp:m3_reducer",
+      "category": "candidate",
+      "engineeringBasis": "Nearby main-drive reducer in same ring sector"
+    },
+    {
+      "source": "sensor:aux:M12减速机温度",
+      "relationType": "SHARES_LUBRICATION",
+      "target": "comp:m3_reducer",
+      "category": "candidate",
+      "engineeringBasis": "Parallel reducer sharing main-drive gear-oil return manifold"
+    },
+    {
+      "source": "sensor:aux:M2电机温度",
+      "relationType": "ADJACENT_TO",
+      "target": "comp:m3_reducer",
+      "category": "candidate",
+      "engineeringBasis": "Adjacent drive motor thermally coupled via mounting flange"
+    },
+    {
+      "source": "sensor:aux:M4电机温度",
+      "relationType": "ADJACENT_TO",
+      "target": "comp:m3_reducer",
+      "category": "candidate",
+      "engineeringBasis": "Adjacent drive motor thermally coupled via mounting flange"
+    },
+    {
+      "source": "comp:gear_oil_tank",
+      "relationType": "SHARES_LUBRICATION",
+      "target": "comp:m3_reducer",
+      "category": "candidate",
+      "engineeringBasis": "Central gear-oil sump supplying lubrication to M3 reducer"
+    },
+    {
+      "source": "sensor:aux:回油流量",
+      "relationType": "SHARES_LUBRICATION",
+      "target": "comp:m3_reducer",
+      "category": "candidate",
+      "engineeringBasis": "Main-drive gear-oil return circulation flow"
+    },
+    {
+      "source": "sensor:aux:齿轮1#油泵压力",
+      "relationType": "SHARES_LUBRICATION",
+      "target": "comp:m3_reducer",
+      "category": "candidate",
+      "engineeringBasis": "Gear lubrication supply pump pressure"
+    },
+    {
+      "source": "sensor:aux:内循环出水温度",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:m3_reducer",
+      "category": "candidate",
+      "engineeringBasis": "Shared inner-loop cooling water return temperature"
+    },
+    {
+      "source": "sensor:aux:外水进水流量",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:m3_reducer",
+      "category": "candidate",
+      "engineeringBasis": "Outer-loop heat-exchanger cooling supply flow"
+    },
+    {
+      "source": "sensor:aux:齿轮1#油泵压力",
+      "relationType": "SHARES_LUBRICATION",
+      "target": "comp:gear_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Primary gear-oil circulation pump pressure"
+    },
+    {
+      "source": "sensor:aux:回油流量",
+      "relationType": "SHARES_LUBRICATION",
+      "target": "comp:gear_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Hot oil return flow from main-drive gearboxes"
+    },
+    {
+      "source": "comp:m3_reducer",
+      "relationType": "SHARES_LUBRICATION",
+      "target": "comp:gear_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Monitored main-drive reducer sharing gear-oil sump"
+    },
+    {
+      "source": "sensor:aux:M2减速机温度",
+      "relationType": "SHARES_LUBRICATION",
+      "target": "comp:gear_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Main-drive reducer draining into gear-oil sump"
+    },
+    {
+      "source": "sensor:aux:M4减速机温度",
+      "relationType": "SHARES_LUBRICATION",
+      "target": "comp:gear_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Main-drive reducer draining into gear-oil sump"
+    },
+    {
+      "source": "sensor:aux:M1减速机温度",
+      "relationType": "SHARES_LUBRICATION",
+      "target": "comp:gear_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Main-drive reducer draining into gear-oil sump"
+    },
+    {
+      "source": "sensor:aux:内循环出水温度",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:gear_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Inner-loop water outlet downstream of oil cooler"
+    },
+    {
+      "source": "sensor:aux:内循环流量",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:gear_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Inner-loop water flow through oil-water heat exchanger"
+    },
+    {
+      "source": "sensor:aux:内循环压力",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:gear_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Inner-loop cooling circuit pressure"
+    },
+    {
+      "source": "sensor:aux:外水进水流量",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:gear_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Outer-loop cooling water supply flow"
+    },
+    {
+      "source": "sensor:aux:L1区锚杆油箱温度",
+      "relationType": "SHARES_HYDRAULIC_LOOP",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Auxiliary rock-bolter L1 hydraulic tank on shared cooling bay"
+    },
+    {
+      "source": "sensor:aux:L2区锚杆油箱温度",
+      "relationType": "SHARES_HYDRAULIC_LOOP",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Auxiliary rock-bolter L2 hydraulic tank on shared cooling bay"
+    },
+    {
+      "source": "sensor:aux:机械手泵油箱温度",
+      "relationType": "SHARES_HYDRAULIC_LOOP",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Erector/manipulator hydraulic pump tank"
+    },
+    {
+      "source": "sensor:aux:内循环出水温度",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Inner-loop cooling water return from hydraulic oil cooler"
+    },
+    {
+      "source": "sensor:aux:内循环流量",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Inner-loop water flow through hydraulic oil cooler"
+    },
+    {
+      "source": "sensor:aux:内循环压力",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Inner-loop cooling water circuit pressure"
+    },
+    {
+      "source": "sensor:aux:外水进水流量",
+      "relationType": "SHARES_COOLING",
+      "target": "comp:hydraulic_oil_tank",
+      "category": "candidate",
+      "engineeringBasis": "Outer-loop heat-exchanger cooling supply flow"
+    }
+  ]
+}

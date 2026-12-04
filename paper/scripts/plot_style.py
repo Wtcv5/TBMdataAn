@@ -18,14 +18,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 # ---------------------------------------------------------------------------
-# Workspace paths
+# Workspace paths (portable relative to repo root)
 # ---------------------------------------------------------------------------
-WORKSPACE_ROOT = Path(r"f:\WTC\TBM AEI")
-DATA_ROOT = WORKSPACE_ROOT / "TBMdataAn"
-KRTD_EXP_DIR = DATA_ROOT / "krtd_exp"
+REPO_ROOT = Path(__file__).resolve().parents[2]
+WORKSPACE_ROOT = REPO_ROOT
+DATA_ROOT = REPO_ROOT
+KRTD_EXP_DIR = REPO_ROOT / "krtd_exp"
 KRTD_RESULTS_DIR = KRTD_EXP_DIR / "results"
-PILOT_RESULTS_DIR = DATA_ROOT / "pilot_krtd" / "results"
-OUT_DIR = WORKSPACE_ROOT / "paper_figures_sec4"
+KRTD_V3_DIR = KRTD_RESULTS_DIR / "v3"
+PILOT_RESULTS_DIR = REPO_ROOT / "pilot_krtd" / "results"
+OUT_DIR = REPO_ROOT / "paper" / "figures_sec4"
 
 # ---------------------------------------------------------------------------
 # Physical dimensions (Elsevier double-column full width = 190 mm)

@@ -26,3 +26,11 @@ TBM运行数据审计与初始预测基线。项目检查多设备导出数据�
 仓库包含代码、审计统计、模型指标、报告、图表，以及通过Git LFS保存的全部原始输入无损压缩包和SHA-256清单。解压后的原始目录、重复压缩备份、本地Python环境及生成的Parquet数据集、模型二进制、逐窗口预测缓存不纳入Git；这些派生文件可通过脚本重建。
 
 原始数据的设备编号与真实来源需进一步核对。当前指标使用未经单位转换的导出数值，不应据此推断地质状态、故障风险或最优控制策略。
+
+## KRTD-Net v3 实验与 AEI 论文资产
+
+- `krtd_exp/`：KRTD-Net v3 核心模型（`models/krtd_net_v3.py`）、AEI 基线（`models/aei_baselines.py`）、形式化热过程知识图谱编译器（`kg/thermal_kg.py`）及实验入口脚本（`run_krtd_v3.py`、`run_aei_baselines.py`、`run_engineering_eval.py`）。
+- `krtd_exp/results/v3/`：v3 实验汇总表、逐段 RMSE、JSON-LD 知识图谱实例（`tbm10_thermal_kg.jsonld`）、反事实与工程评估结果及轻量级模型权重（大体积预测缓存 `predictions/*.npz` 通过 `.gitignore` 排除，可由脚本复现）。
+- `paper/manuscripts/`：AEI 论文定稿（`KRTD_Net_AEI_Manuscript_v15_EN.docx`）。
+- `paper/figures_v15/`：v15 全套矢量图表（Fig. 1–14，含一体化共享 X 轴版 Fig. 8 及脚本 `generate_v15_fig3_fig8.py`）。
+- `paper/scripts/`：统一期刊绘图样式（`plot_style.py`）与各章节图表/文稿生成脚本。

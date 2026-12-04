@@ -1,0 +1,227 @@
+{
+  "seeds": [
+    42,
+    1024,
+    2025
+  ],
+  "models": {
+    "B3_RevIN_GRU": {
+      "per_seed": [
+        {
+          "name": "B3_RevIN_GRU",
+          "seed": 42,
+          "best_epoch": 3,
+          "best_val_loss": 0.34955,
+          "n_params": 105870,
+          "elapsed_sec": 4.88
+        },
+        {
+          "name": "B3_RevIN_GRU",
+          "seed": 1024,
+          "best_epoch": 3,
+          "best_val_loss": 0.35633,
+          "n_params": 105870,
+          "elapsed_sec": 3.68
+        },
+        {
+          "name": "B3_RevIN_GRU",
+          "seed": 2025,
+          "best_epoch": 4,
+          "best_val_loss": 0.35134,
+          "n_params": 105870,
+          "elapsed_sec": 4.06
+        }
+      ],
+      "n_params": 105870
+    },
+    "B4_DLinear": {
+      "per_seed": [
+        {
+          "name": "B4_DLinear",
+          "seed": 42,
+          "best_epoch": 11,
+          "best_val_loss": 0.32478,
+          "n_params": 41064,
+          "elapsed_sec": 1.97
+        },
+        {
+          "name": "B4_DLinear",
+          "seed": 1024,
+          "best_epoch": 31,
+          "best_val_loss": 0.32324,
+          "n_params": 41064,
+          "elapsed_sec": 3.83
+        },
+        {
+          "name": "B4_DLinear",
+          "seed": 2025,
+          "best_epoch": 32,
+          "best_val_loss": 0.32313,
+          "n_params": 41064,
+          "elapsed_sec": 4.02
+        }
+      ],
+      "n_params": 41064
+    },
+    "B5_TNN": {
+      "per_seed": [
+        {
+          "name": "B5_TNN",
+          "seed": 42,
+          "best_epoch": 28,
+          "best_val_loss": 0.39744,
+          "n_params": 1750,
+          "elapsed_sec": 305.74
+        },
+        {
+          "name": "B5_TNN",
+          "seed": 1024,
+          "best_epoch": 24,
+          "best_val_loss": 0.39665,
+          "n_params": 1750,
+          "elapsed_sec": 285.15
+        },
+        {
+          "name": "B5_TNN",
+          "seed": 2025,
+          "best_epoch": 17,
+          "best_val_loss": 0.39428,
+          "n_params": 1750,
+          "elapsed_sec": 221.14
+        }
+      ],
+      "n_params": 1750
+    },
+    "C2_Cond_GRU": {
+      "per_seed": [
+        {
+          "name": "C2_Cond_GRU",
+          "seed": 42,
+          "best_epoch": 15,
+          "best_val_loss": 0.16034,
+          "n_params": 179524,
+          "elapsed_sec": 78.93
+        },
+        {
+          "name": "C2_Cond_GRU",
+          "seed": 1024,
+          "best_epoch": 9,
+          "best_val_loss": 0.16175,
+          "n_params": 179524,
+          "elapsed_sec": 57.4
+        },
+        {
+          "name": "C2_Cond_GRU",
+          "seed": 2025,
+          "best_epoch": 14,
+          "best_val_loss": 0.15954,
+          "n_params": 179524,
+          "elapsed_sec": 75.19
+        }
+      ],
+      "n_params": 179524
+    },
+    "C1_Cond_HGB": {
+      "models": {
+        "m1_motor_h5": {
+          "val_rmse": 0.9041,
+          "cfg": {
+            "max_leaf_nodes": 63,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 80
+          }
+        },
+        "m1_motor_h15": {
+          "val_rmse": 2.1207,
+          "cfg": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 80
+          }
+        },
+        "m1_motor_h30": {
+          "val_rmse": 3.3441,
+          "cfg": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 80
+          }
+        },
+        "m3_reducer_h5": {
+          "val_rmse": 0.1445,
+          "cfg": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 80
+          }
+        },
+        "m3_reducer_h15": {
+          "val_rmse": 0.4439,
+          "cfg": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0,
+            "min_samples_leaf": 50
+          }
+        },
+        "m3_reducer_h30": {
+          "val_rmse": 0.7125,
+          "cfg": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 80
+          }
+        },
+        "gear_oil_tank_h5": {
+          "val_rmse": 0.3189,
+          "cfg": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 80
+          }
+        },
+        "gear_oil_tank_h15": {
+          "val_rmse": 0.5666,
+          "cfg": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 1.0,
+            "min_samples_leaf": 50
+          }
+        },
+        "gear_oil_tank_h30": {
+          "val_rmse": 0.8223,
+          "cfg": {
+            "max_leaf_nodes": 63,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 80
+          }
+        },
+        "hydraulic_oil_tank_h5": {
+          "val_rmse": 1.6283,
+          "cfg": {
+            "max_leaf_nodes": 63,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 80
+          }
+        },
+        "hydraulic_oil_tank_h15": {
+          "val_rmse": 2.1429,
+          "cfg": {
+            "max_leaf_nodes": 63,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 80
+          }
+        },
+        "hydraulic_oil_tank_h30": {
+          "val_rmse": 2.4634,
+          "cfg": {
+            "max_leaf_nodes": 31,
+            "l2_regularization": 10.0,
+            "min_samples_leaf": 80
+          }
+        }
+      },
+      "elapsed_sec": 274.58
+    }
+  },
+  "total_elapsed_sec": 1322.98
+}

@@ -1,25 +1,38 @@
 """Publication-grade vector diagram generator for AEI Section 1 & 3 (Fig. 1 - Fig. 4).
 
-Reuses the unified Elsevier / AEI typography and color palette from plot_style.py
-and exports PDF (fonttype 42), SVG (fonttype 'none'), and 600 DPI PNG to
-paper_figures_sec1_3/.
+Four distinct visual languages aligned 100% with the audited codebase
+(`krtd_exp/models/krtd_net_v3.py`, `krtd_exp/kg/thermal_kg.py`,
+`krtd_exp/results/v3/tbm10_thermal_kg.jsonld`, `Fig01_TBM_thermal_processes_integrated.svg`)
+and latest manuscript (`paper/manuscripts/KRTD_Net_AEI_Manuscript_v5.docx`):
+  - Fig. 1 (Sec 1):       Mechanical Engineering Visualization (lossless real CAD + schematic topology)
+  - Fig. 2 (Sec 3.1):     Computational Architecture (miniature data/compute objects + 3-path KG decoupling)
+  - Fig. 3 (Sec 3.2):     Semantic Graph Visualization (verified JSON-LD subgraph + unidirectional compilation)
+  - Fig. 4 (Sec 3.3-3.4): Neural Computational Graph (LSTM/GRU-style ZOH cell + Training vs. Inference)
+
+Every figure uses an exact 1:1 millimeter coordinate system (190 mm double-column full width)
+to guarantee zero text overflow, zero label collisions, and >= 6.8 pt typography at print scale.
+Exports PDF (fonttype 42), SVG (fonttype 'none'), and 600 DPI PNG to paper/figures_sec1_3/.
 
 Usage:
-    python scripts/generate_sec1_3_figures.py --figs all
-    python scripts/generate_sec1_3_figures.py --figs 1 2
+    python paper/scripts/generate_sec1_3_figures.py --figs all
+    python paper/scripts/generate_sec1_3_figures.py --figs 1 2 3 4
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
+import io
+import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
 
-import matplotlib.gridspec as gridspec
 import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
+from PIL import Image
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
@@ -31,28 +44,59 @@ from plot_style import (
     save_figure,
 )
 
-SEC1_3_OUT_DIR = WORKSPACE_ROOT / "paper_figures_sec1_3"
+SEC1_3_OUT_DIR = WORKSPACE_ROOT / "paper" / "figures_sec1_3"
+SVG_CAD_PATH = WORKSPACE_ROOT / "Fig01_TBM_thermal_processes_integrated.svg"
+KG_JSONLD_PATH = WORKSPACE_ROOT / "krtd_exp" / "results" / "v3" / "tbm10_thermal_kg.jsonld"
+KG_STATS_PATH = WORKSPACE_ROOT / "krtd_exp" / "results" / "v3" / "tbm10_thermal_kg_stats.json"
 
 # ---------------------------------------------------------------------------
-# Semantic Diagram Box Styles (100% consistent with Section 4 palette)
+# Global Semantic Palette (100% consistent with Section 4 Fig. 5 - Fig. 13)
 # ---------------------------------------------------------------------------
+C_TEAL = "#0F766E"
+C_TEAL_BG = "#F0FDFA"
+C_TEAL_HI = "#CCFBF1"
+
+C_SLATE = "#334155"
+C_SLATE_LT = "#64748B"
+C_SLATE_BG = "#F8FAFC"
+C_SLATE_MID = "#E2E8F0"
+
+C_OCHRE = "#C28538"
+C_OCHRE_DK = "#B45309"
+C_OCHRE_BG = "#FFFBEB"
+
+C_BLUE = "#0284C7"
+C_BLUE_BG = "#F0F9FF"
+C_BLUE_HI = "#E0F2FE"
+
+C_TEXT = "#1E293B"
+C_SUB = "#475569"
+C_BORDER = "#CBD5E1"
+
 BOX_STYLES = {
-    "teal": dict(fc="#F0FDFA", ec="#0F766E", lw=1.20, tc="#0F172A"),
-    "teal_bold": dict(fc="#CCFBF1", ec="#0F766E", lw=1.45, tc="#0F172A"),
-    "slate": dict(fc="#F8FAFC", ec="#334155", lw=0.95, tc="#0F172A"),
-    "slate_dark": dict(fc="#E2E8F0", ec="#334155", lw=1.05, tc="#0F172A"),
-    "ochre": dict(fc="#FFFBEB", ec="#C28538", lw=1.00, tc="#0F172A"),
-    "ochre_dash": dict(fc="#FFFBEB", ec="#B45309", lw=1.05, ls="--", tc="#0F172A"),
-    "blue": dict(fc="#F0F9FF", ec="#0284C7", lw=1.00, tc="#0F172A"),
-    "blue_bold": dict(fc="#E0F2FE", ec="#0284C7", lw=1.20, tc="#0F172A"),
-    "white": dict(fc="#FFFFFF", ec="#94A3B8", lw=0.80, tc="#0F172A"),
+    "teal": dict(fc=C_TEAL_BG, ec=C_TEAL, lw=1.15, tc=C_TEXT),
+    "teal_bold": dict(fc=C_TEAL_HI, ec=C_TEAL, lw=1.40, tc=C_TEXT),
+    "slate": dict(fc=C_SLATE_BG, ec=C_SLATE, lw=0.95, tc=C_TEXT),
+    "slate_dark": dict(fc=C_SLATE_MID, ec=C_SLATE, lw=1.05, tc=C_TEXT),
+    "ochre": dict(fc=C_OCHRE_BG, ec=C_OCHRE, lw=1.00, tc=C_TEXT),
+    "ochre_dash": dict(fc=C_OCHRE_BG, ec=C_OCHRE_DK, lw=1.05, ls="--", tc=C_TEXT),
+    "blue": dict(fc=C_BLUE_BG, ec=C_BLUE, lw=1.00, tc=C_TEXT),
+    "blue_bold": dict(fc=C_BLUE_HI, ec=C_BLUE, lw=1.20, tc=C_TEXT),
+    "white": dict(fc="#FFFFFF", ec="#94A3B8", lw=0.85, tc=C_TEXT),
 }
 
 
-def setup_canvas(ax: plt.Axes, xlim: tuple[float, float], ylim: tuple[float, float]) -> None:
-    ax.set_xlim(*xlim)
-    ax.set_ylim(*ylim)
+# ---------------------------------------------------------------------------
+# Shared Vector Drawing Primitives (1 data unit == 1.00 mm)
+# ---------------------------------------------------------------------------
+def make_mm_canvas(width_mm: float, height_mm: float) -> tuple[plt.Figure, plt.Axes]:
+    fig = plt.figure(figsize=fig_size_mm(width_mm, height_mm))
+    ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
+    ax.set_xlim(0.0, width_mm)
+    ax.set_ylim(0.0, height_mm)
+    ax.set_aspect("equal")
     ax.axis("off")
+    return fig, ax
 
 
 def draw_box(
@@ -63,15 +107,15 @@ def draw_box(
     h: float,
     text: str,
     style: str = "slate",
-    fontsize: float = 6.8,
+    fontsize: float = 7.2,
     bold: bool = False,
     rounding: float = 1.4,
     zorder: int = 3,
     ha: str = "center",
     va: str = "center",
     linespacing: float = 1.15,
+    pad_x: float = 1.5,
 ) -> dict[str, Any]:
-    """Draw a rounded box at (x, y) bottom-left with width w, height h and return exact anchors."""
     st = BOX_STYLES[style]
     patch = mpatches.FancyBboxPatch(
         (x, y),
@@ -86,7 +130,7 @@ def draw_box(
     )
     ax.add_patch(patch)
     if text:
-        tx = x + w / 2.0 if ha == "center" else x + 0.08 * w
+        tx = x + w / 2.0 if ha == "center" else x + pad_x
         ty = y + h / 2.0
         ax.text(
             tx,
@@ -118,12 +162,12 @@ def draw_arrow(
     ax: plt.Axes,
     p0: tuple[float, float],
     p1: tuple[float, float],
-    color: str = "#334155",
-    lw: float = 1.0,
+    color: str = C_SLATE,
+    lw: float = 1.05,
     ls: str = "-",
     rad: float = 0.0,
     mutation_scale: float = 8.5,
-    zorder: int = 4,
+    zorder: int = 5,
     arrowstyle: str = "-|>",
 ) -> None:
     arr = mpatches.FancyArrowPatch(
@@ -145,13 +189,12 @@ def draw_arrow(
 def draw_ortho_arrow(
     ax: plt.Axes,
     pts: list[tuple[float, float]],
-    color: str = "#334155",
-    lw: float = 1.0,
+    color: str = C_SLATE,
+    lw: float = 1.05,
     ls: str = "-",
     mutation_scale: float = 8.5,
-    zorder: int = 4,
+    zorder: int = 5,
 ) -> None:
-    """Draw a clean multi-segment orthogonal polyline ending with a crisp arrowhead."""
     if len(pts) < 2:
         return
     if len(pts) > 2:
@@ -161,560 +204,1025 @@ def draw_ortho_arrow(
     draw_arrow(ax, pts[-2], pts[-1], color=color, lw=lw, ls=ls, mutation_scale=mutation_scale, zorder=zorder)
 
 
+def draw_op_circle(
+    ax: plt.Axes,
+    cx: float,
+    cy: float,
+    r: float,
+    symbol: str,
+    fc: str = "#FFFFFF",
+    ec: str = C_TEAL,
+    tc: str = C_TEAL,
+    fontsize: float = 8.2,
+    lw: float = 1.15,
+    zorder: int = 6,
+) -> dict[str, Any]:
+    circ = mpatches.Circle((cx, cy), r, facecolor=fc, edgecolor=ec, linewidth=lw, zorder=zorder)
+    ax.add_patch(circ)
+    ax.text(cx, cy, symbol, fontsize=fontsize, fontweight="bold", color=tc, ha="center", va="center", zorder=zorder + 1)
+    return {
+        "cx": cx,
+        "cy": cy,
+        "r": r,
+        "top": (cx, cy + r),
+        "bottom": (cx, cy - r),
+        "left": (cx - r, cy),
+        "right": (cx + r, cy),
+    }
+
+
+def extract_cad_images_from_svg(svg_path: Path) -> tuple[np.ndarray, np.ndarray]:
+    """Losslessly decode the two original CAD PNG renderings from the source SVG."""
+    svg_text = svg_path.read_text(encoding="utf-8")
+    matches = list(re.finditer(r"data:image/png;base64,([A-Za-z0-9+/=\s]+)", svg_text))
+    if len(matches) < 2:
+        raise RuntimeError(f"Expected 2 embedded CAD PNGs in {svg_path}, found {len(matches)}")
+    imgs = []
+    for m in matches[:2]:
+        raw = base64.b64decode(m.group(1))
+        im = Image.open(io.BytesIO(raw)).convert("RGBA")
+        imgs.append(np.asarray(im))
+    return imgs[0], imgs[1]
+
+
 # =============================================================================
-# FIG. 1 (Sec 1): Multi-System TBM Thermal Processes & Three Core Challenges
-# (Strictly conceptual - ZERO Section 4 numeric values)
+# FIG. 1 (Sec 1): Mechanical Engineering Visualization
+# - Real lossless TBM CAD assembly as sole hero (full scene + 12-unit inset)
+# - Refined schematic functional thermal-process topology below
+# - ZERO challenge cards, ZERO large text boxes, ZERO math symbols/Sec-4 values
 # =============================================================================
 def build_fig1() -> dict[str, Any]:
-    fig = plt.figure(figsize=fig_size_mm(190.0, 98.0))
-    gs = gridspec.GridSpec(1, 2, figure=fig, width_ratios=[1.16, 1.0], wspace=0.08)
+    cad_main, cad_inset = extract_cad_images_from_svg(SVG_CAD_PATH)
+    fig, ax = make_mm_canvas(190.0, 108.0)
 
     # -------------------------------------------------------------------------
-    # (a) Multi-system TBM thermal processes in advancing tunnels
+    # (a) Real TBM CAD Scene & Main-Drive Zoomed Detail (y = 50..108 mm)
     # -------------------------------------------------------------------------
-    ax_a = fig.add_subplot(gs[0])
-    setup_canvas(ax_a, (0, 100), (0, 92))
-    ax_a.text(0.5, 90.8, "(a) Multi-system TBM thermal processes", fontsize=8.8, fontweight="bold", va="top", ha="left")
-
-    # Outer dashed tunnel rock-mass envelope
-    tunnel = mpatches.FancyBboxPatch(
-        (1.5, 16.5),
-        97.0,
-        68.5,
-        boxstyle="round,pad=0.0,rounding_size=2.2",
-        facecolor="#F8FAFC",
-        edgecolor="#94A3B8",
-        linewidth=0.95,
-        linestyle="--",
-        zorder=1,
-    )
-    ax_a.add_patch(tunnel)
-    ax_a.text(3.5, 83.4, "Excavated tunnel rock mass & ambient thermal boundary", fontsize=6.4, style="italic", color="#475569", va="top", ha="left", zorder=2)
-
-    # Cutterhead (left vertical excitation block)
-    b_cut = draw_box(
-        ax_a, 3.8, 42.0, 15.2, 31.0,
-        "Cutterhead\nFace\n\nTorque &\nThrust",
-        style="ochre", fontsize=6.4, bold=True, rounding=1.6,
-    )
-    # Hydraulic pumps (lower left excitation block)
-    b_pump = draw_box(
-        ax_a, 3.8, 25.5, 15.2, 13.0,
-        "Hydraulic\nPumps &\nPressures",
-        style="ochre", fontsize=6.2, bold=True, rounding=1.5,
+    ax.text(1.5, 106.8, "(a)", fontsize=9.5, fontweight="bold", color=C_TEXT, ha="left", va="top")
+    ax.text(
+        8.2,
+        106.6,
+        "Open-type hard-rock TBM assembly and main-drive subsystem",
+        fontsize=9.0,
+        fontweight="bold",
+        color=C_TEXT,
+        ha="left",
+        va="top",
     )
 
-    # Four core thermal-capacity components (middle column, generous width = 34.0)
-    b_m1 = draw_box(ax_a, 27.5, 64.5, 34.0, 10.2, "Main Drive Motor\n(fast thermal response)", style="teal", fontsize=6.3, bold=True)
-    b_m3 = draw_box(ax_a, 27.5, 51.5, 34.0, 10.2, "Main Drive Reducer\n(delayed thermal lag)", style="teal", fontsize=6.3, bold=True)
-    b_gear = draw_box(ax_a, 27.5, 38.5, 34.0, 10.2, "Gear Oil Tank\n(large oil-sump inertia)", style="teal", fontsize=6.3, bold=True)
-    b_hyd = draw_box(ax_a, 27.5, 25.5, 34.0, 10.2, "Hydraulic Oil Tank\n(multi-circuit return)", style="teal", fontsize=6.3, bold=True)
-
-    # Shared cooling circuit (right vertical block)
-    b_cool = draw_box(
-        ax_a, 72.5, 27.5, 23.8, 45.5,
-        "Shared Cooling\nCircuits\n\nInner-loop\nwater supply\n&\nOuter-loop\nheat exchanger\n\n(cooling anchor &\ncross-coupling)",
-        style="blue", fontsize=6.2, bold=False, rounding=1.8,
+    main_x0, main_w = 4.0, 182.0
+    main_h = main_w * (cad_main.shape[0] / cad_main.shape[1])  # 47.07 mm
+    main_y0 = 55.8
+    ax.imshow(
+        cad_main,
+        extent=[main_x0, main_x0 + main_w, main_y0, main_y0 + main_h],
+        interpolation="lanczos",
+        zorder=2,
     )
 
-    # 1) Heat generation arrows (warm ochre solid)
-    draw_ortho_arrow(ax_a, [(b_cut["x1"], 69.6), b_m1["left"]], color="#C28538", lw=1.2)
-    draw_ortho_arrow(ax_a, [(b_cut["x1"], 56.6), b_m3["left"]], color="#C28538", lw=1.2)
-    draw_ortho_arrow(ax_a, [(b_cut["x1"], 45.5), (23.2, 45.5), (23.2, 43.6), b_gear["left"]], color="#C28538", lw=1.2)
-    draw_ortho_arrow(ax_a, [b_pump["right"], (23.2, b_pump["cy"]), (23.2, b_hyd["cy"]), b_hyd["left"]], color="#C28538", lw=1.2)
-    ax_a.text(23.2, 75.5, "Heat\ngen.", fontsize=6.0, color="#B45309", fontweight="bold", ha="center", va="bottom")
+    ins_x0, ins_w = 8.2, 26.8
+    ins_h = ins_w * (cad_inset.shape[0] / cad_inset.shape[1])  # 25.21 mm
+    ins_y0 = 78.0
+    ax.add_patch(
+        mpatches.FancyBboxPatch(
+            (ins_x0 - 1.2, ins_y0 - 1.0),
+            ins_w + 2.4,
+            ins_h + 2.0,
+            boxstyle="round,pad=0.0,rounding_size=2.0",
+            facecolor="#FFFFFF",
+            edgecolor="#CBD5E1",
+            linewidth=0.85,
+            zorder=2.5,
+        )
+    )
+    ax.imshow(
+        cad_inset,
+        extent=[ins_x0, ins_x0 + ins_w, ins_y0, ins_y0 + ins_h],
+        interpolation="lanczos",
+        zorder=3,
+    )
 
-    # 2) Shared cooling loops (cerulean blue double-direction arrows)
-    for b_comp in (b_m1, b_m3, b_gear, b_hyd):
-        cy = b_comp["cy"]
-        draw_arrow(ax_a, (b_cool["x0"], cy + 1.5), (b_comp["x1"], cy + 1.5), color="#0284C7", lw=0.95, mutation_scale=7.5)
-        draw_arrow(ax_a, (b_comp["x1"], cy - 1.5), (b_cool["x0"], cy - 1.5), color="#0284C7", lw=0.85, ls="--", mutation_scale=7.5)
-    ax_a.text(67.0, 75.5, "Supply /\nreturn", fontsize=5.9, color="#0284C7", fontweight="bold", ha="center", va="bottom")
+    def svg_cad_to_mm(x_svg: float, y_svg: float) -> tuple[float, float]:
+        u = (x_svg - 70.0) / 3260.0
+        v = (y_svg - 92.0) / 843.13
+        return (main_x0 + u * main_w, main_y0 + (1.0 - v) * main_h)
 
-    # Candidate adjacent conduction dashed line between Motor & Reducer
-    draw_arrow(ax_a, (b_m1["cx"], b_m1["y0"]), (b_m3["cx"], b_m3["y1"]), color="#B45309", lw=0.95, ls="--", arrowstyle="<->", mutation_scale=6.5)
+    # Prominent dashed highlight ellipse around main drive behind cutterhead
+    el_x, el_y = svg_cad_to_mm(284.0, 733.7)
+    ax.add_patch(
+        mpatches.Ellipse(
+            (el_x, el_y),
+            width=6.6,
+            height=11.0,
+            angle=13.0,
+            facecolor="none",
+            edgecolor=C_SLATE,
+            linewidth=1.0,
+            linestyle=(0, (3.0, 2.0)),
+            zorder=5,
+        )
+    )
+    el_top_x, el_top_y = svg_cad_to_mm(319.0, 665.7)
+    ax.plot(
+        [ins_x0 + ins_w * 0.48, ins_x0 + ins_w * 0.48, el_top_x],
+        [ins_y0 - 1.0, el_top_y + 2.6, el_top_y],
+        color=C_SLATE,
+        linewidth=1.0,
+        linestyle=(0, (3.0, 2.0)),
+        zorder=5,
+    )
 
-    # 3) Bottom regime switching strip inside tunnel
-    ax_a.text(3.8, 20.5, "Regime:", fontsize=6.3, fontweight="bold", color="#334155", va="center", ha="left", zorder=3)
-    strip_x = 16.5
-    strip_segs = [
-        (17.5, "Excavation", "#FEF3C7", "#C28538"),
-        (14.0, "Shutdown", "#E2E8F0", "#64748B"),
-        (17.5, "Excavation", "#FEF3C7", "#C28538"),
-        (13.0, "Regrip", "#E2E8F0", "#64748B"),
-        (17.5, "Excavation", "#FEF3C7", "#C28538"),
+    # Main drive callout
+    ax.text(38.0, 99.4, "Main drive assembly", fontsize=8.4, fontweight="bold", color=C_TEXT, ha="left", va="top", zorder=5)
+    ax.text(38.0, 95.1, "12 circumferential drive units", fontsize=7.4, color=C_SUB, ha="left", va="top", zorder=5)
+    ax.plot([38.0, 41.2], [90.2, 90.2], color=C_TEAL, linewidth=1.6, zorder=5)
+    ax.text(42.4, 90.2, "Motor & reducer thermal states", fontsize=7.4, fontweight="bold", color=C_TEAL, ha="left", va="center", zorder=5)
+
+    # Cutterhead callout
+    ch_x, ch_y = svg_cad_to_mm(231.8, 761.6)
+    ax.scatter([ch_x], [ch_y], s=24, facecolor=C_OCHRE, edgecolor="#FFFFFF", linewidth=0.9, zorder=6)
+    ax.plot([ch_x, 8.2, 3.0], [ch_y, 55.4, 55.4], color=C_OCHRE, linewidth=1.05, zorder=5)
+    ax.text(3.0, 54.4, "Cutterhead", fontsize=8.0, fontweight="bold", color=C_TEXT, ha="left", va="top", zorder=5)
+    ax.text(3.0, 50.8, "Excavation torque & thrust", fontsize=7.1, color=C_OCHRE_DK, ha="left", va="top", zorder=5)
+
+    # Hydraulic actuators callout
+    hy_x, hy_y = svg_cad_to_mm(742.4, 677.9)
+    ax.scatter([hy_x], [hy_y], s=24, facecolor=C_SLATE, edgecolor="#FFFFFF", linewidth=0.9, zorder=6)
+    ax.plot([hy_x, hy_x + 2.2, 51.5], [hy_y, 61.3, 61.3], color=C_SLATE, linewidth=1.05, zorder=5)
+    ax.text(52.5, 61.3, "Hydraulic actuators", fontsize=8.0, fontweight="bold", color=C_TEXT, ha="left", va="center", zorder=5)
+    ax.text(52.5, 57.6, "Thrust & gripper actuation", fontsize=7.1, color=C_SUB, ha="left", va="center", zorder=5)
+
+    # Tunnel advancement direction (leftward toward cutterhead face)
+    draw_arrow(ax, (176.0, 63.8), (144.0, 63.8), color=C_SLATE, lw=1.15, mutation_scale=9.5, zorder=5)
+    ax.text(160.0, 61.5, "Tunnel advancement direction", fontsize=7.3, fontweight="bold", color=C_SLATE, ha="center", va="top", zorder=5)
+    ax.text(160.0, 58.0, "(nonstationary rock-mass & seasonal boundary)", fontsize=7.0, style="italic", color=C_SUB, ha="center", va="top", zorder=5)
+
+    # Separator line
+    ax.plot([2.0, 188.0], [47.2, 47.2], color="#E2E8F0", linewidth=0.9, zorder=2)
+
+    # -------------------------------------------------------------------------
+    # (b) Typical Functional Thermal-Process Topology (Schematic, y = 0..46.5 mm)
+    # -------------------------------------------------------------------------
+    ax.text(1.5, 45.8, "(b)", fontsize=9.5, fontweight="bold", color=C_TEXT, ha="left", va="top")
+    ax.text(
+        8.2,
+        45.6,
+        "Thermal-process relations — Typical functional topology (schematic, not installation piping)",
+        fontsize=8.6,
+        fontweight="bold",
+        color=C_TEXT,
+        ha="left",
+        va="top",
+    )
+
+    xs_nodes = [26.0, 62.5, 99.0, 136.5]
+    y_badge = 29.5
+    node_meta = [
+        ("M1 Motor", "Electrical losses"),
+        ("M3 Reducer", "Mechanical losses"),
+        ("Gear Oil Tank", "Lubricating oil"),
+        ("Hydraulic Oil Tank", "Hydraulic return oil"),
     ]
-    for sw, slbl, sfc, sec in strip_segs:
-        rect = mpatches.FancyBboxPatch((strip_x, 18.2), sw - 0.9, 4.6, boxstyle="round,pad=0.0,rounding_size=0.6", fc=sfc, ec=sec, lw=0.75, zorder=3)
-        ax_a.add_patch(rect)
-        ax_a.text(strip_x + (sw - 0.9) / 2, 20.5, slbl, fontsize=5.6, ha="center", va="center", color="#1E293B", fontweight="bold", zorder=4)
-        strip_x += sw
+    r_t = 2.65
+    for cx, (title, sub) in zip(xs_nodes, node_meta):
+        ax.text(cx, 37.5, title, fontsize=8.0, fontweight="bold", color=C_TEAL, ha="center", va="bottom", zorder=5)
+        ax.text(cx, 33.7, sub, fontsize=7.1, color=C_OCHRE_DK, ha="center", va="bottom", zorder=5)
+        draw_op_circle(ax, cx, y_badge, r_t, "T", fc=C_TEAL_BG, ec=C_TEAL, tc=C_TEAL, fontsize=7.8, lw=1.25, zorder=6)
 
-    # Tunnel advancement arrow well above legend
-    draw_arrow(ax_a, (12.0, 12.2), (88.0, 12.2), color="#334155", lw=1.25, mutation_scale=10.0)
-    ax_a.text(50.0, 9.6, "Tunnel advancement & seasonal shift (nonstationary boundary)", fontsize=6.4, fontweight="bold", color="#334155", ha="center", va="top")
+    # Horizontal functional associations
+    ax.plot([xs_nodes[0] + r_t + 0.5, xs_nodes[1] - r_t - 0.5], [y_badge, y_badge],
+            color=C_SLATE_LT, linewidth=1.15, linestyle=(0, (3.2, 2.2)), zorder=4)
+    ax.text(0.5 * (xs_nodes[0] + xs_nodes[1]), y_badge + 1.4, "Main-drive system",
+            fontsize=7.0, color=C_SUB, ha="center", va="bottom", zorder=5)
 
-    # Compact legend cleanly below advancement label
-    leg_items = [
-        mpatches.Patch(fc="#FFFBEB", ec="#C28538", lw=0.9, label="Heat generation"),
-        mpatches.Patch(fc="#F0F9FF", ec="#0284C7", lw=0.9, label="Shared cooling"),
-        mpatches.Patch(fc="#F0FDFA", ec="#0F766E", lw=1.0, label="Thermal states"),
-    ]
-    ax_a.legend(handles=leg_items, loc="lower center", bbox_to_anchor=(0.50, -0.025), ncol=3, fontsize=6.3, frameon=False, handlelength=1.1, columnspacing=0.8)
+    draw_arrow(ax, (xs_nodes[1] + r_t + 0.5, y_badge), (xs_nodes[2] - r_t - 0.5, y_badge),
+               color=C_OCHRE, lw=1.25, ls="--", mutation_scale=8.5, zorder=5)
+    ax.text(0.5 * (xs_nodes[1] + xs_nodes[2]), y_badge + 1.4, "Lubrication heat",
+            fontsize=7.0, color=C_OCHRE_DK, ha="center", va="bottom", zorder=5)
 
-    # -------------------------------------------------------------------------
-    # (b) Core modeling challenges motivating KRTD-Net (3 conceptual cards)
-    # -------------------------------------------------------------------------
-    ax_b = fig.add_subplot(gs[1])
-    setup_canvas(ax_b, (0, 100), (0, 92))
-    ax_b.text(1.5, 90.8, "(b) Core modeling challenges", fontsize=8.8, fontweight="bold", va="top", ha="left")
+    draw_arrow(ax, (176.5, y_badge), (xs_nodes[3] + r_t + 0.6, y_badge),
+               color=C_OCHRE, lw=1.25, ls="--", mutation_scale=8.5, zorder=5)
+    ax.text(158.0, y_badge + 1.4, "Pump / valve losses",
+            fontsize=7.0, color=C_OCHRE_DK, ha="center", va="bottom", zorder=5)
 
-    # Card 1: Unstructured channels & selective coupling
-    draw_box(ax_b, 1.5, 59.5, 97.0, 25.5, "", style="white", rounding=2.0, zorder=1)
-    ax_b.text(4.0, 83.2, "Challenge 1: Unstructured channels & selective coupling", fontsize=6.1, fontweight="bold", color="#0F172A", va="top", ha="left", zorder=3)
-    for k in range(5):
-        rect = mpatches.Rectangle((5.5, 64.5 + k * 2.6), 17.5, 1.5, fc="#CBD5E1", ec="#64748B", lw=0.5, zorder=3)
-        ax_b.add_patch(rect)
-    ax_b.text(14.2, 61.6, "Flat SCADA\nchannels", fontsize=5.9, color="#475569", ha="center", va="center", zorder=3)
-    draw_arrow(ax_b, (25.5, 71.0), (34.5, 71.0), color="#475569", lw=0.95, mutation_scale=8.0)
-    ax_b.text(30.0, 73.2, "vs.", fontsize=6.3, fontweight="bold", color="#475569", ha="center")
-    n1 = draw_box(ax_b, 37.0, 72.5, 15.5, 5.6, "Load", style="ochre", fontsize=6.1, rounding=1.0, zorder=3)
-    n2 = draw_box(ax_b, 37.0, 63.5, 15.5, 5.6, "Aux.", style="ochre_dash", fontsize=6.1, rounding=1.0, zorder=3)
-    n3 = draw_box(ax_b, 61.5, 67.8, 19.0, 6.6, "Target\nState", style="teal", fontsize=6.2, bold=True, rounding=1.0, zorder=3)
-    draw_arrow(ax_b, n1["right"], (n3["x0"], n3["cy"] + 1.5), color="#334155", lw=1.05, mutation_scale=7.5)
-    draw_arrow(ax_b, n2["right"], (n3["x0"], n3["cy"] - 1.5), color="#B45309", lw=0.95, ls="--", mutation_scale=7.5)
-    ax_b.text(83.0, 74.5, "Solid:\ndeterm.", fontsize=5.8, color="#334155", ha="left", va="center")
-    ax_b.text(83.0, 65.5, "Dashed:\nsparse", fontsize=5.8, color="#B45309", ha="left", va="center")
+    # Vertical heat-rejection arrows into inner-loop header
+    y_hdr_top = 20.6
+    for cx in xs_nodes:
+        draw_arrow(ax, (cx, y_badge - r_t - 0.4), (cx, y_hdr_top + 0.5),
+                   color=C_BLUE, lw=1.15, ls="--", mutation_scale=8.0, zorder=5)
 
-    # Card 2: Multi-scale lags & regime transitions
-    draw_box(ax_b, 1.5, 31.0, 97.0, 25.5, "", style="white", rounding=2.0, zorder=1)
-    ax_b.text(4.0, 54.7, "Challenge 2: Multi-scale lags & regime transitions", fontsize=6.1, fontweight="bold", color="#0F172A", va="top", ha="left", zorder=3)
-    ax_b.add_patch(mpatches.Rectangle((7.0, 34.5), 25.0, 14.5, fc="#FEF3C7", alpha=0.55, ec="none", zorder=2))
-    ax_b.add_patch(mpatches.Rectangle((32.0, 34.5), 25.0, 14.5, fc="#F1F5F9", alpha=0.85, ec="none", zorder=2))
-    ax_b.plot([7.0, 57.0], [34.5, 34.5], color="#334155", lw=0.75, zorder=3)
-    ax_b.plot([7.0, 7.0], [34.5, 49.0], color="#334155", lw=0.75, zorder=3)
-    ax_b.plot([32.0, 32.0], [34.5, 49.0], color="#64748B", lw=0.7, ls=":", zorder=3)
-    t_s = np.linspace(0, 1, 80)
-    y_fast = np.where(t_s <= 0.5, 36.2 + 9.2 * (1 - np.exp(-7 * t_s)), 36.2 + 8.9 * np.exp(-6.5 * (t_s - 0.5)))
-    y_slow = np.where(t_s <= 0.62, 35.8 + 6.0 * (1 - np.exp(-2.8 * np.maximum(t_s - 0.14, 0))), 35.8 + 4.4 * np.exp(-2.0 * (t_s - 0.62)))
-    ax_b.plot(7.0 + 50.0 * t_s, y_fast, color="#0F766E", lw=1.35, zorder=4)
-    ax_b.plot(7.0 + 50.0 * t_s, y_slow, color="#C28538", lw=1.30, ls="--", zorder=4)
-    ax_b.text(19.5, 48.2, "Excav.", fontsize=5.8, color="#92400E", ha="center", va="top", fontweight="bold")
-    ax_b.text(44.5, 48.2, "Shutdown", fontsize=5.8, color="#475569", ha="center", va="top", fontweight="bold")
-    ax_b.text(32.0, 32.6, "Time", fontsize=5.9, color="#475569", ha="center", va="center")
-    ax_b.text(60.5, 47.0, "• Fast motor vs.\n  lagged reducer", fontsize=6.1, color="#0F766E", fontweight="bold", va="top", ha="left")
-    ax_b.text(60.5, 39.8, "• Black-box models\n  lack what-if\n  simulation control", fontsize=6.0, color="#475569", va="top", ha="left")
+    hx_x0, hx_y0, hx_w, hx_h = 156.5, 9.6, 22.0, 14.5
+    draw_arrow(ax, (xs_nodes[0], y_hdr_top), (hx_x0 - 0.5, y_hdr_top),
+               color=C_BLUE, lw=1.65, mutation_scale=9.5, zorder=5)
 
-    # Card 3: Nonstationary cross-period baseline drift
-    draw_box(ax_b, 1.5, 2.5, 97.0, 25.5, "", style="white", rounding=2.0, zorder=1)
-    ax_b.text(4.0, 26.2, "Challenge 3: Nonstationary cross-period baseline drift", fontsize=6.1, fontweight="bold", color="#0F172A", va="top", ha="left", zorder=3)
-    ax_b.plot([7.0, 57.0], [6.5, 6.5], color="#334155", lw=0.75, zorder=3)
-    xg = np.linspace(0, 1, 100)
-    g1 = 6.5 + 11.2 * np.exp(-((xg - 0.34) / 0.14) ** 2)
-    g2 = 6.5 + 11.2 * np.exp(-((xg - 0.66) / 0.16) ** 2)
-    ax_b.fill_between(7.0 + 50.0 * xg, 6.5, g1, color="#3B6998", alpha=0.45, zorder=2)
-    ax_b.plot(7.0 + 50.0 * xg, g1, color="#3B6998", lw=1.15, zorder=3)
-    ax_b.fill_between(7.0 + 50.0 * xg, 6.5, g2, color="#C28538", alpha=0.50, zorder=2)
-    ax_b.plot(7.0 + 50.0 * xg, g2, color="#C28538", lw=1.15, zorder=3)
-    draw_arrow(ax_b, (25.0, 18.8), (39.5, 18.8), color="#B45309", lw=1.15, mutation_scale=8.0)
-    ax_b.text(32.2, 20.0, "Baseline drift", fontsize=6.0, fontweight="bold", color="#B45309", ha="center", va="bottom")
-    ax_b.text(21.0, 4.5, "Period 1", fontsize=6.0, color="#3B6998", fontweight="bold", ha="center")
-    ax_b.text(43.0, 4.5, "Period 2", fontsize=6.0, color="#C28538", fontweight="bold", ha="center")
-    ax_b.text(60.5, 18.5, "• Cooling-water &\n  seasonal shift", fontsize=6.1, color="#334155", fontweight="bold", va="top", ha="left")
-    ax_b.text(60.5, 11.5, "• Absolute-level\n  mappings degrade\n  across periods", fontsize=6.0, color="#475569", va="top", ha="left")
+    ax.add_patch(
+        mpatches.FancyBboxPatch(
+            (hx_x0, hx_y0), hx_w, hx_h,
+            boxstyle="round,pad=0.0,rounding_size=1.2",
+            facecolor=C_BLUE_BG, edgecolor=C_BLUE, linewidth=1.25, zorder=4,
+        )
+    )
+    ax.text(hx_x0 + hx_w / 2.0, hx_y0 + hx_h + 1.0, "Heat exchanger",
+            fontsize=7.5, fontweight="bold", color=C_BLUE, ha="center", va="bottom", zorder=6)
+
+    y_hx_in = y_hdr_top
+    y_hx_out = 13.4
+    draw_arrow(ax, (hx_x0 - 0.5, y_hx_in), (hx_x0 + hx_w - 1.5, y_hx_in), color=C_BLUE, lw=1.4, mutation_scale=8.0, zorder=5)
+    draw_arrow(ax, (hx_x0 + hx_w - 1.5, y_hx_out), (hx_x0 + 1.5, y_hx_out), color=C_BLUE, lw=1.4, mutation_scale=8.0, zorder=5)
+    y_hx_mid = 0.5 * (y_hx_in + y_hx_out)
+    ax.plot([hx_x0 + 1.2, hx_x0 + hx_w - 1.2], [y_hx_mid, y_hx_mid],
+            color=C_SLATE_LT, linewidth=0.9, linestyle=(0, (2.5, 2.0)), zorder=5)
+    for tx in (hx_x0 + 4.8, hx_x0 + 11.0, hx_x0 + 17.2):
+        draw_arrow(ax, (tx, y_hx_in - 0.7), (tx, y_hx_out + 0.9), color=C_OCHRE, lw=1.0, ls="--", mutation_scale=6.5, zorder=6)
+
+    y_ret = 8.2
+    draw_ortho_arrow(
+        ax,
+        [(hx_x0 + hx_w, y_hx_in), (184.5, y_hx_in), (184.5, y_ret), (xs_nodes[0], y_ret), (xs_nodes[0], y_hdr_top - 0.3)],
+        color=C_BLUE, lw=1.25, mutation_scale=8.5, zorder=4,
+    )
+    ax.text(74.0, 16.3, "Inner-loop cooling circuit", fontsize=7.8, fontweight="bold", color=C_BLUE, ha="center", va="center", zorder=5)
+    ax.text(74.0, 12.4, "Inlet / outlet temperature & water flow", fontsize=7.1, color=C_BLUE, ha="center", va="center", zorder=5)
+
+    draw_arrow(ax, (186.5, y_hx_out), (hx_x0 + hx_w + 0.2, y_hx_out), color=C_BLUE, lw=1.25, mutation_scale=8.0, zorder=5)
+    draw_arrow(ax, (hx_x0 - 0.2, y_hx_out), (149.0, y_hx_out), color=C_BLUE, lw=1.25, mutation_scale=8.0, zorder=5)
+    ax.text(133.5, 15.0, "Outer-loop water", fontsize=7.6, fontweight="bold", color=C_BLUE, ha="center", va="center", zorder=5)
+    ax.text(133.5, 11.4, "External thermal boundary", fontsize=7.0, color=C_SUB, ha="center", va="center", zorder=5)
+
+    # Bottom legend bar
+    y_leg = 2.6
+    ax.plot([3.0, 9.5], [y_leg, y_leg], color=C_SLATE_LT, lw=1.2, ls=(0, (3.0, 2.2)))
+    ax.text(10.8, y_leg, "System association", fontsize=7.2, color=C_TEXT, ha="left", va="center")
+    draw_arrow(ax, (42.5, y_leg), (49.5, y_leg), color=C_OCHRE, lw=1.25, ls="--", mutation_scale=7.5)
+    ax.text(50.8, y_leg, "Heat generation / transport", fontsize=7.2, color=C_TEXT, ha="left", va="center")
+    draw_arrow(ax, (92.0, y_leg), (99.0, y_leg), color=C_BLUE, lw=1.5, ls="-", mutation_scale=7.5)
+    ax.text(100.3, y_leg, "Cooling circuit", fontsize=7.2, color=C_TEXT, ha="left", va="center")
+    draw_arrow(ax, (124.5, y_leg), (131.5, y_leg), color=C_BLUE, lw=1.2, ls="--", mutation_scale=7.5)
+    ax.text(132.8, y_leg, "Heat rejection", fontsize=7.2, color=C_TEXT, ha="left", va="center")
+    draw_op_circle(ax, 156.5, y_leg, 1.85, "T", fc=C_TEAL_BG, ec=C_TEAL, tc=C_TEAL, fontsize=6.9, lw=1.05, zorder=6)
+    ax.text(159.5, y_leg, "Monitored temp.", fontsize=7.2, color=C_TEXT, ha="left", va="center")
 
     paths = save_figure(fig, "Fig01_tbm_thermal_processes_and_challenges", out_dir=SEC1_3_OUT_DIR)
     return {"fig": "Fig. 1", "outputs": {k: str(v) for k, v in paths.items()}}
 
 
 # =============================================================================
-# FIG. 2 (Sec 3.1): Three-Stage KRTD-Net Methodological Framework
+# FIG. 2 (Sec 3.1): AI Computational Architecture
+# - Miniature data/compute objects (3D SCADA tensor, mini KG, schematic W heatmap,
+#   schematic lag kernel, schematic dual-mode forecast curves)
+# - Strict 3-path knowledge guidance (ZERO W -> C_p short-circuit)
 # =============================================================================
 def build_fig2() -> dict[str, Any]:
-    fig, ax = plt.subplots(figsize=fig_size_mm(190.0, 90.0))
-    setup_canvas(ax, (0, 190), (0, 90))
+    fig, ax = make_mm_canvas(190.0, 108.0)
 
-    cols = [
-        (2.0, 57.5, "Stage I: Knowledge representation", "#334155"),
-        (66.2, 57.6, "Stage II: Thermal dynamics learning", "#0F766E"),
-        (130.5, 57.5, "Stage III: Multi-system state prediction", "#0284C7"),
+    stages = [
+        (1.5, 56.5, "Stage I: Knowledge representation", C_SLATE),
+        (63.0, 62.5, "Stage II: Regime-aware ZOH dynamics ($\\mathcal{F}_\\Theta$)", C_TEAL),
+        (130.5, 58.0, "Stage III: Decoupled dual-mode prediction", C_BLUE),
     ]
-    for cx0, cw, title, col in cols:
-        bg = mpatches.FancyBboxPatch(
-            (cx0, 12.0), cw, 74.5,
-            boxstyle="round,pad=0.0,rounding_size=2.0",
-            fc="#FFFFFF", ec="#CBD5E1", lw=0.75, zorder=1,
+    for sx0, sw, stitle, scol in stages:
+        ax.add_patch(
+            mpatches.FancyBboxPatch(
+                (sx0, 24.5), sw, 81.5,
+                boxstyle="round,pad=0.0,rounding_size=2.2",
+                facecolor="#FFFFFF", edgecolor="#CBD5E1", linewidth=0.85, zorder=1,
+            )
         )
-        ax.add_patch(bg)
-        ax.plot([cx0 + 1.5, cx0 + cw - 1.5], [80.4, 80.4], color=col, lw=2.0, zorder=2)
-        ax.text(cx0 + cw / 2.0, 83.4, title, fontsize=7.2, fontweight="bold", color=col, ha="center", va="center", zorder=3)
+        ax.plot([sx0 + 1.8, sx0 + sw - 1.8], [99.2, 99.2], color=scol, linewidth=2.0, zorder=2)
+        ax.text(sx0 + sw / 2.0, 102.4, stitle, fontsize=7.6, fontweight="bold", color=scol, ha="center", va="center", zorder=3)
 
-    # --- Stage I boxes ---
-    s1_top = draw_box(ax, 8.2, 65.5, 48.8, 11.5, "TBM equipment, sensors &\noperating regimes", style="slate", fontsize=6.9, bold=True)
-    s1_mid = draw_box(ax, 8.2, 45.0, 48.8, 13.0, "Deterministic pathways ($\\mathcal{E}_{\\mathrm{det}}$)\nMembership, load, cooling, regime", style="slate", fontsize=6.3)
-    s1_bot = draw_box(ax, 8.2, 20.0, 48.8, 13.0, "Candidate relations ($\\mathcal{E}_{\\mathrm{cand}}$)\nAdjacency & shared cooling", style="ochre", fontsize=6.4)
+    # -------------------------------------------------------------------------
+    # STAGE I
+    # -------------------------------------------------------------------------
+    # 1. Miniature 3D SCADA Tensor Stack
+    tx0, ty0 = 4.0, 84.8
+    for k, dx, dy, fc in [(2, 2.8, 2.2, "#E2E8F0"), (1, 1.4, 1.1, "#F1F5F9"), (0, 0.0, 0.0, "#FFFFFF")]:
+        ax.add_patch(mpatches.Rectangle((tx0 + dx, ty0 + dy), 16.0, 8.8, facecolor=fc, edgecolor=C_SLATE, linewidth=0.85, zorder=3 + (2 - k)))
+    for gx in np.linspace(tx0 + 2.6, tx0 + 13.5, 4):
+        ax.plot([gx, gx], [ty0, ty0 + 8.8], color="#CBD5E1", lw=0.5, zorder=6)
+    for gy in np.linspace(ty0 + 2.2, ty0 + 6.6, 3):
+        ax.plot([tx0, tx0 + 16.0], [gy, gy], color="#CBD5E1", lw=0.5, zorder=6)
+    ax.text(tx0 + 8.0, ty0 + 4.4, "SCADA\n$L\\times 57$", fontsize=7.0, fontweight="bold", color=C_TEXT, ha="center", va="center", zorder=7)
+    ax.text(tx0 + 9.4, ty0 - 1.8, "Window $L=30$ min", fontsize=6.9, color=C_SUB, ha="center", va="top")
 
-    draw_arrow(ax, s1_top["bottom"], s1_mid["top"], color="#334155", lw=1.05)
+    # 2. Miniature Knowledge Graph G_TBM10 (clean separation between mini-nodes & caption)
+    kg_box = draw_box(ax, 26.8, 81.2, 29.2, 15.8, "", style="slate", rounding=1.5, zorder=2)
+    ax.text(kg_box["cx"], kg_box["y1"] - 1.1, "Formal KG $\\mathcal{G}_{\\mathrm{TBM10}}$", fontsize=7.2, fontweight="bold", color=C_TEXT, ha="center", va="top", zorder=4)
+    kg_pts = [(31.5, 90.4, C_SLATE), (41.4, 91.2, C_TEAL), (51.3, 90.4, C_BLUE), (35.8, 86.4, C_OCHRE), (47.0, 86.4, C_TEAL)]
+    for (x1, y1, _), (x2, y2, _), ls_e, col_e in [
+        (kg_pts[0], kg_pts[1], "-", C_SLATE),
+        (kg_pts[2], kg_pts[1], "-", C_BLUE),
+        (kg_pts[3], kg_pts[1], "-", C_OCHRE),
+        (kg_pts[3], kg_pts[4], "--", C_OCHRE_DK),
+        (kg_pts[1], kg_pts[4], "--", C_OCHRE_DK),
+    ]:
+        ax.plot([x1, x2], [y1, y2], color=col_e, lw=0.95, ls=ls_e, zorder=4)
+    for px, py, pc in kg_pts:
+        ax.add_patch(mpatches.Circle((px, py), 1.25, fc="#FFFFFF", ec=pc, lw=1.0, zorder=5))
+    ax.text(kg_box["cx"], kg_box["y0"] + 1.0, "70 entities, 86 relations", fontsize=6.9, color=C_SUB, ha="center", va="bottom", zorder=5)
+
+    ax.text(29.8, 77.2, "Compiler $\\Phi(\\mathcal{G})$", fontsize=7.1, fontweight="bold", color=C_SLATE, ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.18", fc="#FFFFFF", ec=C_BORDER, lw=0.7), zorder=6)
+
+    b_edet = draw_box(
+        ax, 3.8, 60.6, 51.4, 12.2,
+        "Deterministic pathways ($\\mathcal{E}_{\\mathrm{det}}$, 48)\nRole-typed bindings $\\rightarrow\\{\\mathcal{U}_p, \\mathcal{B}_p, \\mathcal{R}_p\\}$",
+        style="slate", fontsize=7.1, rounding=1.5,
+    )
+    draw_arrow(ax, (34.0, kg_box["y0"]), (34.0, b_edet["y1"]), color=C_SLATE, lw=1.15)
+
+    b_ecand = draw_box(
+        ax, 3.8, 45.4, 51.4, 11.0,
+        "Candidate associations ($\\mathcal{E}_{\\mathrm{cand}}$, 38)\nAdjacency, lubr. & shared cooling",
+        style="ochre", fontsize=7.1, rounding=1.5,
+    )
     draw_ortho_arrow(
         ax,
-        [s1_top["left"], (4.9, s1_top["cy"]), (4.9, s1_bot["cy"]), s1_bot["left"]],
-        color="#B45309", lw=1.0, ls="--",
+        [(48.0, kg_box["y0"]), (56.6, 77.6), (56.6, b_ecand["cy"]), b_ecand["right"]],
+        color=C_OCHRE_DK, lw=1.15, ls="--",
     )
 
-    # --- Stage II boxes ---
-    s2_top = draw_box(ax, 69.2, 66.0, 51.6, 11.0, "Role-specific input sets\n$\\{\\mathcal{U}_p,\\; \\mathcal{B}_p,\\; \\mathcal{R}_p\\}$", style="slate", fontsize=6.8, bold=True)
-    s2_q = draw_box(ax, 69.2, 49.0, 24.4, 11.5, "Lagged heat\nsource $Q_p(t)$", style="ochre", fontsize=6.4)
-    s2_d = draw_box(ax, 96.4, 49.0, 24.4, 11.5, "Cooling dissip.\n$k_p(t),\\; b_p(t)$", style="blue", fontsize=6.4)
-    s2_c = draw_box(ax, 69.2, 32.5, 51.6, 11.0, "Increment-centered sparse\nresidual coupling $C_p(t)$", style="ochre_dash", fontsize=6.5)
-    s2_zoh = draw_box(ax, 69.2, 15.0, 51.6, 11.5, "Continuous-time ZOH\nstate update $\\mathcal{F}_{\\Theta}$", style="teal_bold", fontsize=6.9, bold=True)
+    # Miniature schematic W matrix (title cleanly across top, legend left, heatmap right)
+    w_box = draw_box(ax, 3.8, 26.8, 51.4, 14.8, "", style="ochre_dash", rounding=1.5, zorder=2)
+    ax.text(w_box["cx"], w_box["y1"] - 1.2, "Knowledge penalty matrix $\\mathbf{W}$", fontsize=7.3, fontweight="bold", color=C_OCHRE_DK, ha="center", va="top", zorder=4)
+    ax.text(5.8, 35.6, "$w_{\\mathrm{low}}=1$ (KG)\n$w_{\\mathrm{high}}=5$ (other)", fontsize=6.9, color=C_TEXT, ha="left", va="top", linespacing=1.25, zorder=4)
+    gx0, gy0, cw, ch = 31.4, 30.2, 1.85, 1.55
+    rng_w = np.array([
+        [1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+        [0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0],
+        [0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0],
+        [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1],
+    ])
+    for r_i in range(4):
+        for c_i in range(11):
+            fc_c = C_OCHRE if rng_w[r_i, c_i] == 1 else "#FEF3C7"
+            ax.add_patch(mpatches.Rectangle((gx0 + c_i * cw, gy0 + (3 - r_i) * ch), cw - 0.16, ch - 0.16,
+                                            facecolor=fc_c, edgecolor="#FFFFFF", lw=0.3, zorder=4))
+    ax.text(gx0 + 5.5 * cw, gy0 - 0.7, "$4\\times 44$ (schematic)", fontsize=6.9, style="italic", color=C_SUB, ha="center", va="top", zorder=5)
+    draw_arrow(ax, b_ecand["bottom"], w_box["top"], color=C_OCHRE_DK, lw=1.15, ls="--")
 
-    # Stage I -> Stage II connectors
-    draw_ortho_arrow(ax, [s1_mid["right"], (62.8, s1_mid["cy"]), (62.8, s2_top["cy"]), s2_top["left"]], color="#334155", lw=1.1)
-    draw_ortho_arrow(ax, [s1_bot["right"], (62.8, s1_bot["cy"]), (62.8, s2_c["cy"]), s2_c["left"]], color="#B45309", lw=1.1, ls="--")
-    ax.text(62.8, 22.0, "Prior\n$W$", fontsize=6.0, fontweight="bold", color="#B45309", ha="center", va="top",
-            bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.92))
-
-    ymid_2 = 63.2
-    ax.plot([s2_top["cx"], s2_top["cx"]], [s2_top["y0"], ymid_2], color="#334155", lw=0.95, zorder=4)
-    draw_ortho_arrow(ax, [(s2_top["cx"], ymid_2), (s2_q["cx"], ymid_2), s2_q["top"]], color="#334155", lw=0.95)
-    draw_ortho_arrow(ax, [(s2_top["cx"], ymid_2), (s2_d["cx"], ymid_2), s2_d["top"]], color="#334155", lw=0.95)
-
-    draw_ortho_arrow(ax, [s2_q["left"], (67.5, s2_q["cy"]), (67.5, s2_zoh["cy"] + 2.2), (s2_zoh["x0"], s2_zoh["cy"] + 2.2)], color="#C28538", lw=0.95)
-    draw_ortho_arrow(ax, [s2_d["right"], (122.5, s2_d["cy"]), (122.5, s2_zoh["cy"] + 2.2), (s2_zoh["x1"], s2_zoh["cy"] + 2.2)], color="#0284C7", lw=0.95)
-    draw_arrow(ax, s2_c["bottom"], s2_zoh["top"], color="#B45309", lw=1.0)
-
-    # --- Stage III boxes ---
-    s3_top = draw_box(ax, 133.5, 66.0, 51.5, 11.0, "Historical SCADA at anchor $t_0$", style="slate", fontsize=6.9, bold=True)
-    s3_pure = draw_box(ax, 133.5, 49.0, 24.4, 11.5, "Pure forecast\nCausal decay $\\rho(m)$", style="slate", fontsize=6.0)
-    s3_cond = draw_box(ax, 160.6, 49.0, 24.4, 11.5, "Cond. simulation\nPlanned inputs", style="blue", fontsize=6.0)
-    s3_roll = draw_box(ax, 133.5, 32.0, 51.5, 11.5, "Shared autoregressive rollout\n(zero retraining)", style="teal_bold", fontsize=6.8, bold=True)
-    s3_out = draw_box(ax, 133.5, 15.0, 51.5, 11.5, "Multi-component temperature\ntrajectories $\\{\\hat{z}_p(t_0+m)\\}$", style="slate_dark", fontsize=6.5, bold=True)
-
-    # Stage II -> Stage III connector
-    draw_ortho_arrow(ax, [(s2_zoh["x1"], s2_zoh["cy"] - 1.5), (127.1, s2_zoh["cy"] - 1.5), (127.1, s3_roll["cy"]), s3_roll["left"]], color="#0F766E", lw=1.3)
-    ax.text(127.1, 28.2, "$\\mathcal{F}_\\Theta$", fontsize=6.6, fontweight="bold", color="#0F766E", ha="center", va="center",
-            bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.95))
-
-    ax.plot([s3_top["cx"], s3_top["cx"]], [s3_top["y0"], ymid_2], color="#334155", lw=0.95, zorder=4)
-    draw_ortho_arrow(ax, [(s3_top["cx"], ymid_2), (s3_pure["cx"], ymid_2), s3_pure["top"]], color="#334155", lw=0.95)
-    draw_ortho_arrow(ax, [(s3_top["cx"], ymid_2), (s3_cond["cx"], ymid_2), s3_cond["top"]], color="#0284C7", lw=0.95)
-    draw_arrow(ax, s3_pure["bottom"], (s3_pure["cx"], s3_roll["y1"]), color="#334155", lw=1.0)
-    draw_arrow(ax, s3_cond["bottom"], (s3_cond["cx"], s3_roll["y1"]), color="#0284C7", lw=1.0)
-    draw_arrow(ax, s3_roll["bottom"], s3_out["top"], color="#0F766E", lw=1.2)
-
-    # Bottom full-width training bar
-    b_train = draw_box(
-        ax, 2.0, 1.8, 186.0, 7.6,
-        "End-to-end training:  scale-normalized SmoothL1 multi-horizon rollout loss  +  knowledge-weighted $L_1$ sparsity penalty",
-        style="slate_dark", fontsize=6.6, bold=True, rounding=1.5,
+    # -------------------------------------------------------------------------
+    # STAGE II
+    # -------------------------------------------------------------------------
+    s2_in = draw_box(
+        ax, 65.8, 85.8, 56.8, 10.6,
+        "Role-specific input sets $\\{\\mathcal{U}_p,\\; \\mathcal{B}_p,\\; \\mathcal{R}_p\\}$",
+        style="slate", fontsize=7.4, bold=True, rounding=1.5,
     )
-    draw_arrow(ax, s3_out["bottom"], (s3_out["cx"], b_train["y1"]), color="#475569", lw=0.95, ls=":")
-    draw_arrow(ax, (s2_zoh["cx"], b_train["y1"]), s2_zoh["bottom"], color="#0F766E", lw=1.0, ls=":")
+    draw_ortho_arrow(ax, [b_edet["right"], (60.2, b_edet["cy"]), (60.2, s2_in["cy"]), s2_in["left"]], color=C_SLATE, lw=1.25)
+
+    # Lagged heat Q_p with miniature lag-kernel plot (schematic)
+    s2_q = draw_box(ax, 65.8, 63.4, 27.4, 17.8, "", style="ochre", rounding=1.5, zorder=2)
+    ax.text(s2_q["cx"], s2_q["y1"] - 1.2, "Lagged heat $Q_p(t)$", fontsize=7.4, fontweight="bold", color=C_OCHRE_DK, ha="center", va="top", zorder=4)
+    kx = np.linspace(0, 1, 30)
+    ky = np.exp(-((kx - 0.28) / 0.18) ** 2) * 0.85 + 0.08 * np.exp(-3 * kx)
+    px0, py0, pw, ph = 68.4, 68.8, 22.2, 7.6
+    ax.plot([px0, px0 + pw], [py0, py0], color=C_SLATE_LT, lw=0.65, zorder=4)
+    ax.fill_between(px0 + pw * kx, py0, py0 + ph * ky, color=C_OCHRE, alpha=0.25, zorder=4)
+    ax.plot(px0 + pw * kx, py0 + ph * ky, color=C_OCHRE_DK, lw=1.25, zorder=5)
+    ax.text(s2_q["cx"], s2_q["y0"] + 1.2, "Kernel $\\omega_{p,j,\\ell}$ (schematic)", fontsize=6.9, style="italic", color=C_SUB, ha="center", va="bottom", zorder=5)
+
+    s2_d = draw_box(
+        ax, 95.4, 63.4, 27.2, 17.8,
+        "Cooling dissipation\n$b_p(t),\\; k_p(t) > 0$\n\nWater anchor $T_{\\mathrm{in}}, T_{\\mathrm{ext}}$\n& regime modulation",
+        style="blue", fontsize=7.1, rounding=1.5,
+    )
+
+    ax.plot([s2_in["cx"], s2_in["cx"]], [s2_in["y0"], 83.4], color=C_SLATE, lw=1.05, zorder=4)
+    draw_ortho_arrow(ax, [(s2_in["cx"], 83.4), (s2_q["cx"], 83.4), s2_q["top"]], color=C_SLATE, lw=1.05)
+    draw_ortho_arrow(ax, [(s2_in["cx"], 83.4), (s2_d["cx"], 83.4), s2_d["top"]], color=C_SLATE, lw=1.05)
+
+    # Path 3: Learned sparse weights -> C_p (Solid forward!)
+    s2_a = draw_box(
+        ax, 65.8, 45.0, 22.4, 12.6,
+        "Learned sparse\nweights $a_{qp}, a_{jp}$\n(soft-pruned)",
+        style="slate", fontsize=7.1, bold=True, rounding=1.5,
+    )
+    s2_c = draw_box(
+        ax, 92.4, 45.0, 30.2, 12.6,
+        "Sparse coupling $C_p(t)$\nCausal increments\n$\\Delta_d z,\\; \\Delta_d \\tilde{x}_j$",
+        style="teal", fontsize=7.1, rounding=1.5,
+    )
+    draw_arrow(ax, s2_a["right"], s2_c["left"], color=C_TEAL, lw=1.25)
+
+    s2_zoh = draw_box(
+        ax, 65.8, 26.8, 56.8, 12.6,
+        "Exact ZOH state update $\\mathcal{F}_\\Theta$ (2,072 params)\n$z_p(t+\\Delta t) = r_p z_p(t) + (1 - r_p)\\,v_p(t)$",
+        style="teal_bold", fontsize=7.3, bold=True, rounding=1.6,
+    )
+
+    draw_ortho_arrow(ax, [s2_q["left"], (64.3, s2_q["cy"]), (64.3, s2_zoh["cy"] + 1.5), (s2_zoh["x0"], s2_zoh["cy"] + 1.5)], color=C_OCHRE, lw=1.15)
+    draw_ortho_arrow(ax, [s2_d["right"], (124.2, s2_d["cy"]), (124.2, s2_zoh["cy"] + 2.5), (s2_zoh["x1"], s2_zoh["cy"] + 2.5)], color=C_BLUE, lw=1.15)
+    draw_arrow(ax, (s2_c["cx"], s2_c["y0"]), (s2_c["cx"], s2_zoh["y1"]), color=C_TEAL, lw=1.2)
+
+    # -------------------------------------------------------------------------
+    # STAGE III
+    # -------------------------------------------------------------------------
+    s3_h = draw_box(ax, 133.2, 85.8, 52.6, 10.6, "Causal history $\\mathcal{H}(t_0)$ ($L=30$ min)", style="slate", fontsize=7.4, bold=True, rounding=1.5)
+    s3_pure = draw_box(ax, 133.2, 66.2, 25.2, 15.0, "Pure forecasting\nExog. module $\\mathcal{E}_\\psi$\n(3,460 params)", style="slate", fontsize=7.0, rounding=1.5)
+    s3_cond = draw_box(ax, 160.6, 66.2, 25.2, 15.0, "Conditional sim.\nPrescribed oper.\ninputs $(u,s,c,w)$", style="blue_bold", fontsize=7.0, rounding=1.5)
+
+    ax.plot([s3_h["cx"], s3_h["cx"]], [s3_h["y0"], 83.4], color=C_SLATE, lw=1.05, zorder=4)
+    draw_ortho_arrow(ax, [(s3_h["cx"], 83.4), (s3_pure["cx"], 83.4), s3_pure["top"]], color=C_SLATE, lw=1.05)
+    draw_ortho_arrow(ax, [(s3_h["cx"], 83.4), (s3_cond["cx"], 83.4), s3_cond["top"]], color=C_BLUE, lw=1.05)
+
+    s3_roll = draw_box(
+        ax, 133.2, 49.6, 52.6, 11.4,
+        "Shared 30-step rollout $\\mathcal{F}_\\Theta$\n(zero retraining; aux. $x$ frozen at $t_0$)",
+        style="teal_bold", fontsize=7.1, bold=True, rounding=1.5,
+    )
+    draw_arrow(ax, s3_pure["bottom"], (s3_pure["cx"], s3_roll["y1"]), color=C_SLATE, lw=1.15)
+    draw_arrow(ax, s3_cond["bottom"], (s3_cond["cx"], s3_roll["y1"]), color=C_BLUE, lw=1.15)
+
+    draw_ortho_arrow(ax, [(s2_zoh["x1"], s2_zoh["cy"] - 2.0), (128.0, s2_zoh["cy"] - 2.0), (128.0, s3_roll["cy"]), s3_roll["left"]], color=C_TEAL, lw=1.35)
+    ax.text(128.0, 42.2, "Shared\n$\\Theta$", fontsize=7.1, fontweight="bold", color=C_TEAL, ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.14", fc="#FFFFFF", ec="none", alpha=0.95), zorder=6)
+
+    # Miniature temperature trajectory forecast object (zero label overlaps!)
+    s3_out = draw_box(ax, 133.2, 26.8, 52.6, 18.6, "", style="white", rounding=1.5, zorder=2)
+    ax.text(s3_out["cx"], s3_out["y1"] - 1.1, "Predicted trajectories $\\hat{z}_p(t_0+m)$", fontsize=7.3, fontweight="bold", color=C_TEXT, ha="center", va="top", zorder=4)
+    ox0, oy0, ow, oh = 136.5, 31.2, 46.0, 9.6
+    ax.plot([ox0, ox0 + ow], [oy0, oy0], color=C_SLATE, lw=0.75, zorder=4)
+    ax.plot([ox0, ox0], [oy0, oy0 + oh], color=C_SLATE, lw=0.75, zorder=4)
+    ax.plot([ox0 + ow * 0.28, ox0 + ow * 0.28], [oy0, oy0 + oh], color=C_SLATE_LT, lw=0.75, ls=":", zorder=4)
+    t_h = np.linspace(0.0, 0.28, 20)
+    y_h = 0.28 + 0.44 * (1.0 - np.exp(-6.2 * t_h))
+    t_f = np.linspace(0.28, 1.0, 25)
+    y_pure = y_h[-1] + 0.08 * (1.0 - np.exp(-2.8 * (t_f - 0.28))) - 0.10 * (t_f - 0.28)
+    y_cond = y_h[-1] * np.exp(-2.1 * (t_f - 0.28)) + 0.24 * (1.0 - np.exp(-2.1 * (t_f - 0.28)))
+    ax.plot(ox0 + ow * t_h, oy0 + oh * y_h, color=C_TEXT, lw=1.35, zorder=5)
+    ax.plot(ox0 + ow * t_f, oy0 + oh * y_pure, color=C_TEAL, lw=1.30, zorder=5)
+    ax.plot(ox0 + ow * t_f, oy0 + oh * y_cond, color=C_BLUE, lw=1.30, ls="-.", zorder=5)
+    ax.text(ox0 + ow * 0.28, oy0 - 0.6, "$t_0$", fontsize=6.9, fontweight="bold", color=C_SUB, ha="center", va="top")
+    ax.text(ox0 + ow * 0.72, oy0 + oh * 0.80, "Pure", fontsize=6.9, fontweight="bold", color=C_TEAL, ha="left", va="bottom")
+    ax.text(ox0 + ow * 0.68, oy0 + oh * 0.14, "Cond.", fontsize=6.9, fontweight="bold", color=C_BLUE, ha="left", va="bottom")
+    ax.text(ox0 + ow, oy0 - 0.8, "(schematic; $H$=5–30 m)", fontsize=6.8, style="italic", color=C_SUB, ha="right", va="top")
+    draw_arrow(ax, s3_roll["bottom"], s3_out["top"], color=C_TEAL, lw=1.2)
+
+    # -------------------------------------------------------------------------
+    # BOTTOM TRAINING-TIME OPTIMIZATION & REGULARIZATION BUS (y = 6.2..20.5 mm)
+    # Spacious header strip ABOVE both boxes so vertical dashed arrows NEVER hit text!
+    # -------------------------------------------------------------------------
+    ax.add_patch(
+        mpatches.FancyBboxPatch(
+            (1.5, 6.4), 187.0, 14.2,
+            boxstyle="round,pad=0.0,rounding_size=1.8",
+            facecolor="#FFFDF5", edgecolor=C_OCHRE_DK, linewidth=1.05, linestyle="--", zorder=1,
+        )
+    )
+    ax.text(
+        95.0, 19.3,
+        "Training-time objective (2023 Train only; $H_{\\mathrm{train}} = \\{1, 5, 10, 15, 20, 30\\}$ min)",
+        fontsize=7.3, fontweight="bold", color=C_OCHRE_DK, ha="center", va="top",
+        bbox=dict(boxstyle="round,pad=0.14", fc="#FFFDF5", ec="none", alpha=0.95), zorder=7,
+    )
+
+    b_reg = draw_box(
+        ax, 8.0, 7.6, 72.0, 7.6,
+        "Knowledge-weighted $L_1$ regularization:  $(\\lambda/P)\\sum w_{jp}|a_{jp}|$",
+        style="ochre_dash", fontsize=7.1, bold=True, rounding=1.2, zorder=3,
+    )
+    b_sup = draw_box(
+        ax, 88.0, 7.6, 97.0, 7.6,
+        "Dual-mode SmoothL1 rollout & exog. loss:  $\\mathcal{L}_{\\mathrm{pure}} + \\alpha_c\\mathcal{L}_{\\mathrm{cond}} + \\alpha_e\\mathcal{L}_{\\mathrm{exog}}$",
+        style="slate", fontsize=7.1, bold=True, rounding=1.2, zorder=3,
+    )
+    ax.text(84.0, 11.4, "+", fontsize=10.2, fontweight="bold", color=C_OCHRE_DK, ha="center", va="center", zorder=4)
+
+    # PATH 2 COMPLETION: W (Stage I) --[Ochre dashed]--> Weighted L1 --[Ochre dashed]--> Learned a_qp, a_jp (Stage II)
+    draw_arrow(ax, (29.5, w_box["y0"]), (29.5, b_reg["y1"]), color=C_OCHRE_DK, lw=1.3, ls="--", mutation_scale=8.5, zorder=6)
+    ax.text(28.0, 22.8, "Prior $\\mathbf{W}$", fontsize=7.0, fontweight="bold", color=C_OCHRE_DK, ha="right", va="center")
+
+    draw_ortho_arrow(ax, [(60.5, b_reg["y1"]), (60.5, s2_a["cy"]), s2_a["left"]], color=C_OCHRE_DK, lw=1.3, ls="--", mutation_scale=8.5, zorder=6)
+    ax.text(60.5, 42.6, "Sparsity\ngrad.", fontsize=6.8, fontweight="bold", color=C_OCHRE_DK, ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.10", fc="#FFFFFF", ec="none", alpha=0.95), zorder=7)
+
+    # Stage III outputs --[Ochre dashed]--> Dual-mode loss --[Ochre dashed]--> Updates Theta, psi
+    draw_arrow(ax, (s3_out["cx"], s3_out["y0"]), (s3_out["cx"], b_sup["y1"]), color=C_OCHRE_DK, lw=1.15, ls="--", mutation_scale=8.0, zorder=6)
+    draw_arrow(ax, (107.0, b_sup["y1"]), (107.0, s2_zoh["y0"]), color=C_OCHRE_DK, lw=1.15, ls="--", mutation_scale=8.0, zorder=6)
+    ax.text(108.6, 22.8, "Updates $\\Theta, \\psi$", fontsize=7.0, fontweight="bold", color=C_OCHRE_DK, ha="left", va="center")
+
+    # -------------------------------------------------------------------------
+    # GLOBAL LINE-STYLE LEGEND (y = 2.4 mm)
+    # -------------------------------------------------------------------------
+    y_leg = 2.5
+    draw_arrow(ax, (8.0, y_leg), (18.0, y_leg), color=C_SLATE, lw=1.35, ls="-", mutation_scale=8.0)
+    ax.text(19.5, y_leg, "Forward computation / inference data flow (deterministic & learned)", fontsize=7.3, fontweight="bold", color=C_TEXT, ha="left", va="center")
+    draw_arrow(ax, (109.0, y_leg), (119.0, y_leg), color=C_OCHRE_DK, lw=1.35, ls="--", mutation_scale=8.0)
+    ax.text(120.5, y_leg, "Training-time regularization / optimization ($\\mathcal{E}_{\\mathrm{cand}} \\to \\mathbf{W} \\to L_1$)", fontsize=7.3, fontweight="bold", color=C_OCHRE_DK, ha="left", va="center")
 
     paths = save_figure(fig, "Fig02_krtd_net_framework", out_dir=SEC1_3_OUT_DIR)
     return {"fig": "Fig. 2", "outputs": {k: str(v) for k, v in paths.items()}}
 
 
 # =============================================================================
-# FIG. 3 (Sec 3.2): Four-Tier Knowledge Graph & Target-Centered Compilation
+# FIG. 3 (Sec 3.2): Engineering Semantic Knowledge Graph & Unidirectional Compilation
+# - Exact 1:1 mm canvas (190 mm x 108 mm): Left (a) x=0..98, Right (b) x=101..190
+# - 100% verified against tbm10_thermal_kg.jsonld; OperatingRegime cross-tier
 # =============================================================================
+def _verify_kg_triples() -> tuple[dict[str, Any], set[tuple[str, str, str, str]]]:
+    kg = json.loads(KG_JSONLD_PATH.read_text(encoding="utf-8"))
+    edge_set = {
+        (e["source"], e["relationType"], e["target"], e["category"])
+        for e in kg["edges"]
+    }
+    return kg, edge_set
+
+
 def build_fig3() -> dict[str, Any]:
-    fig = plt.figure(figsize=fig_size_mm(190.0, 96.0))
-    gs = gridspec.GridSpec(1, 2, figure=fig, width_ratios=[1.04, 1.0], wspace=0.07)
+    _, edge_set = _verify_kg_triples()
+    kg_stats = json.loads(KG_STATS_PATH.read_text(encoding="utf-8"))
 
-    # -------------------------------------------------------------------------
-    # (a) Four-tier TBM thermal knowledge graph
-    # -------------------------------------------------------------------------
-    ax_a = fig.add_subplot(gs[0])
-    setup_canvas(ax_a, (0, 100), (0, 92))
-    ax_a.text(0.5, 90.8, "(a) Four-tier TBM thermal knowledge graph", fontsize=8.5, fontweight="bold", va="top", ha="left")
-
-    tier_rows = [
-        (70.0, 14.5, "Tier 1\nSubsystem"),
-        (46.5, 16.0, "Tier 2\nComponent"),
-        (23.0, 16.0, "Tier 3\nSensor Role"),
-        (6.5, 12.0, "Tier 4\nRegime"),
+    must_exist = [
+        ("comp:m1_motor", "BELONGS_TO", "sub:main_drive", "deterministic"),
+        ("comp:m3_reducer", "BELONGS_TO", "sub:main_drive", "deterministic"),
+        ("comp:gear_oil_tank", "BELONGS_TO", "sub:gear_lubrication", "deterministic"),
+        ("comp:hydraulic_oil_tank", "BELONGS_TO", "sub:hydraulic", "deterministic"),
+        ("sensor:load:M1电机电流", "GENERATES_HEAT", "comp:m1_motor", "deterministic"),
+        ("sensor:load:M3电机扭矩", "GENERATES_HEAT", "comp:m3_reducer", "deterministic"),
+        ("sensor:load:刀盘扭矩", "GENERATES_HEAT", "comp:m3_reducer", "deterministic"),
+        ("sensor:load:推力", "GENERATES_HEAT", "comp:gear_oil_tank", "deterministic"),
+        ("sensor:load:推进泵压力", "GENERATES_HEAT", "comp:hydraulic_oil_tank", "deterministic"),
+        ("sensor:cool:内循环进水温度", "REGULATES_COOLING", "comp:m3_reducer", "deterministic"),
+        ("sensor:cool:外水进水温度", "REGULATES_COOLING", "comp:hydraulic_oil_tank", "deterministic"),
+        ("regime:excavation", "GOVERNS_REGIME", "comp:m1_motor", "deterministic"),
+        ("regime:excavation", "GOVERNS_REGIME", "comp:m3_reducer", "deterministic"),
+        ("regime:shutdown", "GOVERNS_REGIME", "comp:gear_oil_tank", "deterministic"),
+        ("regime:shutdown", "GOVERNS_REGIME", "comp:hydraulic_oil_tank", "deterministic"),
+        ("sensor:aux:M1减速机温度", "CO_MOUNTED_WITH", "comp:m1_motor", "candidate"),
+        ("sensor:aux:M2减速机温度", "ADJACENT_TO", "comp:m3_reducer", "candidate"),
+        ("sensor:aux:M4减速机温度", "ADJACENT_TO", "comp:m3_reducer", "candidate"),
+        ("comp:gear_oil_tank", "SHARES_LUBRICATION", "comp:m3_reducer", "candidate"),
+        ("comp:m3_reducer", "SHARES_LUBRICATION", "comp:gear_oil_tank", "candidate"),
+        ("sensor:aux:回油流量", "SHARES_LUBRICATION", "comp:m3_reducer", "candidate"),
+        ("sensor:aux:齿轮1#油泵压力", "SHARES_LUBRICATION", "comp:gear_oil_tank", "candidate"),
+        ("sensor:aux:内循环出水温度", "SHARES_COOLING", "comp:m3_reducer", "candidate"),
+        ("sensor:aux:L1区锚杆油箱温度", "SHARES_HYDRAULIC_LOOP", "comp:hydraulic_oil_tank", "candidate"),
     ]
-    for ty, th, tlbl in tier_rows:
-        ax_a.add_patch(mpatches.FancyBboxPatch((0.8, ty), 98.2, th, boxstyle="round,pad=0.0,rounding_size=1.5", fc="#F8FAFC", ec="#E2E8F0", lw=0.75, zorder=1))
-        ax_a.text(7.8, ty + th / 2.0, tlbl, fontsize=5.9, fontweight="bold", color="#475569", ha="center", va="center", zorder=2)
+    for triple in must_exist:
+        assert triple in edge_set, f"Missing verified KG triple: {triple}"
 
-    # Tier 1: Subsystems
-    t1_md = draw_box(ax_a, 16.2, 73.0, 19.0, 8.5, "Main Drive", style="slate", fontsize=6.4, bold=True)
-    t1_gl = draw_box(ax_a, 37.2, 73.0, 19.0, 8.5, "Gear Lubr.", style="slate", fontsize=6.4, bold=True)
-    t1_hy = draw_box(ax_a, 58.2, 73.0, 19.0, 8.5, "Hydraulic", style="slate", fontsize=6.4, bold=True)
-    t1_cl = draw_box(ax_a, 79.2, 73.0, 18.0, 8.5, "Cooling", style="blue", fontsize=6.4, bold=True)
+    fig, ax = make_mm_canvas(190.0, 108.0)
 
-    # Tier 2: Components
-    t2_m1 = draw_box(ax_a, 16.2, 50.5, 18.2, 8.5, "M1 Motor", style="teal", fontsize=6.3, bold=True)
-    t2_m3 = draw_box(ax_a, 36.8, 50.5, 19.4, 8.5, "M3 Reducer", style="teal", fontsize=6.2, bold=True)
-    t2_gr = draw_box(ax_a, 58.2, 50.5, 18.5, 8.5, "Gear Tank", style="teal", fontsize=6.3, bold=True)
-    t2_hy = draw_box(ax_a, 78.7, 50.5, 18.5, 8.5, "Hydr. Tank", style="teal", fontsize=6.3, bold=True)
-
-    # Tier 3: Sensor roles
-    t3_tmp = draw_box(ax_a, 16.2, 26.5, 24.5, 9.0, "Target Temp.\nSensors ($T_p$)", style="slate", fontsize=6.1)
-    t3_ld = draw_box(ax_a, 42.8, 26.5, 26.2, 9.0, "Heat-Source Load\nSensors ($U_p$)", style="ochre", fontsize=6.0)
-    t3_cl = draw_box(ax_a, 71.2, 26.5, 26.0, 9.0, "Cooling Water\nVariables ($B_p$)", style="blue", fontsize=6.1)
-
-    # Tier 4: Operating Regime (generous width = 76)
-    t4_reg = draw_box(ax_a, 18.0, 8.7, 76.0, 7.6, "Operating Regime ($R_p$):  Excavation  /  Shutdown", style="slate_dark", fontsize=6.4, bold=True)
-
-    # Deterministic edges
-    draw_arrow(ax_a, t2_m1["top"], (t1_md["cx"] - 2.0, t1_md["y0"]), color="#334155", lw=0.85, mutation_scale=7.0)
-    draw_arrow(ax_a, t2_m3["top"], (t1_md["cx"] + 3.0, t1_md["y0"]), color="#334155", lw=0.85, mutation_scale=7.0)
-    draw_arrow(ax_a, t2_gr["top"], t1_gl["bottom"], color="#334155", lw=0.85, mutation_scale=7.0)
-    draw_arrow(ax_a, t2_hy["top"], t1_hy["bottom"], color="#334155", lw=0.85, mutation_scale=7.0)
-    ax_a.text(20.5, 66.0, "BELONGS_TO", fontsize=5.4, color="#475569", ha="left", va="center", fontweight="bold")
-
-    draw_arrow(ax_a, (t3_tmp["cx"] - 4.0, t3_tmp["y1"]), t2_m1["bottom"], color="#334155", lw=0.85, mutation_scale=7.0)
-    draw_arrow(ax_a, (t3_tmp["cx"] + 4.0, t3_tmp["y1"]), (t2_m3["cx"] - 3.0, t2_m3["y0"]), color="#334155", lw=0.85, mutation_scale=7.0)
-    draw_arrow(ax_a, (t3_ld["cx"] - 4.0, t3_ld["y1"]), (t2_m3["cx"] + 2.0, t2_m3["y0"]), color="#C28538", lw=0.90, mutation_scale=7.0)
-    draw_arrow(ax_a, (t3_ld["cx"] + 4.0, t3_ld["y1"]), (t2_gr["cx"] - 2.0, t2_gr["y0"]), color="#C28538", lw=0.90, mutation_scale=7.0)
-    draw_arrow(ax_a, (t3_cl["cx"] - 3.0, t3_cl["y1"]), (t2_gr["cx"] + 3.0, t2_gr["y0"]), color="#0284C7", lw=0.90, mutation_scale=7.0)
-    draw_arrow(ax_a, (t3_cl["cx"] + 4.0, t3_cl["y1"]), t2_hy["bottom"], color="#0284C7", lw=0.90, mutation_scale=7.0)
-    ax_a.text(55.5, 42.8, "GENERATES_HEAT", fontsize=5.2, color="#B45309", ha="center", va="center", fontweight="bold",
-              bbox=dict(boxstyle="round,pad=0.08", fc="white", ec="none", alpha=0.85))
-    ax_a.text(84.5, 42.8, "REGULATES_COOLING", fontsize=5.1, color="#0284C7", ha="center", va="center", fontweight="bold",
-              bbox=dict(boxstyle="round,pad=0.08", fc="white", ec="none", alpha=0.85))
-
-    draw_arrow(ax_a, (t4_reg["cx"] - 4.0, t4_reg["y1"]), t3_ld["bottom"], color="#334155", lw=0.90, mutation_scale=7.0)
-    draw_arrow(ax_a, (t4_reg["cx"] + 14.0, t4_reg["y1"]), (t3_cl["cx"] - 4.0, t3_cl["y0"]), color="#334155", lw=0.90, mutation_scale=7.0)
-    ax_a.text(54.0, 20.4, "GOVERNS_REGIME", fontsize=5.3, color="#334155", ha="center", va="center", fontweight="bold")
-
-    # Candidate edges (ochre dashed)
-    draw_arrow(ax_a, t2_m1["right"], t2_m3["left"], color="#B45309", lw=1.05, ls="--", arrowstyle="<->", mutation_scale=6.5)
-    ax_a.text(35.6, 48.8, "ADJ.", fontsize=5.2, color="#B45309", fontweight="bold", ha="center", va="top")
-    draw_arrow(ax_a, (t2_m3["cx"], t2_m3["y1"] + 0.2), (t2_gr["cx"], t2_gr["y1"] + 0.2), color="#B45309", lw=1.0, ls="--", rad=-0.25, arrowstyle="<->", mutation_scale=6.5)
-    ax_a.text(57.0, 63.0, "SHARES_COOLING", fontsize=5.3, color="#B45309", fontweight="bold", ha="center", va="bottom",
-              bbox=dict(boxstyle="round,pad=0.08", fc="#F8FAFC", ec="none", alpha=0.9))
-    draw_arrow(ax_a, t1_cl["bottom"], (t2_hy["cx"] + 4.0, t2_hy["y1"]), color="#0284C7", lw=0.90, ls="--", mutation_scale=7.0)
-
-    l_det = plt.Line2D([0], [0], color="#334155", lw=1.1, ls="-", label="Deterministic ($\\mathcal{E}_{\\mathrm{det}}$)")
-    l_cnd = plt.Line2D([0], [0], color="#B45309", lw=1.1, ls="--", label="Candidate ($\\mathcal{E}_{\\mathrm{cand}}$)")
-    ax_a.legend(handles=[l_det, l_cnd], loc="lower center", bbox_to_anchor=(0.52, -0.025), ncol=2, fontsize=6.4, frameon=False)
-
-    # -------------------------------------------------------------------------
-    # (b) Target-centered knowledge compilation (M3 Reducer example)
-    # -------------------------------------------------------------------------
-    ax_b = fig.add_subplot(gs[1])
-    setup_canvas(ax_b, (0, 100), (0, 92))
-    ax_b.text(0.5, 90.8, "(b) Target-centered compilation (M3 Reducer)", fontsize=8.5, fontweight="bold", va="top", ha="left")
-
-    # Clean non-overlapping column headers
-    ax_b.text(13.5, 84.5, "Physical channels", fontsize=6.3, fontweight="bold", color="#475569", ha="center")
-    ax_b.text(38.5, 84.5, "KG relation", fontsize=6.3, fontweight="bold", color="#475569", ha="center")
-    ax_b.text(63.2, 84.5, "Compiled inputs", fontsize=6.3, fontweight="bold", color="#475569", ha="center")
-    ax_b.text(89.5, 84.5, "Target cell", fontsize=6.3, fontweight="bold", color="#0F766E", ha="center")
-
-    row_ys = [68.5, 51.0, 33.5, 16.0]
-    bh = 12.2
-
-    # Left column: Physical channels (width = 26.2, x = 0.8..27.0)
-    p1 = draw_box(ax_b, 0.8, row_ys[0], 26.2, bh, "M3 torque / current,\nCutterhead torque", style="ochre", fontsize=5.3)
-    p2 = draw_box(ax_b, 0.8, row_ys[1], 26.2, bh, "Inner / outer cooling\nwater variables", style="blue", fontsize=5.3)
-    p3 = draw_box(ax_b, 0.8, row_ys[2], 26.2, bh, "Operating regime\n(Excav. / Shutdown)", style="slate", fontsize=5.3)
-    p4 = draw_box(ax_b, 0.8, row_ys[3], 26.2, bh, "M2 / M4 reducer\ntemp. channels", style="ochre_dash", fontsize=5.3)
-
-    # Third column: Compiled inputs (width = 24.0, x = 51.2..75.2)
-    c1 = draw_box(ax_b, 51.2, row_ys[0], 24.0, bh, "Heat-source set\n$U_p \\rightarrow Q_p$", style="ochre", fontsize=6.0)
-    c2 = draw_box(ax_b, 51.2, row_ys[1], 24.0, bh, "Cooling set\n$B_p \\rightarrow b_p,\\; k_p$", style="blue", fontsize=6.0)
-    c3 = draw_box(ax_b, 51.2, row_ys[2], 24.0, bh, "Regime set\n$R_p \\rightarrow g_p(s)$", style="slate", fontsize=6.0)
-    c4 = draw_box(ax_b, 51.2, row_ys[3], 24.0, bh, "Soft prior ($w_{\\mathrm{low}}$)\n$w_{jp} \\rightarrow C_p$", style="ochre_dash", fontsize=5.9)
-
-    # Unidirectional left -> right arrows with 2-line relation labels cleanly centered in x=26.0..51.2
-    rel_specs = [
-        (p1, c1, "GENERATES_\nHEAT", "#C28538", "-"),
-        (p2, c2, "REGULATES_\nCOOLING", "#0284C7", "-"),
-        (p3, c3, "GOVERNS_\nREGIME", "#334155", "-"),
-        (p4, c4, "ADJACENT_\nTO", "#B45309", "--"),
-    ]
-    for pb, cb, rlbl, rcol, rls in rel_specs:
-        draw_arrow(ax_b, pb["right"], cb["left"], color=rcol, lw=1.1, ls=rls, mutation_scale=8.0)
-        ax_b.text((pb["x1"] + cb["x0"]) / 2.0, pb["cy"] + 1.4, rlbl, fontsize=5.2, fontweight="bold", color=rcol, ha="center", va="bottom", linespacing=1.05)
-
-    # Rightmost target dynamics box (x = 80.8..98.8, w = 18.0)
-    t_core = draw_box(
-        ax_b, 80.8, 22.0, 18.0, 54.0,
-        "M3\nReducer\nDynamics\n\n$z_p(t)$",
-        style="teal_bold", fontsize=6.6, bold=True, rounding=2.0,
+    # =========================================================================
+    # (a) Representative Instantiated Semantic Subgraph (x = 1..97 mm)
+    # =========================================================================
+    ax.text(1.0, 106.8, "(a)", fontsize=9.5, fontweight="bold", color=C_TEXT, ha="left", va="top")
+    ax.text(
+        7.6, 106.6,
+        f"Verified subgraph of $\\mathcal{{G}}_{{\\mathrm{{TBM10}}}}$ ({kg_stats['n_entities']} entities, {kg_stats['n_relations']} rels.)",
+        fontsize=8.3, fontweight="bold", color=C_TEXT, ha="left", va="top",
     )
-    for cb, rcol, rls in [(c1, "#C28538", "-"), (c2, "#0284C7", "-"), (c3, "#334155", "-"), (c4, "#B45309", "--")]:
-        ty_target = max(t_core["y0"] + 3.5, min(t_core["y1"] - 3.5, cb["cy"]))
-        draw_ortho_arrow(ax_b, [cb["right"], (78.0, cb["cy"]), (78.0, ty_target), (t_core["x0"], ty_target)], color=rcol, lw=1.05, ls=rls, mutation_scale=8.0)
 
-    # Bottom supervision node
-    b_sup = draw_box(ax_b, 76.5, 4.5, 22.5, 9.5, "Observed M3\nTemp. (loss)", style="slate_dark", fontsize=6.0, bold=True)
-    draw_arrow(ax_b, (t_core["cx"], t_core["y0"]), (t_core["cx"], b_sup["y1"]), color="#0F766E", lw=1.1, ls=":", mutation_scale=8.0)
-    ax_b.text(74.2, 9.2, "Supervision", fontsize=5.7, style="italic", color="#475569", ha="right", va="center")
+    ax.add_patch(
+        mpatches.FancyBboxPatch(
+            (1.0, 16.5), 96.0, 84.5,
+            boxstyle="round,pad=0.0,rounding_size=2.0",
+            facecolor="#FCFDFE", edgecolor="#CBD5E1", linewidth=0.85, zorder=0,
+        )
+    )
+
+    # --- Tier 1: Subsystems (y = 89..98.5) ---
+    s_md = draw_box(ax, 6.0, 89.5, 24.5, 8.8, "Main Drive\nSubsystem", style="slate", fontsize=7.1, bold=True, rounding=3.2, zorder=4)
+    s_gl = draw_box(ax, 36.5, 89.5, 24.5, 8.8, "Gear Lubr.\nSubsystem", style="slate", fontsize=7.1, bold=True, rounding=3.2, zorder=4)
+    s_hy = draw_box(ax, 67.0, 89.5, 24.5, 8.8, "Hydraulic\nSubsystem", style="slate", fontsize=7.1, bold=True, rounding=3.2, zorder=4)
+
+    # --- Cross-Tier Operating Regime Semantic Ribbon (spans above/across Component tier!) ---
+    b_reg = draw_box(
+        ax, 4.0, 74.2, 90.0, 6.6,
+        "Operating Regime (cross-tier):  Excavation / Shutdown  (GOVERNS_REGIME)",
+        style="slate_dark", fontsize=6.9, bold=True, rounding=3.0, zorder=4,
+    )
+
+    # --- Tier 2: Target Components (y = 57.5, spacious circles r=6.6 mm) ---
+    r_c = 6.6
+    cy_c = 57.5
+    c_pos = {
+        "m1": (13.0, "M1\nMotor"),
+        "m3": (35.5, "M3\nReducer"),
+        "gear": (60.5, "Gear Oil\nTank"),
+        "hydr": (83.5, "Hydr. Oil\nTank"),
+    }
+    for k, (cx, lbl) in c_pos.items():
+        ax.add_patch(mpatches.Circle((cx, cy_c), r_c + 0.8, fc=C_TEAL_BG, ec="none", zorder=3))
+        ax.add_patch(mpatches.Circle((cx, cy_c), r_c, fc=C_TEAL_HI, ec=C_TEAL, lw=1.45, zorder=4))
+        ax.text(cx, cy_c, lbl, fontsize=7.2, fontweight="bold", color=C_TEXT, ha="center", va="center", zorder=5)
+
+    # Deterministic BELONGS_TO arrows (Component -> Subsystem, passing cleanly behind Regime ribbon)
+    draw_arrow(ax, (13.0, cy_c + r_c), (s_md["cx"] - 4.0, s_md["y0"]), color=C_SLATE, lw=0.95, mutation_scale=7.5, zorder=2)
+    draw_arrow(ax, (35.5, cy_c + r_c), (s_md["cx"] + 4.5, s_md["y0"]), color=C_SLATE, lw=0.95, mutation_scale=7.5, zorder=2)
+    draw_arrow(ax, (60.5, cy_c + r_c), (s_gl["cx"] + 2.5, s_gl["y0"]), color=C_SLATE, lw=0.95, mutation_scale=7.5, zorder=2)
+    draw_arrow(ax, (83.5, cy_c + r_c), (s_hy["cx"] + 1.5, s_hy["y0"]), color=C_SLATE, lw=0.95, mutation_scale=7.5, zorder=2)
+    ax.text(28.5, 85.0, "BELONGS_TO", fontsize=6.9, fontweight="bold", color=C_SLATE, ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.10", fc="#FFFFFF", ec="none", alpha=0.94), zorder=6)
+
+    # Cross-tier GOVERNS_REGIME arrows (Operating Regime ribbon -> every Target Component)
+    for k, (cx, _) in c_pos.items():
+        draw_arrow(ax, (cx, b_reg["y0"]), (cx, cy_c + r_c + 0.3), color=C_SLATE, lw=1.05, mutation_scale=7.2, zorder=5)
+
+    # Real bidirectional candidate edge M3 Reducer <-> Gear Oil Tank (both directions in JSON-LD!)
+    draw_arrow(ax, (35.5 + r_c + 0.4, cy_c), (60.5 - r_c - 0.4, cy_c),
+               color=C_OCHRE_DK, lw=1.2, ls="--", arrowstyle="<->", mutation_scale=7.5, zorder=5)
+    ax.text(48.0, cy_c + 1.8, "SHARES_\nLUBR.", fontsize=6.8, fontweight="bold", color=C_OCHRE_DK, ha="center", va="bottom",
+            bbox=dict(boxstyle="round,pad=0.06", fc="#FCFDFE", ec="none", alpha=0.90), zorder=6)
+
+    # --- Tier 3a: Deterministic Load & Cooling Sensors (3 spacious boxes, y = 35.0..44.2) ---
+    b_ld1 = draw_box(ax, 3.0, 34.8, 30.0, 9.2, "Main-Drive Loads\nM1/M3 Curr., Trq., Cutter.", style="ochre", fontsize=6.9, rounding=1.8)
+    b_ld2 = draw_box(ax, 35.5, 34.8, 28.5, 9.2, "Oil-Tank Loads\nThrust, Pump Pressures", style="ochre", fontsize=6.9, rounding=1.8)
+    b_cl = draw_box(ax, 66.5, 34.8, 28.5, 9.2, "Cooling Water (5 ch)\n$T_{\\mathrm{in}}, T_{\\mathrm{ext}}, T_{\\mathrm{out}}$, Flows", style="blue", fontsize=6.9, bold=True, rounding=1.8)
+
+    # GENERATES_HEAT (Load -> Component)
+    draw_arrow(ax, (b_ld1["cx"] - 4.5, b_ld1["y1"]), (13.0, cy_c - r_c - 0.2), color=C_OCHRE, lw=1.05, mutation_scale=7.5)
+    draw_arrow(ax, (b_ld1["cx"] + 6.5, b_ld1["y1"]), (35.5 - 1.5, cy_c - r_c - 0.2), color=C_OCHRE, lw=1.05, mutation_scale=7.5)
+    draw_arrow(ax, (b_ld2["cx"] + 3.0, b_ld2["y1"]), (60.5 - 1.5, cy_c - r_c - 0.2), color=C_OCHRE, lw=1.05, mutation_scale=7.5)
+    draw_arrow(ax, (b_ld2["x1"] - 3.0, b_ld2["y1"]), (83.5 - 3.5, cy_c - r_c - 0.2), color=C_OCHRE, lw=1.05, mutation_scale=7.5)
+    ax.text(24.5, 47.4, "GENERATES_HEAT", fontsize=6.8, fontweight="bold", color=C_OCHRE_DK, ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.08", fc="#FFFFFF", ec="none", alpha=0.92), zorder=6)
+
+    # REGULATES_COOLING (Cooling -> Components)
+    draw_arrow(ax, (b_cl["cx"] + 2.0, b_cl["y1"]), (83.5 + 1.5, cy_c - r_c - 0.2), color=C_BLUE, lw=1.05, mutation_scale=7.5)
+    draw_arrow(ax, (b_cl["x0"] + 4.0, b_cl["y1"]), (60.5 + 3.0, cy_c - r_c - 0.2), color=C_BLUE, lw=1.0, mutation_scale=7.2)
+    ax.text(84.2, 47.4, "REGULATES_\nCOOLING", fontsize=6.8, fontweight="bold", color=C_BLUE, ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.08", fc="#FFFFFF", ec="none", alpha=0.92), zorder=6)
+
+    # --- Tier 3b: Candidate Auxiliary Sensors (3 spacious Warm Ochre dashed boxes, y = 18.2..28.6) ---
+    b_ax1 = draw_box(ax, 3.0, 18.0, 30.0, 10.6, "Adjacent Drive Units\nM1/M2/M4 Reducers,\nM2/M4 Motors", style="ochre_dash", fontsize=6.8, rounding=1.8, linespacing=1.12)
+    b_ax2 = draw_box(ax, 35.5, 18.0, 28.5, 10.6, "Lubr. & VFD Aux.\nReturn Oil Flow,\nPump #1, VFD Cool.", style="ochre_dash", fontsize=6.8, rounding=1.8, linespacing=1.12)
+    b_ax3 = draw_box(ax, 66.5, 18.0, 28.5, 10.6, "Auxiliary Hydr. Bay\nL1/L2 Bolter &\nErector Oil Tanks", style="ochre_dash", fontsize=6.8, rounding=1.8, linespacing=1.12)
+
+    # Candidate dashed arrows (routed cleanly through gutters between upper boxes!)
+    draw_ortho_arrow(ax, [(b_ax1["x0"] + 3.0, b_ax1["y1"]), (2.2, 31.0), (2.2, cy_c), (13.0 - r_c - 0.3, cy_c)],
+                     color=C_OCHRE_DK, lw=1.0, ls="--", mutation_scale=7.0, zorder=4)
+    draw_ortho_arrow(ax, [(b_ax1["x1"] - 1.0, b_ax1["y1"]), (34.2, 31.5), (34.2, 48.0), (35.5, cy_c - r_c - 0.3)],
+                     color=C_OCHRE_DK, lw=1.0, ls="--", mutation_scale=7.0, zorder=4)
+    draw_ortho_arrow(ax, [(b_ax2["x1"] - 1.5, b_ax2["y1"]), (65.2, 31.5), (65.2, 48.5), (60.5 + 1.0, cy_c - r_c - 0.3)],
+                     color=C_OCHRE_DK, lw=1.0, ls="--", mutation_scale=7.0, zorder=4)
+    draw_ortho_arrow(ax, [(b_ax3["x1"] - 1.0, b_ax3["y1"]), (95.8, 31.0), (95.8, cy_c), (83.5 + r_c + 0.3, cy_c)],
+                     color=C_OCHRE_DK, lw=1.0, ls="--", mutation_scale=7.0, zorder=4)
+
+    ax.text(49.0, 31.4, "Candidate $\\mathcal{E}_{\\mathrm{cand}}$: ADJACENT / CO_MOUNTED / LUBR. / HYDR.",
+            fontsize=6.8, fontweight="bold", color=C_OCHRE_DK, ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.10", fc="#FFFFFF", ec="none", alpha=0.95), zorder=7)
+
+    # --- Clean 2-Row Legend for Panel (a) (y = 2.0..14.0, exact mm coordinates, ZERO overlap) ---
+    # Row 1: Entities
+    ax.text(1.5, 11.8, "Entities:", fontsize=7.0, fontweight="bold", color=C_TEXT, ha="left", va="center")
+    ax.add_patch(mpatches.FancyBboxPatch((15.5, 10.0), 5.8, 3.6, boxstyle="round,pad=0,rounding_size=1.2", fc=C_SLATE_BG, ec=C_SLATE, lw=0.9))
+    ax.text(22.5, 11.8, "Subsystem (5)", fontsize=7.0, color=C_TEXT, ha="left", va="center")
+    ax.add_patch(mpatches.Circle((48.0, 11.8), 1.85, fc=C_TEAL_HI, ec=C_TEAL, lw=1.1))
+    ax.text(51.0, 11.8, "Component (4)", fontsize=7.0, color=C_TEXT, ha="left", va="center")
+    ax.add_patch(mpatches.FancyBboxPatch((75.0, 10.0), 5.6, 3.6, boxstyle="round,pad=0,rounding_size=0.9", fc=C_OCHRE_BG, ec=C_OCHRE, lw=0.9))
+    ax.text(81.8, 11.8, "Sensor (59)", fontsize=7.0, color=C_TEXT, ha="left", va="center")
+
+    # Row 2: Regime + Relation styles
+    ax.add_patch(mpatches.FancyBboxPatch((15.5, 3.4), 5.8, 3.6, boxstyle="round,pad=0,rounding_size=1.2", fc=C_SLATE_MID, ec=C_SLATE, lw=0.9))
+    ax.text(22.5, 5.2, "Regime (2)", fontsize=7.0, color=C_TEXT, ha="left", va="center")
+    draw_arrow(ax, (42.5, 5.2), (49.5, 5.2), color=C_SLATE, lw=1.2, ls="-", mutation_scale=7.0)
+    ax.text(50.8, 5.2, "$\\mathcal{E}_{\\mathrm{det}}$ (48, solid)", fontsize=7.0, color=C_TEXT, ha="left", va="center")
+    draw_arrow(ax, (73.5, 5.2), (80.5, 5.2), color=C_OCHRE_DK, lw=1.2, ls="--", mutation_scale=7.0)
+    ax.text(81.8, 5.2, "$\\mathcal{E}_{\\mathrm{cand}}$ (38)", fontsize=7.0, color=C_OCHRE_DK, ha="left", va="center")
+
+    # =========================================================================
+    # (b) Independent Unidirectional Compilation Phi(G) — M3 Reducer (x = 100..189 mm)
+    # =========================================================================
+    ax.text(100.5, 106.8, "(b)", fontsize=9.5, fontweight="bold", color=C_TEXT, ha="left", va="top")
+    ax.text(107.2, 106.6, "Unidirectional compilation $\\Phi(\\mathcal{G})$: M3 Reducer",
+            fontsize=8.3, fontweight="bold", color=C_TEXT, ha="left", va="top")
+
+    # Column labels neatly aligned over exact columns
+    ax.text(116.5, 99.2, "Real M3 triples", fontsize=7.1, fontweight="bold", color=C_SUB, ha="center", va="center")
+    ax.text(141.0, 99.2, "Relation", fontsize=7.1, fontweight="bold", color=C_SUB, ha="center", va="center")
+    ax.text(169.0, 99.2, "Compiled target & destination", fontsize=7.1, fontweight="bold", color=C_TEAL, ha="center", va="center")
+
+    # --- Upper block: Deterministic Forward Compilation (y = 46.5..96.5) ---
+    ax.add_patch(
+        mpatches.FancyBboxPatch(
+            (100.5, 46.5), 88.5, 50.0,
+            boxstyle="round,pad=0.0,rounding_size=1.8",
+            facecolor="#F8FAFC", edgecolor="#CBD5E1", linewidth=0.85, zorder=1,
+        )
+    )
+    ax.text(102.5, 95.1, "Deterministic ($\\mathcal{E}_{\\mathrm{det}} \\rightarrow$ Forward physics $\\mathcal{F}_\\Theta$)",
+            fontsize=7.1, fontweight="bold", color=C_SLATE, ha="left", va="top", zorder=2)
+
+    det_rows = [
+        (78.6, 12.6, "M3 Motor Torque,\nM3 Motor Current,\nCutterhead Torque", "GENERATES_\nHEAT", "Heat-source set $\\mathcal{U}_p$ (3 ch)\n$\\rightarrow$ Forward $Q_p(t)$", "ochre", C_OCHRE),
+        (63.2, 12.4, "$T_{\\mathrm{in}}, T_{\\mathrm{ext}}, T_{\\mathrm{out}}$,\nInner / Outer Flow", "REGULATES_\nCOOLING", "Cooling set $\\mathcal{B}_p$ (5 ch)\n$\\rightarrow$ Forward $b_p(t), k_p(t)$", "blue", C_BLUE),
+        (48.6, 11.6, "Excavation /\nShutdown $s(t)$", "GOVERNS_\nREGIME", "Regime set $\\mathcal{R}_p$\n$\\rightarrow$ Forward $g_p(s), k_p(t)$", "slate", C_SLATE),
+    ]
+    for ry, rh, src_txt, rel_txt, dst_txt, st_name, col in det_rows:
+        b_src = draw_box(ax, 102.2, ry, 29.0, rh, src_txt, style=st_name, fontsize=6.8, rounding=1.3)
+        b_dst = draw_box(ax, 151.0, ry, 36.2, rh, dst_txt, style="teal" if st_name == "slate" else st_name, fontsize=6.9, rounding=1.3)
+        draw_arrow(ax, b_src["right"], b_dst["left"], color=col, lw=1.2, mutation_scale=8.0)
+        ax.text(0.5 * (b_src["x1"] + b_dst["x0"]), b_src["cy"] + 1.0, rel_txt,
+                fontsize=6.8, fontweight="bold", color=col, ha="center", va="bottom", linespacing=1.02)
+
+    # --- Lower block: Candidate Prior Compilation (y = 3.0..43.2) ---
+    ax.add_patch(
+        mpatches.FancyBboxPatch(
+            (100.5, 3.0), 88.5, 40.2,
+            boxstyle="round,pad=0.0,rounding_size=1.8",
+            facecolor="#FFFDF5", edgecolor=C_OCHRE_DK, linewidth=1.05, linestyle="--", zorder=1,
+        )
+    )
+    ax.text(102.5, 41.8, "Candidate ($\\mathcal{E}_{\\mathrm{cand}} \\rightarrow$ Training-time regularization ONLY)",
+            fontsize=7.1, fontweight="bold", color=C_OCHRE_DK, ha="left", va="top", zorder=2)
+
+    b_csrc = draw_box(
+        ax, 102.2, 5.2, 33.8, 32.0,
+        "11 verified M3 neighbors:\n\n• ADJACENT_TO (5):\n  M1/M2/M4 Red.,\n  M2/M4 Motors\n• SHARES_LUBR. (4):\n  Gear Tank, M12 Red.,\n  Ret. Flow, Pump #1\n• SHARES_COOL. (2):\n  $T_{\\mathrm{out}}$, Outer Flow",
+        style="ochre_dash", fontsize=6.8, rounding=1.4, ha="left", pad_x=1.8, linespacing=1.18,
+    )
+
+    # Prior row vector w_p (44 exact cells: 11 dark ochre w_low=1.0 + 33 light cream w_high=5.0)
+    b_wp = draw_box(ax, 143.2, 22.8, 44.0, 14.4, "", style="ochre_dash", rounding=1.4, zorder=2)
+    ax.text(b_wp["cx"], b_wp["y1"] - 1.2, "Prior row $\\mathbf{w}_p \\in \\mathbb{R}^{44}$ ($11/44$, $\\bar{w}_p\\!=\\!4.0$)",
+            fontsize=6.9, fontweight="bold", color=C_OCHRE_DK, ha="center", va="top", zorder=4)
+    bar_x0, bar_y0, bar_w, bar_h = 145.0, 27.6, 40.4, 3.6
+    cell_w = bar_w / 44.0
+    low_idx = {1, 3, 4, 5, 11, 14, 15, 29, 34, 38, 40}
+    for idx_c in range(44):
+        fc_v = C_OCHRE if idx_c in low_idx else "#FEF3C7"
+        ax.add_patch(mpatches.Rectangle((bar_x0 + idx_c * cell_w, bar_y0), cell_w - 0.12, bar_h,
+                                        facecolor=fc_v, edgecolor="#FFFFFF", lw=0.25, zorder=4))
+    ax.text(bar_x0, bar_y0 - 0.8, "$w_{\\mathrm{low}}=1$ (11)", fontsize=6.8, color=C_OCHRE_DK, ha="left", va="top", zorder=5)
+    ax.text(bar_x0 + bar_w, bar_y0 - 0.8, "$w_{\\mathrm{high}}=5$ (33)", fontsize=6.8, color=C_SUB, ha="right", va="top", zorder=5)
+
+    draw_arrow(ax, (b_csrc["x1"], b_wp["cy"]), b_wp["left"], color=C_OCHRE_DK, lw=1.2, ls="--", mutation_scale=8.0)
+    ax.text(139.6, b_wp["cy"] + 1.2, "$\\mathcal{E}_{\\mathrm{cand}}$", fontsize=6.9, fontweight="bold", color=C_OCHRE_DK, ha="center", va="bottom")
+
+    # Destination: Training Loss ONLY (strictly decoupled from forward ZOH!)
+    b_loss = draw_box(
+        ax, 143.2, 5.2, 44.0, 12.6,
+        "Training loss: Weighted $L_1$\n$(\\lambda/P)\\sum_j w_{jp}|a_{jp}|$\n(not wired to forward ZOH)",
+        style="slate_dark", fontsize=6.8, bold=True, rounding=1.4, linespacing=1.15,
+    )
+    draw_arrow(ax, b_wp["bottom"], b_loss["top"], color=C_OCHRE_DK, lw=1.25, ls="--", mutation_scale=8.0)
+    ax.text(166.8, 20.3, "Train-time only", fontsize=6.8, style="italic", color=C_OCHRE_DK, ha="left", va="center")
 
     paths = save_figure(fig, "Fig03_knowledge_graph_and_compilation", out_dir=SEC1_3_OUT_DIR)
     return {"fig": "Fig. 3", "outputs": {k: str(v) for k, v in paths.items()}}
 
 
 # =============================================================================
-# FIG. 4 (Sec 3.3 - 3.4): Regime-Aware ZOH Dynamics Cell & Dual-Mode Rollout
+# FIG. 4 (Sec 3.3 - 3.4): Neural Computational Graph (LSTM/GRU Style)
+# - Exact 1:1 mm canvas (190 mm x 110 mm): Left (a) x=1..108, Right (b) x=111..189
+# - Compact ZOH bus z_p(t+dt) = r_p*z_p(t) + (1-r_p)*v_p(t) with SINGLE k_p & SINGLE exp
+# - Code-verified computation order; W strictly outside forward cell in Training Loss
+# - Clear Training paths vs. Inference paths with exact parameter counts (2,072 / 3,460)
 # =============================================================================
 def build_fig4() -> dict[str, Any]:
-    fig = plt.figure(figsize=fig_size_mm(190.0, 102.0))
-    gs = gridspec.GridSpec(1, 2, figure=fig, width_ratios=[1.30, 1.0], wspace=0.06)
+    fig, ax = make_mm_canvas(190.0, 110.0)
 
-    # -------------------------------------------------------------------------
-    # (a) Regime-aware ZOH thermal dynamics cell (Eqs. 1-3)
-    # -------------------------------------------------------------------------
-    ax_a = fig.add_subplot(gs[0])
-    setup_canvas(ax_a, (0, 118), (0, 96))
-    ax_a.text(0.5, 94.8, "(a) Regime-aware ZOH thermal dynamics cell (Eqs. 1–3)", fontsize=8.5, fontweight="bold", va="top", ha="left")
+    # =========================================================================
+    # (a) Regime-Aware ZOH Thermal Dynamics Cell F_Theta (x = 1..108 mm)
+    # =========================================================================
+    ax.text(1.0, 108.8, "(a)", fontsize=9.5, fontweight="bold", color=C_TEXT, ha="left", va="top")
+    ax.text(7.8, 108.6, "Regime-aware ZOH dynamics cell $\\mathcal{F}_\\Theta$ ($\\Delta t = 1$ min)",
+            fontsize=8.5, fontweight="bold", color=C_TEXT, ha="left", va="top")
 
-    # Subtle branch background containers
-    ax_a.add_patch(mpatches.FancyBboxPatch((0.8, 67.5), 76.7, 22.5, boxstyle="round,pad=0.0,rounding_size=1.8", fc="#FFFDF5", ec="#FDE68A", lw=0.8, zorder=1))
-    ax_a.text(2.2, 88.8, "Branch 1: Lagged heat generation $Q_p(t)$", fontsize=6.2, fontweight="bold", color="#B45309", va="top", ha="left", zorder=2)
-
-    ax_a.add_patch(mpatches.FancyBboxPatch((0.8, 38.0), 76.7, 27.0, boxstyle="round,pad=0.0,rounding_size=1.8", fc="#F7FCFF", ec="#BAE6FD", lw=0.8, zorder=1))
-    ax_a.text(2.2, 63.8, "Branch 2: Cooling-anchored dissipation ($b_p, k_p$)", fontsize=6.2, fontweight="bold", color="#0284C7", va="top", ha="left", zorder=2)
-
-    ax_a.add_patch(mpatches.FancyBboxPatch((0.8, 3.0), 76.7, 32.5, boxstyle="round,pad=0.0,rounding_size=1.8", fc="#FFFDF5", ec="#FCD34D", lw=0.8, ls="--", zorder=1))
-    ax_a.text(2.2, 34.3, "Branch 3: Increment-centered coupling $C_p(t)$", fontsize=6.2, fontweight="bold", color="#B45309", va="top", ha="left", zorder=2)
-
-    # --- Branch 1: Lagged Heat Generation ---
-    b1_u = draw_box(ax_a, 2.2, 72.0, 13.0, 11.8, "Load\ninputs\n$U_p$", style="ochre", fontsize=6.0, bold=True)
-    b1_k = draw_box(ax_a, 18.0, 72.0, 23.0, 11.8, "Causal lag kernel\n$\\omega_{p,j,\\ell}$\n(Softmax $0..L_p$)", style="ochre", fontsize=5.6)
-    b1_sp = draw_box(ax_a, 43.8, 72.0, 20.5, 11.8, "Shifted-Softplus\n(zero-anchored)", style="ochre", fontsize=5.6)
-    mul_x, mul_y = 71.2, 77.9
-    ax_a.add_patch(mpatches.Circle((mul_x, mul_y), 3.1, fc="#FFFBEB", ec="#C28538", lw=1.05, zorder=4))
-    ax_a.text(mul_x, mul_y, "×", fontsize=8.8, fontweight="bold", color="#B45309", ha="center", va="center", zorder=5)
-    ax_a.text(mul_x, 70.1, "$g_p(s)$", fontsize=6.1, fontweight="bold", color="#334155", ha="center", va="center", zorder=5)
-    draw_arrow(ax_a, (mul_x, 71.8), (mul_x, mul_y - 3.1), color="#334155", lw=0.90, mutation_scale=7.0)
-
-    draw_arrow(ax_a, b1_u["right"], b1_k["left"], color="#C28538", lw=1.0, mutation_scale=7.5)
-    draw_arrow(ax_a, b1_k["right"], b1_sp["left"], color="#C28538", lw=1.0, mutation_scale=7.5)
-    draw_arrow(ax_a, b1_sp["right"], (mul_x - 3.1, mul_y), color="#C28538", lw=1.0, mutation_scale=7.5)
-
-    # --- Branch 2: Cooling-Anchored Dissipation ---
-    b2_w = draw_box(ax_a, 2.2, 51.5, 22.0, 9.2, "$T_{\\mathrm{in}}(t),\\; T_{\\mathrm{ext}}(t)$", style="blue", fontsize=5.9, bold=True)
-    b2_bp = draw_box(ax_a, 27.5, 51.5, 47.8, 9.2, "Linear cooling anchor\n$b_p(t) = \\alpha_p + \\beta_1 T_{\\mathrm{in}}(t) + \\beta_2 T_{\\mathrm{ext}}(t)$", style="blue", fontsize=5.7)
-
-    b2_f = draw_box(ax_a, 2.2, 40.0, 22.0, 9.2, "Flow, $\\Delta T_{\\mathrm{in}},\\; s(t)$", style="blue", fontsize=5.8, bold=True)
-    b2_kp = draw_box(ax_a, 27.5, 40.0, 47.8, 9.2, "Positive rate net\n$k_p(t) = 1/\\tau_p(t) > 0$", style="blue", fontsize=5.9)
-
-    draw_arrow(ax_a, b2_w["right"], b2_bp["left"], color="#0284C7", lw=1.0, mutation_scale=7.5)
-    draw_arrow(ax_a, b2_f["right"], b2_kp["left"], color="#0284C7", lw=1.0, mutation_scale=7.5)
-
-    # --- Branch 3: Increment-Centered Sparse Coupling ---
-    b3_dz = draw_box(ax_a, 2.2, 20.5, 24.5, 9.5, "State difference\n$z_q(t) - z_p(t)$", style="ochre", fontsize=5.8)
-    b3_dx = draw_box(ax_a, 2.2, 5.8, 24.5, 10.8, "Anchor increment\n$x_j(t-\\tau) - x_j(t_0)$", style="ochre", fontsize=5.6)
-    b3_pi = draw_box(ax_a, 29.5, 5.8, 18.2, 10.8, "Lag softmax\n$\\pi_{jp,\\tau}$", style="ochre", fontsize=5.8)
-    b3_sum = draw_box(ax_b if False else ax_a, 52.0, 7.8, 23.3, 13.0, "Weighted sum\n$a_{jp}$", style="ochre_dash", fontsize=6.1, bold=True)
-    b3_kg = draw_box(ax_a, 54.0, 24.4, 19.3, 5.6, "KG Prior $W$", style="slate_dark", fontsize=5.7, bold=True)
-
-    draw_arrow(ax_a, b3_dx["right"], b3_pi["left"], color="#B45309", lw=0.95, mutation_scale=7.5)
-    draw_ortho_arrow(ax_a, [b3_dz["right"], (49.8, b3_dz["cy"]), (49.8, b3_sum["cy"] + 3.0), (b3_sum["x0"], b3_sum["cy"] + 3.0)], color="#B45309", lw=0.95, mutation_scale=7.5)
-    draw_ortho_arrow(ax_a, [b3_pi["right"], (49.8, b3_pi["cy"]), (49.8, b3_sum["cy"] - 3.0), (b3_sum["x0"], b3_sum["cy"] - 3.0)], color="#B45309", lw=0.95, mutation_scale=7.5)
-    draw_arrow(ax_a, b3_kg["bottom"], b3_sum["top"], color="#B45309", lw=0.95, ls="--", mutation_scale=7.0)
-    ax_a.text(64.8, 22.6, "$w_{jp}|a_{jp}|$", fontsize=5.5, color="#B45309", fontweight="bold", ha="left", va="center")
-
-    # --- Rightmost Core Module: Exact ZOH Update ---
-    zoh = draw_box(ax_a, 84.5, 18.0, 32.5, 64.0, "", style="teal_bold", rounding=2.2, zorder=3)
-    ax_a.text(zoh["cx"], 77.6, "Exact ZOH Update", fontsize=6.9, fontweight="bold", color="#0F766E", ha="center", va="center", zorder=4)
-    ax_a.plot([zoh["x0"] + 2.5, zoh["x1"] - 2.5], [73.6, 73.6], color="#0F766E", lw=0.8, alpha=0.5, zorder=4)
-
-    ax_a.text(zoh["cx"], 66.2, "$z_p(t+\\Delta t) =$", fontsize=6.6, fontweight="bold", color="#0F172A", ha="center", va="center", zorder=4)
-    draw_box(ax_a, 86.7, 47.0, 28.1, 14.5, "$e^{-k_p \\Delta t}\\cdot z_p(t)$\n(Thermal memory)", style="white", fontsize=6.0, rounding=1.2, zorder=4)
-    ax_a.text(zoh["cx"], 43.2, "+", fontsize=8.0, fontweight="bold", color="#0F766E", ha="center", va="center", zorder=4)
-    draw_box(ax_a, 86.7, 22.5, 28.1, 17.0, "$(1 - e^{-k_p \\Delta t})\\cdot$\n$\\left[b_p + \\frac{Q_p + C_p}{k_p}\\right]$\n(Equilibrium pull)", style="white", fontsize=5.9, rounding=1.2, zorder=4)
-
-    # Arrows feeding ZOH Update
-    draw_arrow(ax_a, (mul_x + 3.1, mul_y), (zoh["x0"], mul_y), color="#C28538", lw=1.1, mutation_scale=8.0)
-    ax_a.text(79.4, mul_y + 1.8, "$Q_p$", fontsize=6.3, fontweight="bold", color="#B45309", ha="center", va="bottom")
-
-    draw_arrow(ax_a, b2_bp["right"], (zoh["x0"], b2_bp["cy"]), color="#0284C7", lw=1.1, mutation_scale=8.0)
-    ax_a.text(79.8, b2_bp["cy"] + 1.8, "$b_p$", fontsize=6.3, fontweight="bold", color="#0284C7", ha="center", va="bottom")
-
-    draw_arrow(ax_a, b2_kp["right"], (zoh["x0"], b2_kp["cy"]), color="#0284C7", lw=1.1, mutation_scale=8.0)
-    ax_a.text(79.8, b2_kp["cy"] + 1.8, "$k_p$", fontsize=6.3, fontweight="bold", color="#0284C7", ha="center", va="bottom")
-
-    draw_ortho_arrow(ax_a, [b3_sum["right"], (80.0, b3_sum["cy"]), (80.0, 26.0), (zoh["x0"], 26.0)], color="#B45309", lw=1.1, mutation_scale=8.0)
-    ax_a.text(80.0, 13.8, "$C_p$", fontsize=6.3, fontweight="bold", color="#B45309", ha="center", va="top")
-
-    ax_a.text(zoh["cx"], 88.8, "State $z_p(t)$", fontsize=6.5, fontweight="bold", color="#0F766E", ha="center", va="center")
-    draw_arrow(ax_a, (zoh["cx"], 86.2), zoh["top"], color="#0F766E", lw=1.25, mutation_scale=8.5)
-    draw_arrow(ax_a, zoh["bottom"], (zoh["cx"], 9.5), color="#0F766E", lw=1.25, mutation_scale=8.5)
-    ax_a.text(zoh["cx"], 6.2, "Next state $z_p(t+\\Delta t)$", fontsize=6.5, fontweight="bold", color="#0F766E", ha="center", va="center")
-
-    # -------------------------------------------------------------------------
-    # (b) Shared dual-mode autoregressive rollout & optimization (Eq. 4)
-    # -------------------------------------------------------------------------
-    ax_b = fig.add_subplot(gs[1])
-    setup_canvas(ax_b, (0, 92), (0, 96))
-    ax_b.text(1.0, 94.8, "(b) Dual-mode rollout & optimization (Eq. 4)", fontsize=8.5, fontweight="bold", va="top", ha="left")
-
-    sw_bg = mpatches.FancyBboxPatch((2.0, 68.0), 88.0, 22.0, boxstyle="round,pad=0.0,rounding_size=1.8", fc="#F8FAFC", ec="#94A3B8", lw=0.9, zorder=1)
-    ax_b.add_patch(sw_bg)
-    ax_b.text(46.0, 88.6, "Zero-Retraining Input Switch (same weights $\\Theta$)", fontsize=6.5, fontweight="bold", color="#1E293B", ha="center", va="top", zorder=2)
-
-    m_pure = draw_box(ax_b, 4.2, 70.5, 40.0, 13.2, "Pure Forecasting\n$\\hat{u}(t_0+m) = \\rho(m)\\cdot u(t_0)$", style="slate", fontsize=6.1)
-    m_cond = draw_box(ax_b, 47.8, 70.5, 40.0, 13.2, "Conditional Simulation\nPlanned load & cooling", style="blue_bold", fontsize=6.1)
-
-    # 3 unrolled shared-weight F_Theta cells (wider: w = 21.0)
-    cell_y = 40.5
-    cell_h = 15.0
-    cell_w = 21.0
-    c_1 = draw_box(ax_b, 3.0, cell_y, cell_w, cell_h, "$\\mathcal{F}_\\Theta$\nStep $m=1$", style="teal_bold", fontsize=6.4, bold=True)
-    c_2 = draw_box(ax_b, 32.0, cell_y, cell_w, cell_h, "$\\mathcal{F}_\\Theta$\nStep $m=2$", style="teal_bold", fontsize=6.4, bold=True)
-    c_h = draw_box(ax_b, 68.0, cell_y, cell_w, cell_h, "$\\mathcal{F}_\\Theta$\nStep $m=H$", style="teal_bold", fontsize=6.4, bold=True)
-
-    draw_arrow(ax_b, c_1["right"], c_2["left"], color="#0F766E", lw=1.35, mutation_scale=8.5)
-    ax_b.text(28.0, cell_y + cell_h / 2.0 + 2.5, "$\\hat{z}_1$", fontsize=6.4, fontweight="bold", color="#0F766E", ha="center")
-    draw_arrow(ax_b, c_2["right"], (57.5, c_2["cy"]), color="#0F766E", lw=1.25, mutation_scale=8.0)
-    ax_b.text(60.8, c_2["cy"], "···", fontsize=10.5, fontweight="bold", color="#0F766E", ha="center", va="center")
-    draw_arrow(ax_b, (63.8, c_h["cy"]), c_h["left"], color="#0F766E", lw=1.25, mutation_scale=8.0)
-
-    bus_y = 62.5
-    ax_b.plot([m_pure["cx"], m_pure["cx"]], [m_pure["y0"], bus_y], color="#475569", lw=0.95, zorder=3)
-    ax_b.plot([m_cond["cx"], m_cond["cx"]], [m_cond["y0"], bus_y], color="#0284C7", lw=0.95, zorder=3)
-    ax_b.plot([c_1["cx"], c_h["cx"]], [bus_y, bus_y], color="#334155", lw=1.0, ls="--", zorder=3)
-    for cell in (c_1, c_2, c_h):
-        draw_arrow(ax_b, (cell["cx"], bus_y), cell["top"], color="#334155", lw=0.95, ls="--", mutation_scale=7.5)
-
-    ax_b.text(46.0, 35.6, "Shared weights $\\Theta$ (2,420 params; autoregressive $\\hat{z}$)", fontsize=5.5, fontweight="bold", color="#0F766E", ha="center", va="center",
-              bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.92))
-
-    br_y = 26.5
-    for cell in (c_1, c_2, c_h):
-        ax_b.plot([cell["cx"], cell["cx"]], [cell["y0"], br_y], color="#475569", lw=0.9, zorder=3)
-    ax_b.plot([c_1["cx"], c_h["cx"]], [br_y, br_y], color="#475569", lw=1.0, zorder=3)
-    ax_b.text(46.0, 29.0, "Horizons $m \\in \\{1, 5, 10, 15, 20, 30\\}$ min", fontsize=6.1, color="#334155", ha="center", va="center",
-              bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.92))
-
-    b_loss = draw_box(
-        ax_b, 3.5, 4.5, 85.0, 14.5,
-        "Joint Optimization Objective\n$\\mathcal{L}(\\Theta) = \\mathrm{Norm.\\;SmoothL1}(\\hat{z},\\, z) + \\lambda \\sum w_{jp}|a_{jp}|$",
-        style="slate_dark", fontsize=6.4, bold=True, rounding=1.8,
+    # Outer LSTM/GRU-style Rounded Cell Container (x=2.5..106.5, y=24.0..101.5)
+    ax.add_patch(
+        mpatches.FancyBboxPatch(
+            (2.5, 24.0), 104.0, 77.5,
+            boxstyle="round,pad=0.0,rounding_size=3.0",
+            facecolor="#F8FCFB", edgecolor=C_TEAL, linewidth=1.35, zorder=1,
+        )
     )
-    draw_arrow(ax_b, (46.0, br_y), b_loss["top"], color="#334155", lw=1.15, mutation_scale=8.5)
+
+    # Compact ZOH equation banner cleanly centered at very top inside cell
+    ax.text(
+        54.5, 98.2,
+        "$z_p(t+\\Delta t) = r_p(t)\\,z_p(t) + (1 - r_p(t))\\,v_p(t)$",
+        fontsize=7.3, fontweight="bold", color=C_TEAL, ha="center", va="center",
+        bbox=dict(boxstyle="round,pad=0.14", fc="#FFFFFF", ec=C_TEAL_HI, lw=0.8), zorder=6,
+    )
+
+    # --- TOP STATE HIGHWAY (y = 90.0) ---
+    y_rail = 90.0
+    op_mul_r = draw_op_circle(ax, 44.5, y_rail, 2.8, "×", fc="#FFFFFF", ec=C_TEAL, tc=C_TEAL, fontsize=9.0, lw=1.3)
+    op_add_z = draw_op_circle(ax, 82.0, y_rail, 2.8, "+", fc="#FFFFFF", ec=C_TEAL, tc=C_TEAL, fontsize=9.0, lw=1.3)
+
+    draw_arrow(ax, (0.5, y_rail), op_mul_r["left"], color=C_TEAL, lw=2.0, mutation_scale=9.5, zorder=5)
+    draw_arrow(ax, op_mul_r["right"], op_add_z["left"], color=C_TEAL, lw=2.0, mutation_scale=9.5, zorder=5)
+    draw_arrow(ax, op_add_z["right"], (108.5, y_rail), color=C_TEAL, lw=2.0, mutation_scale=9.5, zorder=5)
+
+    ax.text(4.2, y_rail + 2.6, "$z_p(t)$", fontsize=7.8, fontweight="bold", color=C_TEAL, ha="left", va="bottom", zorder=6)
+    ax.text(105.0, y_rail + 2.6, "$z_p(t+\\Delta t)$", fontsize=7.6, fontweight="bold", color=C_TEAL, ha="right", va="bottom", zorder=6)
+
+    # --- SINGLE THERMAL MEMORY r_p = exp(-k_p * dt) & (1 - r_p) ---
+    b_exp = draw_box(ax, 30.5, 74.8, 28.0, 7.8, "$r_p = \\exp(-k_p\\Delta t)$", style="teal", fontsize=7.0, bold=True, rounding=1.4, zorder=4)
+    op_1mr = draw_op_circle(ax, 66.5, 78.7, 2.8, "$1-$", fc=C_TEAL_BG, ec=C_TEAL, tc=C_TEAL, fontsize=7.0, lw=1.15)
+    op_mul_v = draw_op_circle(ax, 82.0, 78.7, 2.8, "×", fc="#FFFFFF", ec=C_TEAL, tc=C_TEAL, fontsize=9.0, lw=1.25)
+
+    draw_arrow(ax, b_exp["top"], op_mul_r["bottom"], color=C_TEAL, lw=1.15, mutation_scale=7.8)
+    draw_arrow(ax, b_exp["right"], op_1mr["left"], color=C_TEAL, lw=1.15, mutation_scale=7.8)
+    draw_arrow(ax, op_1mr["right"], op_mul_v["left"], color=C_TEAL, lw=1.15, mutation_scale=7.8)
+    draw_arrow(ax, op_mul_v["top"], op_add_z["bottom"], color=C_TEAL, lw=1.3, mutation_scale=8.0)
+
+    # --- EQUILIBRIUM STATE v_p(t) = b_p(t) + (Q_p + C_p) / k_p (SINGLE DIVISION!) ---
+    op_add_v = draw_op_circle(ax, 82.0, 65.8, 2.7, "+", fc=C_TEAL_BG, ec=C_TEAL, tc=C_TEAL, fontsize=8.8, lw=1.2)
+    op_div_k = draw_op_circle(ax, 82.0, 52.8, 2.7, "÷", fc=C_BLUE_BG, ec=C_BLUE, tc=C_BLUE, fontsize=8.8, lw=1.2)
+    op_add_qc = draw_op_circle(ax, 71.0, 52.8, 2.7, "+", fc=C_OCHRE_BG, ec=C_OCHRE_DK, tc=C_OCHRE_DK, fontsize=8.8, lw=1.2)
+
+    draw_arrow(ax, op_add_v["top"], op_mul_v["bottom"], color=C_TEAL, lw=1.2, mutation_scale=7.8)
+    ax.text(80.2, 72.4, "$v_p(t)$", fontsize=7.4, fontweight="bold", color=C_TEAL, ha="right", va="center")
+    draw_arrow(ax, op_div_k["top"], op_add_v["bottom"], color=C_TEAL, lw=1.15, mutation_scale=7.8)
+    draw_arrow(ax, op_add_qc["right"], op_div_k["left"], color=C_OCHRE_DK, lw=1.15, mutation_scale=7.8)
+
+    # --- BRANCH 1 (Code-Verified Order): Lagged Heat Generation Q_p(t) ---
+    b_u = draw_box(ax, 4.2, 58.6, 15.8, 9.6, "$U_p$ lag\nSoftmax", style="ochre", fontsize=6.9, bold=True, rounding=1.3)
+    b_mlp = draw_box(ax, 22.0, 58.6, 16.5, 9.6, "ResMLP\nzero-at-0", style="ochre", fontsize=6.9, rounding=1.3)
+    b_sp = draw_box(ax, 40.5, 58.6, 16.5, 9.6, "Shifted-SP\n$Q_p(0)\\!=\\!0$", style="ochre", fontsize=6.9, rounding=1.3)
+    op_gate = draw_op_circle(ax, 63.0, 63.4, 2.6, "×", fc=C_OCHRE_BG, ec=C_OCHRE_DK, tc=C_OCHRE_DK, fontsize=8.5, lw=1.15)
+    ax.text(63.0, 70.6, "$g_p(s)$", fontsize=7.0, fontweight="bold", color=C_SLATE, ha="center", va="center")
+    draw_arrow(ax, (63.0, 69.0), op_gate["top"], color=C_SLATE, lw=0.95, mutation_scale=6.8)
+
+    draw_arrow(ax, b_u["right"], b_mlp["left"], color=C_OCHRE, lw=1.05, mutation_scale=7.2)
+    draw_arrow(ax, b_mlp["right"], b_sp["left"], color=C_OCHRE, lw=1.05, mutation_scale=7.2)
+    draw_arrow(ax, b_sp["right"], op_gate["left"], color=C_OCHRE, lw=1.05, mutation_scale=7.2)
+    draw_ortho_arrow(ax, [op_gate["right"], (71.0, op_gate["cy"]), op_add_qc["top"]], color=C_OCHRE_DK, lw=1.15, mutation_scale=7.5)
+    ax.text(72.4, 60.4, "$Q_p$", fontsize=7.2, fontweight="bold", color=C_OCHRE_DK, ha="left", va="center")
+
+    # --- BRANCH 2: Cooling Anchor b_p(t) & Single Positive Rate k_p(t) ---
+    b_bp = draw_box(ax, 88.2, 60.0, 16.6, 11.6, "$b_p(t)$\n$T_{\\mathrm{in}}, T_{\\mathrm{ext}}$\n($\\beta>0$)", style="blue", fontsize=6.9, bold=True, rounding=1.3)
+    draw_arrow(ax, b_bp["left"], op_add_v["right"], color=C_BLUE, lw=1.15, mutation_scale=7.8)
+
+    b_kp = draw_box(
+        ax, 4.2, 43.8, 52.8, 10.8,
+        "Cooling rate $k_p(t) > 0$\n$k_{\\mathrm{base}}\\exp(0.7\\tanh(\\mathrm{MLP}(c_p, s)))$",
+        style="blue", fontsize=6.9, bold=True, rounding=1.3, linespacing=1.18,
+    )
+    # Single k_p splits cleanly:
+    # (1) Up along left-side clean corridor x=21.0 (between b_u & b_mlp!) to b_exp left edge
+    draw_ortho_arrow(ax, [(21.0, b_kp["y1"]), (21.0, 78.7), b_exp["left"]], color=C_BLUE, lw=1.1, mutation_scale=7.5, zorder=4)
+    # (2) Right along y=45.6 cleanly under op_add_qc to single [÷] operator
+    draw_ortho_arrow(ax, [(b_kp["x1"], 45.8), (82.0, 45.8), op_div_k["bottom"]], color=C_BLUE, lw=1.15, mutation_scale=7.8, zorder=4)
+    ax.text(92.5, 45.8, "$k_p$ (single)", fontsize=6.9, fontweight="bold", color=C_BLUE, ha="center", va="center")
+
+    # --- BRANCH 3: Sign-Consistent Causal-Increment Coupling C_p(t) ---
+    b_dz = draw_box(
+        ax, 4.2, 26.8, 37.8, 12.2,
+        "Causal increments ($d\\in\\mathcal{D}$)\n$(\\Delta_d z_q - \\Delta_d z_p)/S_T$,  $\\Delta_d \\tilde{x}_j$",
+        style="slate", fontsize=6.8, rounding=1.3,
+    )
+    b_pi = draw_box(ax, 43.8, 26.8, 13.4, 12.2, "Softmax\n$\\pi_{*,d}$", style="slate", fontsize=6.9, rounding=1.3)
+    b_apar = draw_box(
+        ax, 59.5, 26.8, 23.0, 12.2,
+        "Weighted sum\n$a_{qp},\\; a_{jp}$\n(forward only)",
+        style="teal", fontsize=6.9, bold=True, rounding=1.3,
+    )
+    draw_arrow(ax, b_dz["right"], b_pi["left"], color=C_SLATE, lw=1.05, mutation_scale=7.2)
+    draw_arrow(ax, b_pi["right"], b_apar["left"], color=C_SLATE, lw=1.05, mutation_scale=7.2)
+    draw_arrow(ax, (71.0, b_apar["y1"]), op_add_qc["bottom"], color=C_TEAL, lw=1.15, mutation_scale=7.8)
+    ax.text(72.4, 41.6, "$C_p$", fontsize=7.2, fontweight="bold", color=C_TEAL, ha="left", va="center")
+
+    # --- EXTERNAL TRAINING-TIME REGULARIZATION (STRICTLY OUTSIDE FORWARD CELL!) ---
+    b_wloss = draw_box(
+        ax, 18.0, 9.6, 86.0, 9.8,
+        "Training Loss: KG-weighted $L_1$  $(\\lambda/P)\\sum w_{jp}|a_{jp}|$\n(constrains $a_{qp}, a_{jp}$ in training; $\\mathbf{W}$ never enters forward)",
+        style="ochre_dash", fontsize=6.9, bold=True, rounding=1.4,
+    )
+    draw_arrow(ax, (71.0, b_wloss["y1"]), (71.0, b_apar["y0"]), color=C_OCHRE_DK, lw=1.3, ls="--", mutation_scale=8.2, zorder=6)
+
+    # --- OPERATOR & LINE-STYLE LEGEND (y = 3.6 mm, exact mm spacing) ---
+    yl = 3.6
+    draw_op_circle(ax, 5.2, yl, 1.85, "×", fc="#FFFFFF", ec=C_TEAL, tc=C_TEAL, fontsize=7.4, lw=1.0)
+    ax.text(8.0, yl, "Mul.", fontsize=6.9, color=C_TEXT, ha="left", va="center")
+    draw_op_circle(ax, 19.5, yl, 1.85, "+", fc="#FFFFFF", ec=C_TEAL, tc=C_TEAL, fontsize=7.4, lw=1.0)
+    ax.text(22.3, yl, "Add", fontsize=6.9, color=C_TEXT, ha="left", va="center")
+    draw_op_circle(ax, 33.8, yl, 1.85, "÷", fc=C_BLUE_BG, ec=C_BLUE, tc=C_BLUE, fontsize=7.4, lw=1.0)
+    ax.text(36.6, yl, "Div.", fontsize=6.9, color=C_TEXT, ha="left", va="center")
+    draw_op_circle(ax, 48.0, yl, 1.85, "$1-$", fc=C_TEAL_BG, ec=C_TEAL, tc=C_TEAL, fontsize=6.2, lw=1.0)
+    ax.text(50.8, yl, "Compl.", fontsize=6.9, color=C_TEXT, ha="left", va="center")
+    draw_arrow(ax, (65.0, yl), (71.2, yl), color=C_TEAL, lw=1.3, ls="-", mutation_scale=6.8)
+    ax.text(72.4, yl, "Forward", fontsize=6.9, color=C_TEXT, ha="left", va="center")
+    draw_arrow(ax, (87.5, yl), (93.7, yl), color=C_OCHRE_DK, lw=1.3, ls="--", mutation_scale=6.8)
+    ax.text(94.9, yl, "Train reg.", fontsize=6.9, color=C_OCHRE_DK, ha="left", va="center")
+
+    # =========================================================================
+    # (b) Shared-Parameter Rollout: Training vs. Inference (x = 110..189 mm)
+    # =========================================================================
+    ax.text(110.5, 108.8, "(b)", fontsize=9.5, fontweight="bold", color=C_TEXT, ha="left", va="top")
+    ax.text(117.2, 108.6, "Shared-parameter rollout: Training vs. Inference",
+            fontsize=8.3, fontweight="bold", color=C_TEXT, ha="left", va="top")
+
+    # Shared parameter count badge cleanly within x = 111..188.5
+    ax.text(
+        149.8, 101.8,
+        "Shared $\\mathcal{F}_\\Theta$: 2,072  |  Causal $\\mathcal{E}_\\psi$: 3,460  (Total: 5,532)",
+        fontsize=6.9, fontweight="bold", color=C_TEAL, ha="center", va="center",
+        bbox=dict(boxstyle="round,pad=0.22", fc=C_TEAL_BG, ec=C_TEAL, lw=0.8), zorder=4,
+    )
+
+    # --- TOP BAND: TRAINING PATHS (y = 54.0..97.6) ---
+    ax.add_patch(
+        mpatches.FancyBboxPatch(
+            (110.8, 54.0), 78.2, 43.6,
+            boxstyle="round,pad=0.0,rounding_size=2.0",
+            facecolor="#FFFDF5", edgecolor=C_OCHRE_DK, linewidth=1.05, linestyle="--", zorder=1,
+        )
+    )
+    ax.text(112.6, 96.2, "Training (2023 Train; $H_{\\mathrm{train}} = \\{1,5,10,15,20,30\\}$)",
+            fontsize=7.1, fontweight="bold", color=C_OCHRE_DK, ha="left", va="top", zorder=3)
+
+    t_p = draw_box(ax, 112.4, 80.2, 29.8, 11.4, "Pure: $\\mathcal{H}(t_0)\\!\\to\\!\\mathcal{E}_\\psi$\n$(\\hat{u},\\hat{s},\\hat{w},\\hat{c})$; $x$ frozen", style="slate", fontsize=6.8, rounding=1.3)
+    t_c = draw_box(ax, 112.4, 66.2, 29.8, 11.4, "Cond.: 2023 $(u,s,c,w)$\n(bypass $\\mathcal{E}_\\psi$); $x$ frozen", style="blue", fontsize=6.8, rounding=1.3)
+
+    t_f = draw_box(ax, 146.4, 71.2, 14.4, 15.6, "Shared\n$\\mathcal{F}_\\Theta$\n30-step", style="teal_bold", fontsize=7.0, bold=True, rounding=1.4)
+    t_l = draw_box(ax, 164.6, 71.2, 22.8, 15.6, "Norm. SmoothL1\n$\\mathcal{L}_{\\mathrm{pure}}+0.7\\mathcal{L}_{\\mathrm{cond}}$\n$+0.25\\mathcal{L}_{\\mathrm{exog}}$", style="slate", fontsize=6.8, bold=True, rounding=1.4)
+
+    draw_ortho_arrow(ax, [t_p["right"], (144.2, t_p["cy"]), (144.2, t_f["cy"] + 3.0), (t_f["x0"], t_f["cy"] + 3.0)], color=C_SLATE, lw=1.05, mutation_scale=7.2)
+    draw_ortho_arrow(ax, [t_c["right"], (144.2, t_c["cy"]), (144.2, t_f["cy"] - 3.0), (t_f["x0"], t_f["cy"] - 3.0)], color=C_BLUE, lw=1.05, mutation_scale=7.2)
+    draw_arrow(ax, t_f["right"], t_l["left"], color=C_TEAL, lw=1.15, mutation_scale=7.5)
+
+    t_w = draw_box(ax, 112.4, 55.6, 40.6, 8.2, "$\\mathbf{W} \\to$ Weighted $L_1$ ($\\lambda\\!=\\!0.025$)", style="ochre_dash", fontsize=6.8, bold=True, rounding=1.2)
+    t_opt = draw_box(ax, 156.8, 55.6, 30.6, 8.2, "AdamW $\\Theta,\\psi$ (Val: $\\mathcal{L}_{\\mathrm{pure}}$)", style="slate_dark", fontsize=6.8, bold=True, rounding=1.2)
+    draw_arrow(ax, t_w["right"], t_opt["left"], color=C_OCHRE_DK, lw=1.15, ls="--", mutation_scale=7.2)
+    draw_arrow(ax, (t_l["cx"], t_l["y0"]), (t_l["cx"], t_opt["y1"]), color=C_OCHRE_DK, lw=1.15, ls="--", mutation_scale=7.2)
+    draw_arrow(ax, (t_opt["x0"] + 3.0, t_opt["y1"]), (t_f["cx"] + 2.0, t_f["y0"]), color=C_OCHRE_DK, lw=1.1, ls="--", mutation_scale=7.2)
+
+    # --- BOTTOM BAND: INFERENCE PATHS (y = 2.4..50.6) ---
+    ax.add_patch(
+        mpatches.FancyBboxPatch(
+            (110.8, 2.4), 78.2, 48.2,
+            boxstyle="round,pad=0.0,rounding_size=2.0",
+            facecolor="#F8FCFB", edgecolor=C_TEAL, linewidth=1.15, zorder=1,
+        )
+    )
+    ax.text(112.6, 49.1, "Inference (zero retraining; shared frozen $\\Theta$)",
+            fontsize=7.1, fontweight="bold", color=C_TEAL, ha="left", va="top", zorder=3)
+
+    i_pure = draw_box(
+        ax, 112.4, 32.8, 36.4, 12.6,
+        "Pure forecasting\n$\\mathcal{H}(t_0) \\to \\mathcal{E}_\\psi(\\hat{u},\\hat{s},\\hat{w},\\hat{c})$\nAux. $x$ frozen at $t_0$",
+        style="slate", fontsize=6.8, rounding=1.3,
+    )
+    i_cond = draw_box(
+        ax, 150.8, 32.8, 36.6, 12.6,
+        "Conditional simulation\nPrescribed operational\ninputs $(u,s,c,w)$; $x$ frozen",
+        style="blue_bold", fontsize=6.8, rounding=1.3,
+    )
+
+    cy_u, ch_u, cw_u = 13.8, 11.4, 19.0
+    u1 = draw_box(ax, 112.8, cy_u, cw_u, ch_u, "$\\mathcal{F}_\\Theta$\nStep $m=1$", style="teal_bold", fontsize=7.0, bold=True, rounding=1.3)
+    u2 = draw_box(ax, 138.2, cy_u, cw_u, ch_u, "$\\mathcal{F}_\\Theta$\nStep $m=2$", style="teal_bold", fontsize=7.0, bold=True, rounding=1.3)
+    u3 = draw_box(ax, 168.0, cy_u, cw_u, ch_u, "$\\mathcal{F}_\\Theta$\nStep $m=30$", style="teal_bold", fontsize=7.0, bold=True, rounding=1.3)
+
+    y_bus = 29.0
+    ax.plot([i_pure["cx"], i_pure["cx"]], [i_pure["y0"], y_bus], color=C_SLATE, lw=1.05, zorder=4)
+    ax.plot([i_cond["cx"], i_cond["cx"]], [i_cond["y0"], y_bus], color=C_BLUE, lw=1.05, zorder=4)
+    ax.plot([u1["cx"], u3["cx"]], [y_bus, y_bus], color=C_SLATE, lw=1.05, zorder=4)
+    for cell in (u1, u2, u3):
+        draw_arrow(ax, (cell["cx"], y_bus), cell["top"], color=C_SLATE, lw=1.0, mutation_scale=7.2)
+
+    draw_arrow(ax, u1["right"], u2["left"], color=C_TEAL, lw=1.4, mutation_scale=8.0)
+    ax.text(135.0, cy_u + ch_u * 0.68, "$\\hat{z}_1$", fontsize=7.1, fontweight="bold", color=C_TEAL, ha="center")
+    draw_arrow(ax, u2["right"], (160.8, u2["cy"]), color=C_TEAL, lw=1.3, mutation_scale=7.5)
+    ax.text(162.7, u2["cy"], "···", fontsize=10.0, fontweight="bold", color=C_TEAL, ha="center", va="center")
+    draw_arrow(ax, (164.6, u3["cy"]), u3["left"], color=C_TEAL, lw=1.3, mutation_scale=7.5)
+
+    ax.text(
+        149.8, 7.2,
+        "Outputs $\\{\\hat{z}_p(t_0+m)\\}_{m=1}^{30}$  (eval. $H \\in \\{5, 15, 30\\}$ min)",
+        fontsize=6.9, fontweight="bold", color=C_TEXT, ha="center", va="center",
+        bbox=dict(boxstyle="round,pad=0.20", fc="#FFFFFF", ec=C_BORDER, lw=0.8), zorder=4,
+    )
 
     paths = save_figure(fig, "Fig04_zoh_cell_and_dual_mode_rollout", out_dir=SEC1_3_OUT_DIR)
     return {"fig": "Fig. 4", "outputs": {k: str(v) for k, v in paths.items()}}
 
 
+# =============================================================================
+# CLI Entrypoint
+# =============================================================================
 BUILDERS = {
-    1: build_fig1,
-    2: build_fig2,
-    3: build_fig3,
-    4: build_fig4,
+    "1": build_fig1,
+    "2": build_fig2,
+    "3": build_fig3,
+    "4": build_fig4,
 }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate AEI Section 1 & 3 publication diagrams (Fig. 1 - Fig. 4).")
-    parser.add_argument("--figs", nargs="+", default=["all"], help="Figure numbers (1 2 3 4 or all)")
+    parser = argparse.ArgumentParser(description="Generate AEI Section 1 & 3 publication figures (Fig. 1 - Fig. 4).")
+    parser.add_argument(
+        "--figs",
+        nargs="+",
+        default=["all"],
+        help="Figure numbers to generate: 'all' or subset of 1 2 3 4.",
+    )
     args = parser.parse_args()
-    apply_aei_style()
 
-    fig_nums = sorted(BUILDERS.keys()) if "all" in args.figs else [int(x) for x in args.figs]
+    apply_aei_style()
+    selected = list(BUILDERS.keys()) if "all" in args.figs else [f for f in args.figs if f in BUILDERS]
+    if not selected:
+        raise ValueError(f"No valid figures selected from {args.figs}. Choose from {list(BUILDERS.keys())} or 'all'.")
+
     print(f"Output directory: {SEC1_3_OUT_DIR}")
-    for num in fig_nums:
-        info = BUILDERS[num]()
-        print(f"  [{info['fig']}] -> {info['outputs']['png']}")
+    for fid in selected:
+        res = BUILDERS[fid]()
+        print(f"  [OK] {res['fig']} -> {res['outputs']['png']}")
 
 
 if __name__ == "__main__":

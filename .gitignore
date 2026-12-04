@@ -9,6 +9,10 @@
 /analysis/outputs/predictions/
 /krtd_exp/cache/
 /krtd_exp/results/predictions/
+/krtd_exp/results/v3/predictions/
+
+# Local historical manuscript/figure drafts archive (preserved locally, excluded from Git).
+/archive/
 
 # Local Python environments, caches and editor settings.
 __pycache__/

@@ -1,0 +1,14 @@
+﻿kind,category,type,count
+Entity,node,Component,4
+Entity,node,OperatingRegime,2
+Entity,node,Sensor,59
+Entity,node,Subsystem,5
+Relation,candidate,ADJACENT_TO,7
+Relation,candidate,CO_MOUNTED_WITH,1
+Relation,candidate,SHARES_COOLING,17
+Relation,candidate,SHARES_HYDRAULIC_LOOP,3
+Relation,candidate,SHARES_LUBRICATION,10
+Relation,deterministic,BELONGS_TO,8
+Relation,deterministic,GENERATES_HEAT,12
+Relation,deterministic,GOVERNS_REGIME,8
+Relation,deterministic,REGULATES_COOLING,20

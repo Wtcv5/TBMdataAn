@@ -1,0 +1,93 @@
+{
+  "n_entities": 70,
+  "n_relations": 86,
+  "n_deterministic_relations": 48,
+  "n_candidate_relations": 38,
+  "entity_counts": {
+    "Subsystem": 5,
+    "Component": 4,
+    "Sensor": 59,
+    "OperatingRegime": 2
+  },
+  "relation_counts": {
+    "candidate:ADJACENT_TO": 7,
+    "candidate:CO_MOUNTED_WITH": 1,
+    "candidate:SHARES_COOLING": 17,
+    "candidate:SHARES_HYDRAULIC_LOOP": 3,
+    "candidate:SHARES_LUBRICATION": 10,
+    "deterministic:BELONGS_TO": 8,
+    "deterministic:GENERATES_HEAT": 12,
+    "deterministic:GOVERNS_REGIME": 8,
+    "deterministic:REGULATES_COOLING": 20
+  },
+  "per_component_priors": {
+    "m1_motor": {
+      "n_strong_priors": 10,
+      "prior_density_pct": 22.7,
+      "mean_prior_weight": 4.0909,
+      "channels": [
+        "1#变频柜内部水温度",
+        "M11电机温度",
+        "M12电机温度",
+        "M14电机温度",
+        "M1减速机温度",
+        "M2电机温度",
+        "内循环出水温度",
+        "内循环流量",
+        "变频器出水温度",
+        "外水进水流量"
+      ]
+    },
+    "m3_reducer": {
+      "n_strong_priors": 11,
+      "prior_density_pct": 25.0,
+      "mean_prior_weight": 4.0,
+      "channels": [
+        "M12减速机温度",
+        "M1减速机温度",
+        "M2减速机温度",
+        "M2电机温度",
+        "M4减速机温度",
+        "M4电机温度",
+        "内循环出水温度",
+        "回油流量",
+        "外水进水流量",
+        "齿轮1#油泵压力",
+        "齿轮油箱温度"
+      ]
+    },
+    "gear_oil_tank": {
+      "n_strong_priors": 10,
+      "prior_density_pct": 22.7,
+      "mean_prior_weight": 4.0909,
+      "channels": [
+        "M1减速机温度",
+        "M2减速机温度",
+        "M3减速机温度",
+        "M4减速机温度",
+        "内循环出水温度",
+        "内循环压力",
+        "内循环流量",
+        "回油流量",
+        "外水进水流量",
+        "齿轮1#油泵压力"
+      ]
+    },
+    "hydraulic_oil_tank": {
+      "n_strong_priors": 7,
+      "prior_density_pct": 15.9,
+      "mean_prior_weight": 4.3636,
+      "channels": [
+        "L1区锚杆油箱温度",
+        "L2区锚杆油箱温度",
+        "内循环出水温度",
+        "内循环压力",
+        "内循环流量",
+        "外水进水流量",
+        "机械手泵油箱温度"
+      ]
+    }
+  },
+  "jsonld_path": "D:\\WTC\\AEI\\krtd_exp\\results\\v3\\tbm10_thermal_kg.jsonld",
+  "summary_csv": "D:\\WTC\\AEI\\krtd_exp\\results\\v3\\tbm10_thermal_kg_summary.csv"
+}

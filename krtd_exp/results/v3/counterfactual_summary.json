@@ -1,0 +1,40 @@
+{
+  "n_hot_excavation_anchors": 671,
+  "rep_sample_idx": 49790,
+  "rep_seg_id": 1524,
+  "mean_delta_T_30min_C": {
+    "A_derate_20pct": {
+      "m1_motor": -2.552,
+      "m3_reducer": -0.048,
+      "gear_oil_tank": -0.225,
+      "hydraulic_oil_tank": -1.257
+    },
+    "B_shutdown_at_10m": {
+      "m1_motor": -17.061,
+      "m3_reducer": -0.109,
+      "gear_oil_tank": -1.221,
+      "hydraulic_oil_tank": -2.377
+    },
+    "C_enhanced_cooling": {
+      "m1_motor": -0.345,
+      "m3_reducer": -0.156,
+      "gear_oil_tank": -0.649,
+      "hydraulic_oil_tank": -1.107
+    },
+    "D_combined": {
+      "m1_motor": -2.897,
+      "m3_reducer": -0.204,
+      "gear_oil_tank": -0.869,
+      "hydraulic_oil_tank": -2.303
+    }
+  },
+  "latency": {
+    "gpu_ms_per_batch256": 10.472,
+    "cpu_ms_per_single_sample": 4.997,
+    "params": {
+      "physics_params": 2072,
+      "exog_forecaster_params": 3460,
+      "total_params": 5532
+    }
+  }
+}
